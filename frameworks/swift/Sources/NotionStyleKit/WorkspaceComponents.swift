@@ -175,94 +175,104 @@ public extension NotionPropertyRow where Value == Text {
 
 // MARK: - Checkbox Row
 
-public struct NotionCheckboxRow<Trailing: View>: View {
+/// Notion to-do block.
+///
+/// Only the checkbox + text toggle the item; `trailing` (badges, delete) and
+/// `detail` (file links, inline actions under the title) sit outside the toggle
+/// hit area, so nested buttons work and a click on "Open" never ticks the box.
+/// Hover paints the `interaction.hover` overlay across the whole row.
+public struct NotionCheckboxRow<Trailing: View, Detail: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isHovered = false
 
     @Binding public var isChecked: Bool
     public var title: String
     public var subtitle: String?
     @ViewBuilder public var trailing: Trailing
+    @ViewBuilder public var detail: Detail
 
     public init(
         isChecked: Binding<Bool>,
         title: String,
         subtitle: String? = nil,
-        @ViewBuilder trailing: () -> Trailing
+        @ViewBuilder trailing: () -> Trailing,
+        @ViewBuilder detail: () -> Detail
     ) {
         self._isChecked = isChecked
         self.title = title
         self.subtitle = subtitle
         self.trailing = trailing()
+        self.detail = detail()
     }
 
     public var body: some View {
-        Button {
-            if reduceMotion {
-                isChecked.toggle()
-            } else {
-                withAnimation(.easeOut(duration: 0.15)) {
-                    isChecked.toggle()
-                }
-            }
-        } label: {
-            HStack(alignment: .center, spacing: 10) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: NotionTokens.Radius.xs)
-                        .fill(isChecked ? NotionTokens.Colors.link : NotionTokens.Colors.bg)
-                    if isChecked {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(NotionTokens.Colors.primaryFg)
-                    } else {
-                        RoundedRectangle(cornerRadius: NotionTokens.Radius.xs)
-                            .stroke(NotionTokens.Colors.borderStrong, lineWidth: 1.5)
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .top, spacing: 8) {
+                Button {
+                    withAnimation(NotionMotion.resolved(NotionMotion.fast, reduceMotion: reduceMotion)) {
+                        isChecked.toggle()
                     }
-                }
-                .frame(width: 16, height: 16)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.system(size: 13))
-                        .strikethrough(isChecked, color: NotionTokens.Colors.textFaint)
-                        .foregroundStyle(
-                            isChecked ? NotionTokens.Colors.textMuted : NotionTokens.Colors.text
-                        )
-                    if let subtitle, !subtitle.isEmpty {
-                        Text(subtitle)
-                            .font(.system(size: 11.5))
-                            .foregroundStyle(NotionTokens.Colors.textFaint)
+                } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        NotionCheckboxGlyph(isChecked: isChecked)
+                            .padding(.top, 1.5)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(title)
+                                .font(.system(size: 13.5))
+                                .strikethrough(isChecked, color: NotionTokens.Colors.textFaint)
+                                .foregroundStyle(
+                                    isChecked ? NotionTokens.Colors.textMuted : NotionTokens.Colors.text
+                                )
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let subtitle, !subtitle.isEmpty {
+                                Text(subtitle)
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(NotionTokens.Colors.textFaint)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        Spacer(minLength: 0)
                     }
+                    .contentShape(Rectangle())
                 }
-
-                Spacer(minLength: 8)
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(.isToggle)
+                .accessibilityValue(isChecked ? "Done" : "To do")
 
                 trailing
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            .background(
-                isHovered ? NotionTokens.Colors.bgHover : Color.clear,
-                in: RoundedRectangle(cornerRadius: NotionTokens.Radius.sm)
-            )
+
+            detail
+                .padding(.leading, 26)
         }
-        .buttonStyle(.plain)
-        .onHover { hovering in
-            isHovered = hovering
-        }
-        .accessibilityAddTraits(isChecked ? .isSelected : [])
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .notionHover(cornerRadius: NotionTokens.Radius.sm)
     }
 }
 
-public extension NotionCheckboxRow where Trailing == EmptyView {
+public extension NotionCheckboxRow where Detail == EmptyView {
+    init(
+        isChecked: Binding<Bool>,
+        title: String,
+        subtitle: String? = nil,
+        @ViewBuilder trailing: () -> Trailing
+    ) {
+        self.init(isChecked: isChecked, title: title, subtitle: subtitle, trailing: trailing) {
+            EmptyView()
+        }
+    }
+}
+
+public extension NotionCheckboxRow where Trailing == EmptyView, Detail == EmptyView {
     init(
         isChecked: Binding<Bool>,
         title: String,
         subtitle: String? = nil
     ) {
         self.init(isChecked: isChecked, title: title, subtitle: subtitle) {
+            EmptyView()
+        } detail: {
             EmptyView()
         }
     }
@@ -291,8 +301,6 @@ public struct NotionSidebarBadge: View {
 }
 
 public struct NotionSidebarRow<Leading: View, Trailing: View>: View {
-    @State private var isHovered = false
-
     public var title: String
     public var isSelected: Bool
     public var action: (() -> Void)?
@@ -316,14 +324,14 @@ public struct NotionSidebarRow<Leading: View, Trailing: View>: View {
     private var rowContent: some View {
         HStack(spacing: 8) {
             leading
-                .font(.system(size: 13.5, weight: .regular))
+                .font(.system(size: 13, weight: .regular))
                 .foregroundStyle(
                     isSelected ? NotionTokens.Colors.text : NotionTokens.Colors.textMuted
                 )
                 .frame(width: 18, alignment: .center)
 
             Text(title)
-                .font(.system(size: 13, weight: isSelected ? .medium : .regular))
+                .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
                 .foregroundStyle(
                     isSelected ? NotionTokens.Colors.text : NotionTokens.Colors.textMuted
                 )
@@ -333,31 +341,23 @@ public struct NotionSidebarRow<Leading: View, Trailing: View>: View {
 
             trailing
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 5)
-        .frame(minHeight: 30, alignment: .leading)
+        .padding(.horizontal, 8)
+        .frame(height: 30)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(Rectangle())
-        .background(
-            isSelected
-                ? NotionTokens.Colors.bgHover
-                : (isHovered ? NotionTokens.Colors.bgHover.opacity(0.65) : Color.clear),
-            in: RoundedRectangle(cornerRadius: NotionTokens.Radius.sm)
-        )
-        .onHover { hovering in
-            isHovered = hovering
-        }
     }
 
+    /// Idle → transparent, hover → `interaction.hover`, selected →
+    /// `interaction.selected` + semibold ink. Both overlays are translucent, so
+    /// they read on the `bgSubtle` sidebar where opaque `bgHover` disappears.
     public var body: some View {
         if let action {
             Button(action: action) {
                 rowContent
             }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
+            .buttonStyle(NotionRowButtonStyle(isSelected: isSelected))
         } else {
             rowContent
+                .notionHover(isSelected: isSelected)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
         }
     }
