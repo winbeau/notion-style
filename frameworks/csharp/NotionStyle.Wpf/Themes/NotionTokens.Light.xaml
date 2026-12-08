@@ -34,6 +34,16 @@
     <Color x:Key="Notion.Focus.Color">#2383E2</Color>
     <SolidColorBrush x:Key="Notion.Focus.Brush" Color="{StaticResource Notion.Focus.Color}" />
 
+    <!-- Interaction Overlays -->
+    <Color x:Key="Notion.Interaction.Hover.Color">#0D37352F</Color>
+    <SolidColorBrush x:Key="Notion.Interaction.Hover.Brush" Color="{StaticResource Notion.Interaction.Hover.Color}" />
+    <Color x:Key="Notion.Interaction.Selected.Color">#1437352F</Color>
+    <SolidColorBrush x:Key="Notion.Interaction.Selected.Brush" Color="{StaticResource Notion.Interaction.Selected.Color}" />
+    <Color x:Key="Notion.Interaction.Pressed.Color">#1F37352F</Color>
+    <SolidColorBrush x:Key="Notion.Interaction.Pressed.Brush" Color="{StaticResource Notion.Interaction.Pressed.Color}" />
+    <Color x:Key="Notion.FocusRing.Color">#472383E2</Color>
+    <SolidColorBrush x:Key="Notion.FocusRing.Brush" Color="{StaticResource Notion.FocusRing.Color}" />
+
     <!-- Categories -->
     <Color x:Key="Notion.Cat.Research.Fg.Color">#E03E3E</Color>
     <SolidColorBrush x:Key="Notion.Cat.Research.Fg.Brush" Color="{StaticResource Notion.Cat.Research.Fg.Color}" />
