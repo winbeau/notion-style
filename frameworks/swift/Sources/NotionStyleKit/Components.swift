@@ -135,48 +135,256 @@ public struct NotionCard<Content: View>: View {
     }
 }
 
-public struct NotionPrimaryButtonStyle: ButtonStyle {
-    public init() {}
-    public func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 12.5, weight: .semibold))
-            .padding(.horizontal, 14)
-            .frame(minHeight: NotionTokens.Layout.controlHeightSm)
-            .contentShape(Rectangle())
-            .background(
-                configuration.isPressed
-                    ? NotionTokens.Colors.primaryHover
-                    : NotionTokens.Colors.primary,
-                in: RoundedRectangle(cornerRadius: NotionTokens.Radius.sm)
-            )
-            .foregroundStyle(NotionTokens.Colors.primaryFg)
-            .scaleEffect(configuration.isPressed ? 0.985 : 1.0)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+// MARK: - Controls: Size
+
+/// Control height ladder shared by buttons, text fields and menu triggers so a
+/// toolbar row never mixes 26 / 29 / 30 / 34pt controls.
+public enum NotionControlSize: Sendable, CaseIterable {
+    case small
+    case regular
+    case large
+
+    public var height: CGFloat {
+        switch self {
+        case .small: return 26
+        case .regular: return NotionTokens.Layout.controlHeightSm
+        case .large: return NotionTokens.Layout.controlHeightMd
+        }
+    }
+
+    public var fontSize: CGFloat {
+        switch self {
+        case .small: return 12
+        case .regular: return 12.5
+        case .large: return 13
+        }
+    }
+
+    public var horizontalPadding: CGFloat {
+        switch self {
+        case .small: return 9
+        case .regular: return 13
+        case .large: return 15
+        }
+    }
+
+    public var iconSize: CGFloat {
+        switch self {
+        case .small: return 11
+        case .regular: return 12
+        case .large: return 13
+        }
     }
 }
 
-public struct NotionQuietButtonStyle: ButtonStyle {
-    public init() {}
+// MARK: - Buttons
+
+/// Solid ink (light) / accent blue (dark) button. Hover → `primaryHover`,
+/// press → `primaryHover` + 0.985 scale, disabled → 45% opacity.
+/// Use at most once per view region: it is the region's single primary action.
+public struct NotionPrimaryButtonStyle: ButtonStyle {
+    public var size: NotionControlSize
+
+    public init(size: NotionControlSize = .regular) {
+        self.size = size
+    }
+
     public func makeBody(configuration: Configuration) -> some View {
+        NotionButtonBody(configuration: configuration, variant: .primary, size: size)
+    }
+}
+
+/// Hairline secondary button. Hover → `interaction.hover` + `borderStrong`.
+public struct NotionQuietButtonStyle: ButtonStyle {
+    public var size: NotionControlSize
+    public var isDestructive: Bool
+
+    public init(size: NotionControlSize = .regular, isDestructive: Bool = false) {
+        self.size = size
+        self.isDestructive = isDestructive
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        NotionButtonBody(configuration: configuration, variant: .quiet(destructive: isDestructive), size: size)
+    }
+}
+
+/// Borderless text button (toolbar actions, "Clear filters", inline row actions).
+/// Idle shows muted text only; hover adds the overlay and promotes text to `text`.
+public struct NotionGhostButtonStyle: ButtonStyle {
+    public var size: NotionControlSize
+    public var isActive: Bool
+    public var isDestructive: Bool
+
+    public init(size: NotionControlSize = .small, isActive: Bool = false, isDestructive: Bool = false) {
+        self.size = size
+        self.isActive = isActive
+        self.isDestructive = isDestructive
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        NotionButtonBody(
+            configuration: configuration,
+            variant: .ghost(active: isActive, destructive: isDestructive),
+            size: size
+        )
+    }
+}
+
+/// Square icon-only ghost button (`+`, trash, copy, more). Always pair with
+/// `.help(...)` and an accessibility label.
+public struct NotionIconButtonStyle: ButtonStyle {
+    public var size: NotionControlSize
+    public var isDestructive: Bool
+
+    public init(size: NotionControlSize = .small, isDestructive: Bool = false) {
+        self.size = size
+        self.isDestructive = isDestructive
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        NotionButtonBody(configuration: configuration, variant: .icon(destructive: isDestructive), size: size)
+    }
+}
+
+/// Inline hyperlink: `link` colour, underline appears on hover only, pointing-hand cursor.
+public struct NotionLinkButtonStyle: ButtonStyle {
+    public var monospaced: Bool
+    public var fontSize: CGFloat
+
+    public init(monospaced: Bool = false, fontSize: CGFloat = 12.5) {
+        self.monospaced = monospaced
+        self.fontSize = fontSize
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        NotionLinkButtonBody(configuration: configuration, monospaced: monospaced, fontSize: fontSize)
+    }
+}
+
+private enum NotionButtonVariant: Equatable {
+    case primary
+    case quiet(destructive: Bool)
+    case ghost(active: Bool, destructive: Bool)
+    case icon(destructive: Bool)
+}
+
+private struct NotionButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    let variant: NotionButtonVariant
+    let size: NotionControlSize
+
+    @State private var isHovered = false
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var hovered: Bool { isHovered && isEnabled }
+
+    private var foreground: Color {
+        switch variant {
+        case .primary:
+            return NotionTokens.Colors.primaryFg
+        case .quiet(let destructive):
+            return destructive ? NotionStatus.danger.foreground : NotionTokens.Colors.text
+        case .ghost(let active, let destructive):
+            if destructive { return NotionStatus.danger.foreground }
+            return (active || hovered || configuration.isPressed) ? NotionTokens.Colors.text : NotionTokens.Colors.textMuted
+        case .icon(let destructive):
+            if destructive, hovered { return NotionStatus.danger.foreground }
+            return (hovered || configuration.isPressed) ? NotionTokens.Colors.text : NotionTokens.Colors.textMuted
+        }
+    }
+
+    private var fill: Color {
+        switch variant {
+        case .primary:
+            return (hovered || configuration.isPressed) ? NotionTokens.Colors.primaryHover : NotionTokens.Colors.primary
+        case .quiet:
+            return NotionTokens.Colors.bg
+        case .ghost, .icon:
+            return .clear
+        }
+    }
+
+    private var overlay: Color {
+        if case .primary = variant { return .clear }
+        let isActive: Bool
+        if case .ghost(let active, _) = variant { isActive = active } else { isActive = false }
+        return NotionInteractionState(
+            isPressed: configuration.isPressed,
+            isSelected: isActive,
+            isHovered: hovered
+        ).overlay
+    }
+
+    private var stroke: Color? {
+        guard case .quiet = variant else { return nil }
+        return hovered ? NotionTokens.Colors.borderStrong : NotionTokens.Colors.border
+    }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: NotionTokens.Radius.sm, style: .continuous)
+        let isIcon: Bool = { if case .icon = variant { return true } else { return false } }()
+
         configuration.label
-            .font(.system(size: 12.5, weight: .medium))
-            .padding(.horizontal, 13)
-            .frame(minHeight: NotionTokens.Layout.controlHeightSm)
+            .font(.system(size: size.fontSize, weight: variant == .primary ? .semibold : .medium))
+            .labelStyle(NotionCompactLabelStyle(iconSize: size.iconSize))
+            .lineLimit(1)
+            .padding(.horizontal, isIcon ? 0 : size.horizontalPadding)
+            .frame(width: isIcon ? size.height : nil, height: size.height)
+            .foregroundStyle(foreground)
+            .contentShape(shape)
+            .background {
+                shape.fill(fill)
+                shape.fill(overlay)
+            }
+            .overlay {
+                if let stroke {
+                    shape.strokeBorder(stroke, lineWidth: 1).allowsHitTesting(false)
+                }
+            }
+            .opacity(isEnabled ? 1 : 0.45)
+            .scaleEffect(configuration.isPressed && variant == .primary ? 0.985 : 1)
+            .onHover { isHovered = $0 }
+            .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: hovered)
+            .animation(NotionMotion.resolved(NotionMotion.fast, reduceMotion: reduceMotion), value: configuration.isPressed)
+    }
+}
+
+private struct NotionLinkButtonBody: View {
+    let configuration: ButtonStyleConfiguration
+    let monospaced: Bool
+    let fontSize: CGFloat
+
+    @State private var isHovered = false
+
+    var body: some View {
+        configuration.label
+            .font(.system(size: fontSize, weight: .regular, design: monospaced ? .monospaced : .default))
+            .foregroundStyle(NotionTokens.Colors.link)
+            .underline(isHovered, color: NotionTokens.Colors.link.opacity(0.6))
+            .opacity(configuration.isPressed ? 0.7 : 1)
             .contentShape(Rectangle())
-            .background(
-                configuration.isPressed
-                    ? NotionTokens.Colors.bgHover
-                    : NotionTokens.Colors.bg,
-                in: RoundedRectangle(cornerRadius: NotionTokens.Radius.sm)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: NotionTokens.Radius.sm)
-                    .stroke(NotionTokens.Colors.border, lineWidth: 1)
-                    .allowsHitTesting(false)
-            )
-            .foregroundStyle(NotionTokens.Colors.text)
-            .scaleEffect(configuration.isPressed ? 0.985 : 1.0)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .onHover { isHovered = $0 }
+            .notionCursor(.pointingHand)
+    }
+}
+
+/// Icon + title label with a tighter 5pt gap and a token-sized glyph — the system
+/// `Label` gap (≈8pt) and inherited glyph size look loose inside 26pt controls.
+public struct NotionCompactLabelStyle: LabelStyle {
+    public var iconSize: CGFloat
+
+    public init(iconSize: CGFloat = 12) {
+        self.iconSize = iconSize
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 5) {
+            configuration.icon
+                .font(.system(size: iconSize, weight: .medium))
+            configuration.title
+        }
     }
 }
 
