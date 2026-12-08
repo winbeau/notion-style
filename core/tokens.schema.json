@@ -1,0 +1,295 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://winbeau.github.io/notion-style/core/tokens.schema.json",
+  "title": "Notion-Style Design Tokens",
+  "description": "Single source of truth schema for core/tokens.json compiled by scripts/build-tokens.mjs across CSS, TypeScript, Vue, SwiftUI, WPF XAML, and FastAPI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "themes",
+    "categories",
+    "statuses",
+    "typography",
+    "radii",
+    "motion",
+    "layout"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path or URI to this JSON Schema file."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "displayName", "version", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+        },
+        "description": { "type": "string" }
+      }
+    },
+    "themes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["light", "dark"],
+      "properties": {
+        "light": { "$ref": "#/definitions/themePalette" },
+        "dark": { "$ref": "#/definitions/themePalette" }
+      }
+    },
+    "categories": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/categoryToken" }
+    },
+    "statuses": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/definitions/statusToken" }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sans",
+        "serif",
+        "mono",
+        "uiFontSize",
+        "proseFontSize",
+        "lineHeightUi",
+        "lineHeightProse"
+      ],
+      "properties": {
+        "sans": { "type": "string", "minLength": 1 },
+        "serif": { "type": "string", "minLength": 1 },
+        "mono": { "type": "string", "minLength": 1 },
+        "uiFontSize": { "type": "string", "minLength": 1 },
+        "proseFontSize": { "type": "string", "minLength": 1 },
+        "lineHeightUi": { "type": "string", "minLength": 1 },
+        "lineHeightProse": { "type": "string", "minLength": 1 }
+      }
+    },
+    "radii": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["xs", "sm", "md", "lg", "xl", "pill", "presets"],
+      "properties": {
+        "xs": { "type": "integer", "minimum": 0 },
+        "sm": { "type": "integer", "minimum": 0 },
+        "md": { "type": "integer", "minimum": 0 },
+        "lg": { "type": "integer", "minimum": 0 },
+        "xl": { "type": "integer", "minimum": 0 },
+        "pill": { "type": "integer", "minimum": 0 },
+        "presets": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/definitions/radiusPreset" }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fast", "spring", "durationMs"],
+      "properties": {
+        "fast": { "type": "string", "minLength": 1 },
+        "spring": { "type": "string", "minLength": 1 },
+        "durationMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readingWidth",
+        "contentWidth",
+        "wideWidth",
+        "headerHeight",
+        "controlHeightSm",
+        "controlHeightMd",
+        "touchTarget"
+      ],
+      "properties": {
+        "readingWidth": { "type": "integer", "minimum": 0 },
+        "contentWidth": { "type": "integer", "minimum": 0 },
+        "wideWidth": { "type": "integer", "minimum": 0 },
+        "headerHeight": { "type": "integer", "minimum": 0 },
+        "controlHeightSm": { "type": "integer", "minimum": 0 },
+        "controlHeightMd": { "type": "integer", "minimum": 0 },
+        "touchTarget": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "definitions": {
+    "colorValue": {
+      "type": "string",
+      "pattern": "^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})|rgba?\\(\\s*\\d{1,3}\\s*,\\s*\\d{1,3}\\s*,\\s*\\d{1,3}(\\s*[,/]\\s*(0|1|0?\\.\\d+))?\\s*\\))$",
+      "description": "Hex (#rgb / #rrggbb) or rgb()/rgba() color literal supported by scripts/build-tokens.mjs."
+    },
+    "themePalette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface",
+        "text",
+        "border",
+        "brand",
+        "code",
+        "highlight",
+        "chart",
+        "shadow"
+      ],
+      "properties": {
+        "surface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bg",
+            "bgSubtle",
+            "bgHover",
+            "bgElevated",
+            "glowWarm",
+            "glowCool",
+            "gridLine"
+          ],
+          "properties": {
+            "bg": { "$ref": "#/definitions/colorValue" },
+            "bgSubtle": { "$ref": "#/definitions/colorValue" },
+            "bgHover": { "$ref": "#/definitions/colorValue" },
+            "bgElevated": { "$ref": "#/definitions/colorValue" },
+            "glowWarm": { "$ref": "#/definitions/colorValue" },
+            "glowCool": { "$ref": "#/definitions/colorValue" },
+            "gridLine": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "muted", "faint"],
+          "properties": {
+            "primary": { "$ref": "#/definitions/colorValue" },
+            "muted": { "$ref": "#/definitions/colorValue" },
+            "faint": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "border": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subtle", "strong"],
+          "properties": {
+            "subtle": { "$ref": "#/definitions/colorValue" },
+            "strong": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "primaryHover", "primaryFg", "link", "focus"],
+          "properties": {
+            "primary": { "$ref": "#/definitions/colorValue" },
+            "primaryHover": { "$ref": "#/definitions/colorValue" },
+            "primaryFg": { "$ref": "#/definitions/colorValue" },
+            "link": { "$ref": "#/definitions/colorValue" },
+            "focus": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["inlineBg", "inlineFg"],
+          "properties": {
+            "inlineBg": { "$ref": "#/definitions/colorValue" },
+            "inlineFg": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "highlight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["flashBg"],
+          "properties": {
+            "flashBg": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "grid"],
+          "properties": {
+            "primary": { "$ref": "#/definitions/colorValue" },
+            "secondary": { "$ref": "#/definitions/colorValue" },
+            "grid": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "shadow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["card", "panel", "dialog"],
+          "properties": {
+            "card": { "type": "string", "minLength": 1 },
+            "panel": { "type": "string", "minLength": 1 },
+            "dialog": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "categoryColorPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fg", "bg"],
+      "properties": {
+        "fg": { "$ref": "#/definitions/colorValue" },
+        "bg": { "$ref": "#/definitions/colorValue" }
+      }
+    },
+    "categoryToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "labelEn", "desc", "icon", "light", "dark"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "labelEn": { "type": "string", "minLength": 1 },
+        "desc": { "type": "string" },
+        "icon": { "type": "string", "minLength": 1 },
+        "light": { "$ref": "#/definitions/categoryColorPair" },
+        "dark": { "$ref": "#/definitions/categoryColorPair" }
+      }
+    },
+    "statusColorTriad": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fg", "bg", "border"],
+      "properties": {
+        "fg": { "$ref": "#/definitions/colorValue" },
+        "bg": { "$ref": "#/definitions/colorValue" },
+        "border": { "$ref": "#/definitions/colorValue" }
+      }
+    },
+    "statusToken": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "light", "dark"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "light": { "$ref": "#/definitions/statusColorTriad" },
+        "dark": { "$ref": "#/definitions/statusColorTriad" }
+      }
+    },
+    "radiusPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sm", "md", "lg", "desc"],
+      "properties": {
+        "sm": { "type": "integer", "minimum": 0 },
+        "md": { "type": "integer", "minimum": 0 },
+        "lg": { "type": "integer", "minimum": 0 },
+        "desc": { "type": "string" }
+      }
+    }
+  }
+}

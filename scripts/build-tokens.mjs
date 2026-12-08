@@ -533,6 +533,7 @@ ${dynProp('textMuted', L.text.muted, D.text.muted)}
 ${dynProp('textFaint', L.text.faint, D.text.faint)}
 ${dynProp('border', L.border.subtle, D.border.subtle)}
 ${dynProp('borderStrong', L.border.strong, D.border.strong)}
+    public static let lineStrong = borderStrong
 ${dynProp('primary', L.brand.primary, D.brand.primary)}
 ${dynProp('primaryHover', L.brand.primaryHover, D.brand.primaryHover)}
 ${dynProp('primaryFg', L.brand.primaryFg, D.brand.primaryFg)}
@@ -540,6 +541,10 @@ ${dynProp('link', L.brand.link, D.brand.link)}
 ${dynProp('focus', L.brand.focus, D.brand.focus)}
 ${dynProp('codeInlineBg', L.code.inlineBg, D.code.inlineBg)}
 ${dynProp('codeInlineFg', L.code.inlineFg, D.code.inlineFg)}
+${dynProp('highlightFlashBg', L.highlight.flashBg, D.highlight.flashBg)}
+${dynProp('chartPrimary', L.chart.primary, D.chart.primary)}
+${dynProp('chartSecondary', L.chart.secondary, D.chart.secondary)}
+${dynProp('chartGrid', L.chart.grid, D.chart.grid)}
     }
 
     public enum Radius {
@@ -559,6 +564,8 @@ ${dynProp('codeInlineFg', L.code.inlineFg, D.code.inlineFg)}
         public static let controlHeightMd: CGFloat = ${t.layout.controlHeightMd}
     }
 }
+
+public typealias NotionColors = NotionTokens.Colors
 
 public enum NotionCategory: String, CaseIterable, Sendable {
 ${catIds.map((id) => `    case ${id}`).join('\n')}

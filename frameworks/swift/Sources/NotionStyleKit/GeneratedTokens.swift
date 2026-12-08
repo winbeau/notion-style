@@ -41,6 +41,7 @@ public enum NotionTokens {
     public static let textFaint = NotionDynamicColor.make(light: (0.6078, 0.6039, 0.5922, 1.00), dark: (0.4314, 0.4627, 0.5059, 1.00))
     public static let border = NotionDynamicColor.make(light: (0.9294, 0.9255, 0.9137, 1.00), dark: (0.1882, 0.2118, 0.2392, 1.00))
     public static let borderStrong = NotionDynamicColor.make(light: (0.8627, 0.8549, 0.8314, 1.00), dark: (0.2667, 0.2980, 0.3373, 1.00))
+    public static let lineStrong = borderStrong
     public static let primary = NotionDynamicColor.make(light: (0.2157, 0.2078, 0.1843, 1.00), dark: (0.2196, 0.5451, 0.9922, 1.00))
     public static let primaryHover = NotionDynamicColor.make(light: (0.1451, 0.1373, 0.1216, 1.00), dark: (0.3451, 0.6510, 1.0000, 1.00))
     public static let primaryFg = NotionDynamicColor.make(light: (1.0000, 1.0000, 1.0000, 1.00), dark: (1.0000, 1.0000, 1.0000, 1.00))
@@ -48,6 +49,10 @@ public enum NotionTokens {
     public static let focus = NotionDynamicColor.make(light: (0.1373, 0.5137, 0.8863, 1.00), dark: (0.2196, 0.5451, 0.9922, 1.00))
     public static let codeInlineBg = NotionDynamicColor.make(light: (0.5294, 0.5137, 0.4706, 0.15), dark: (0.4314, 0.4627, 0.5059, 0.22))
     public static let codeInlineFg = NotionDynamicColor.make(light: (0.9216, 0.3412, 0.3412, 1.00), dark: (1.0000, 0.4824, 0.4471, 1.00))
+    public static let highlightFlashBg = NotionDynamicColor.make(light: (1.0000, 0.8353, 0.3098, 0.45), dark: (0.8235, 0.6000, 0.1333, 0.35))
+    public static let chartPrimary = NotionDynamicColor.make(light: (0.1373, 0.5137, 0.8863, 1.00), dark: (0.3451, 0.6510, 1.0000, 1.00))
+    public static let chartSecondary = NotionDynamicColor.make(light: (0.2039, 0.6588, 0.5882, 1.00), dark: (0.2471, 0.7255, 0.3137, 1.00))
+    public static let chartGrid = NotionDynamicColor.make(light: (0.9294, 0.9255, 0.9137, 1.00), dark: (0.1882, 0.2118, 0.2392, 1.00))
     }
 
     public enum Radius {
@@ -67,6 +72,8 @@ public enum NotionTokens {
         public static let controlHeightMd: CGFloat = 36
     }
 }
+
+public typealias NotionColors = NotionTokens.Colors
 
 public enum NotionCategory: String, CaseIterable, Sendable {
     case research
