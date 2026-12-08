@@ -26,6 +26,10 @@ import swiftTokens from '../../frameworks/swift/Sources/NotionStyleKit/Generated
 import swiftComponents from '../../frameworks/swift/Sources/NotionStyleKit/Components.swift?raw'
 import swiftWorkspaceComponents from '../../frameworks/swift/Sources/NotionStyleKit/WorkspaceComponents.swift?raw'
 import swiftApi from '../../frameworks/swift/Sources/NotionStyleKit/APIClient.swift?raw'
+import swiftInteraction from '../../frameworks/swift/Sources/NotionStyleKit/Interaction.swift?raw'
+import swiftControls from '../../frameworks/swift/Sources/NotionStyleKit/Controls.swift?raw'
+import swiftDataTable from '../../frameworks/swift/Sources/NotionStyleKit/DataTable.swift?raw'
+import swiftWindowChrome from '../../frameworks/swift/Sources/NotionStyleKit/WindowChrome.swift?raw'
 
 import csharpLightXaml from '../../frameworks/csharp/NotionStyle.Wpf/Themes/NotionTokens.Light.xaml?raw'
 import csharpControlsXaml from '../../frameworks/csharp/NotionStyle.Wpf/Themes/NotionControls.xaml?raw'
@@ -112,6 +116,7 @@ const STACKS: Array<{
       ['Target', 'macOS 14+ / iOS 17+'],
       ['Appearance', 'NSColor / UIColor'],
       ['Hit Area', '.contentShape(Rect)'],
+      ['Hover', 'interaction.* overlay'],
       ['Concurrency', 'Sendable Actor'],
     ],
     files: [
@@ -119,6 +124,10 @@ const STACKS: Array<{
       { path: 'frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift', lang: 'swift', tag: 'Compiled', code: swiftTokens },
       { path: 'frameworks/swift/Sources/NotionStyleKit/Components.swift', lang: 'swift', tag: 'Views', code: swiftComponents },
       { path: 'frameworks/swift/Sources/NotionStyleKit/WorkspaceComponents.swift', lang: 'swift', tag: 'Workspace', code: swiftWorkspaceComponents },
+      { path: 'frameworks/swift/Sources/NotionStyleKit/Interaction.swift', lang: 'swift', tag: 'Hover', code: swiftInteraction },
+      { path: 'frameworks/swift/Sources/NotionStyleKit/Controls.swift', lang: 'swift', tag: 'Inputs', code: swiftControls },
+      { path: 'frameworks/swift/Sources/NotionStyleKit/DataTable.swift', lang: 'swift', tag: 'Table', code: swiftDataTable },
+      { path: 'frameworks/swift/Sources/NotionStyleKit/WindowChrome.swift', lang: 'swift', tag: 'Chrome', code: swiftWindowChrome },
       { path: 'frameworks/swift/Sources/NotionStyleKit/APIClient.swift', lang: 'swift', tag: 'Actor', code: swiftApi },
     ],
   },
