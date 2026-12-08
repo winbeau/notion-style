@@ -4,6 +4,7 @@ import { CodeBlock, NotionCard } from '../../frameworks/react-ts'
 import { SectionHeader } from '../components/SectionHeader'
 
 import coreTokensJson from '../../core/tokens.json?raw'
+import coreTokensSchema from '../../core/tokens.schema.json?raw'
 import coreTokensCss from '../../core/generated/tokens.css?raw'
 import coreProseCss from '../../core/css/prose-notion.css?raw'
 
@@ -23,6 +24,7 @@ import vueTriadSfc from '../../frameworks/vue-ts/components/StateTriad.vue?raw'
 import swiftPackage from '../../frameworks/swift/Package.swift?raw'
 import swiftTokens from '../../frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift?raw'
 import swiftComponents from '../../frameworks/swift/Sources/NotionStyleKit/Components.swift?raw'
+import swiftWorkspaceComponents from '../../frameworks/swift/Sources/NotionStyleKit/WorkspaceComponents.swift?raw'
 import swiftApi from '../../frameworks/swift/Sources/NotionStyleKit/APIClient.swift?raw'
 
 import csharpLightXaml from '../../frameworks/csharp/NotionStyle.Wpf/Themes/NotionTokens.Light.xaml?raw'
@@ -63,6 +65,7 @@ const STACKS: Array<{
     ],
     files: [
       { path: 'core/tokens.json', lang: 'json', tag: 'SSOT', code: coreTokensJson },
+      { path: 'core/tokens.schema.json', lang: 'json', tag: 'Schema', code: coreTokensSchema },
       { path: 'core/generated/tokens.css', lang: 'css', tag: 'Compiled', code: coreTokensCss },
       { path: 'core/css/prose-notion.css', lang: 'css', tag: 'Prose', code: coreProseCss },
     ],
@@ -115,6 +118,7 @@ const STACKS: Array<{
       { path: 'frameworks/swift/Package.swift', lang: 'swift', tag: 'SPM', code: swiftPackage },
       { path: 'frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift', lang: 'swift', tag: 'Compiled', code: swiftTokens },
       { path: 'frameworks/swift/Sources/NotionStyleKit/Components.swift', lang: 'swift', tag: 'Views', code: swiftComponents },
+      { path: 'frameworks/swift/Sources/NotionStyleKit/WorkspaceComponents.swift', lang: 'swift', tag: 'Workspace', code: swiftWorkspaceComponents },
       { path: 'frameworks/swift/Sources/NotionStyleKit/APIClient.swift', lang: 'swift', tag: 'Actor', code: swiftApi },
     ],
   },
