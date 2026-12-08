@@ -19,6 +19,12 @@ export const notionTailwindPreset: Partial<Config> = {
         'border-subtle': 'var(--color-border)',
         'border-strong': 'var(--line-strong)',
         link: 'var(--color-link)',
+        interaction: {
+          hover: 'var(--interaction-hover)',
+          selected: 'var(--interaction-selected)',
+          pressed: 'var(--interaction-pressed)',
+        },
+        'focus-ring': 'var(--focus-ring)',
         brand: {
           DEFAULT: 'var(--color-primary)',
           hover: 'var(--color-primary-hover)',

@@ -151,6 +151,12 @@ function generateCss(t) {
       `  --code-inline-fg: ${theme.code.inlineFg};`,
       `  --highlight-flash-bg: ${theme.highlight.flashBg};`,
       ``,
+      `  /* Interaction overlays (surface-agnostic hover / selected / pressed + focus halo) */`,
+      `  --interaction-hover: ${theme.interaction.hover};`,
+      `  --interaction-selected: ${theme.interaction.selected};`,
+      `  --interaction-pressed: ${theme.interaction.pressed};`,
+      `  --focus-ring: ${theme.interaction.focusRing};`,
+      ``,
       `  /* Charts */`,
       `  --chart-blue: ${theme.chart.primary};`,
       `  --chart-teal: ${theme.chart.secondary};`,
@@ -542,6 +548,10 @@ ${dynProp('focus', L.brand.focus, D.brand.focus)}
 ${dynProp('codeInlineBg', L.code.inlineBg, D.code.inlineBg)}
 ${dynProp('codeInlineFg', L.code.inlineFg, D.code.inlineFg)}
 ${dynProp('highlightFlashBg', L.highlight.flashBg, D.highlight.flashBg)}
+${dynProp('interactionHover', L.interaction.hover, D.interaction.hover)}
+${dynProp('interactionSelected', L.interaction.selected, D.interaction.selected)}
+${dynProp('interactionPressed', L.interaction.pressed, D.interaction.pressed)}
+${dynProp('focusRing', L.interaction.focusRing, D.interaction.focusRing)}
 ${dynProp('chartPrimary', L.chart.primary, D.chart.primary)}
 ${dynProp('chartSecondary', L.chart.secondary, D.chart.secondary)}
 ${dynProp('chartGrid', L.chart.grid, D.chart.grid)}
@@ -675,6 +685,12 @@ ${colorBrushPair('PrimaryHover', theme.brand.primaryHover)}
 ${colorBrushPair('PrimaryFg', theme.brand.primaryFg)}
 ${colorBrushPair('Link', theme.brand.link)}
 ${colorBrushPair('Focus', theme.brand.focus)}
+
+    <!-- Interaction Overlays -->
+${colorBrushPair('Interaction.Hover', theme.interaction.hover)}
+${colorBrushPair('Interaction.Selected', theme.interaction.selected)}
+${colorBrushPair('Interaction.Pressed', theme.interaction.pressed)}
+${colorBrushPair('FocusRing', theme.interaction.focusRing)}
 
     <!-- Categories -->
 ${catIds

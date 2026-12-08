@@ -42,6 +42,12 @@ export const NOTION_TOKENS = {
       "highlight": {
         "flashBg": "rgba(255, 213, 79, 0.45)"
       },
+      "interaction": {
+        "hover": "rgba(55, 53, 47, 0.05)",
+        "selected": "rgba(55, 53, 47, 0.08)",
+        "pressed": "rgba(55, 53, 47, 0.12)",
+        "focusRing": "rgba(35, 131, 226, 0.28)"
+      },
       "chart": {
         "primary": "#2383e2",
         "secondary": "#34a896",
@@ -85,6 +91,12 @@ export const NOTION_TOKENS = {
       },
       "highlight": {
         "flashBg": "rgba(210, 153, 34, 0.35)"
+      },
+      "interaction": {
+        "hover": "rgba(177, 186, 196, 0.08)",
+        "selected": "rgba(177, 186, 196, 0.12)",
+        "pressed": "rgba(177, 186, 196, 0.16)",
+        "focusRing": "rgba(56, 139, 253, 0.35)"
       },
       "chart": {
         "primary": "#58a6ff",

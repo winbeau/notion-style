@@ -142,6 +142,7 @@
         "brand",
         "code",
         "highlight",
+        "interaction",
         "chart",
         "shadow"
       ],
@@ -214,6 +215,18 @@
           "required": ["flashBg"],
           "properties": {
             "flashBg": { "$ref": "#/definitions/colorValue" }
+          }
+        },
+        "interaction": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Translucent ink overlays composited over ANY surface (bg, bgSubtle, bgElevated) for hover / selected / pressed rows, plus the focus halo for text inputs. Unlike the opaque surface.bgHover they stay visible on the subtle sidebar surface.",
+          "required": ["hover", "selected", "pressed", "focusRing"],
+          "properties": {
+            "hover": { "$ref": "#/definitions/colorValue" },
+            "selected": { "$ref": "#/definitions/colorValue" },
+            "pressed": { "$ref": "#/definitions/colorValue" },
+            "focusRing": { "$ref": "#/definitions/colorValue" }
           }
         },
         "chart": {

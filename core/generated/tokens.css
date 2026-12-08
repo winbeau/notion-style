@@ -34,6 +34,12 @@
   --code-inline-fg: #eb5757;
   --highlight-flash-bg: rgba(255, 213, 79, 0.45);
 
+  /* Interaction overlays (surface-agnostic hover / selected / pressed + focus halo) */
+  --interaction-hover: rgba(55, 53, 47, 0.05);
+  --interaction-selected: rgba(55, 53, 47, 0.08);
+  --interaction-pressed: rgba(55, 53, 47, 0.12);
+  --focus-ring: rgba(35, 131, 226, 0.28);
+
   /* Charts */
   --chart-blue: #2383e2;
   --chart-teal: #34a896;
@@ -174,6 +180,12 @@
   --code-inline-bg: rgba(110, 118, 129, 0.22);
   --code-inline-fg: #ff7b72;
   --highlight-flash-bg: rgba(210, 153, 34, 0.35);
+
+  /* Interaction overlays (surface-agnostic hover / selected / pressed + focus halo) */
+  --interaction-hover: rgba(177, 186, 196, 0.08);
+  --interaction-selected: rgba(177, 186, 196, 0.12);
+  --interaction-pressed: rgba(177, 186, 196, 0.16);
+  --focus-ring: rgba(56, 139, 253, 0.35);
 
   /* Charts */
   --chart-blue: #58a6ff;
