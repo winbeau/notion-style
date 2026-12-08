@@ -12,5 +12,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "NotionStyleKit"),
+        .testTarget(
+            name: "NotionStyleKitTests",
+            dependencies: ["NotionStyleKit"]
+        ),
     ]
 )
