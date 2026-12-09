@@ -23,24 +23,27 @@ public enum NotionFont {
         .system(size: size, weight: weight, design: .monospaced)
     }
 
+    // Sizes come from `typography.scale.*.desktop` (NotionTokens.FontSize).
+
     /// 30pt serif bold — one per page.
-    public static let display = serif(30, weight: .bold)
+    public static let display = serif(NotionTokens.FontSize.display, weight: .bold)
     /// 19pt serif semibold — section headings inside a page.
-    public static let title = serif(19, weight: .semibold)
-    /// 14pt sans semibold — card titles, primary row text.
-    public static let headline = sans(14, weight: .semibold)
+    public static let title = serif(NotionTokens.FontSize.title, weight: .semibold)
+    /// 14pt sans semibold — card titles, primary row text (desktop density keeps
+    /// card titles sans; serif is reserved for page and section titles).
+    public static let headline = sans(NotionTokens.FontSize.headline, weight: .semibold)
     /// 13pt sans — default body / property values.
-    public static let body = sans(13)
+    public static let body = sans(NotionTokens.FontSize.body)
     /// 12.5pt sans medium — controls (buttons, menus, inputs).
-    public static let control = sans(12.5, weight: .medium)
+    public static let control = sans(NotionTokens.FontSize.control, weight: .medium)
     /// 12pt sans — secondary lines, notes.
-    public static let callout = sans(12)
+    public static let callout = sans(NotionTokens.FontSize.callout)
     /// 11pt sans — tertiary meta.
-    public static let caption = sans(11)
+    public static let caption = sans(NotionTokens.FontSize.caption)
     /// 12pt mono — dates, URLs, emails.
-    public static let monoBody = mono(12)
+    public static let monoBody = mono(NotionTokens.FontSize.mono)
     /// 11pt mono medium — counts, tabular figures.
-    public static let monoCaption = mono(11, weight: .medium)
+    public static let monoCaption = mono(NotionTokens.FontSize.caption, weight: .medium)
 }
 
 // MARK: - Divider
@@ -259,7 +262,7 @@ public struct NotionStatStrip: View {
                     if let detail = stat.detail {
                         Text(detail)
                             .font(NotionFont.caption)
-                            .foregroundStyle(NotionTokens.Colors.textFaint)
+                            .foregroundStyle(NotionTokens.Colors.textMuted)
                             .lineLimit(1)
                     }
                 }
@@ -285,8 +288,6 @@ public struct NotionStatStrip: View {
 /// the token `panel` shadow — dark mode gets a deeper shadow instead of the
 /// invisible 0.08 black used by ad-hoc toasts.
 public struct NotionToast: View {
-    @Environment(\.colorScheme) private var colorScheme
-
     public var message: String
     public var status: NotionStatus
 
@@ -311,7 +312,7 @@ public struct NotionToast: View {
             RoundedRectangle(cornerRadius: NotionTokens.Radius.md, style: .continuous)
                 .strokeBorder(NotionTokens.Colors.border, lineWidth: 1)
         )
-        .shadow(color: .black.opacity(colorScheme == .dark ? 0.42 : 0.06), radius: 12, x: 0, y: 6)
+        .notionShadow(NotionTokens.Shadow.panel)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
     }
@@ -343,7 +344,7 @@ public struct NotionFormField<Control: View>: View {
                     Text("*")
                         .font(NotionFont.sans(12, weight: .medium))
                         .foregroundStyle(NotionTokens.Colors.textFaint)
-                        .accessibilityLabel("required")
+                        .accessibilityLabel("必填")
                 }
             }
             control

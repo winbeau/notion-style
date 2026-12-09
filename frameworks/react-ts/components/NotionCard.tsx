@@ -14,10 +14,11 @@ export const NotionCard = React.forwardRef<HTMLDivElement, NotionCardProps>(
     <div
       ref={ref}
       className={cn(
-        'rounded-md border border-border-subtle text-text shadow-card transition duration-150',
+        'rounded-md border border-border-subtle text-text shadow-card transition',
         subtle ? 'bg-bg-subtle' : 'bg-bg',
+        // PARADIGM §3.4: hover only composites the overlay; border, fill and cursor stay.
         interactive &&
-          'cursor-pointer hover:-translate-y-0.5 hover:border-border-strong hover:bg-bg-subtle hover:shadow-panel',
+          'cursor-default hover:bg-overlay-hover active:bg-overlay-pressed focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus',
         className,
       )}
       {...props}
@@ -81,7 +82,7 @@ export function NotionArticleCard({
     <article
       data-cat={item.category}
       className={cn(
-        'group flex h-full flex-col rounded-md border border-border-subtle bg-bg p-4 shadow-card transition duration-150 hover:border-border-strong hover:bg-bg-subtle',
+        'group flex h-full flex-col rounded-md border border-border-subtle bg-bg p-4 shadow-card transition hover:bg-overlay-hover',
         compact && 'w-72 shrink-0',
         className,
       )}
@@ -96,7 +97,7 @@ export function NotionArticleCard({
       <h3
         className={cn(
           'mb-1.5 line-clamp-2 font-serif font-semibold leading-snug text-text',
-          compact ? 'text-base' : 'text-lg',
+          compact ? 'text-base' : 'text-headline',
         )}
       >
         <HighlightedText text={item.title} query={highlightQuery} />
@@ -123,8 +124,8 @@ export function NotionArticleCard({
             onClick={() => onLike?.(item.id)}
             aria-pressed={Boolean(item.liked)}
             className={cn(
-              'inline-flex items-center gap-1 rounded-xs px-1 py-0.5 transition hover:bg-bg-hover hover:text-text',
-              item.liked && 'text-cat-research hover:text-cat-research',
+              'inline-flex items-center gap-1 rounded-xs px-1 py-0.5 transition hover:bg-interaction-hover hover:text-text focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus',
+              item.liked && 'text-status-danger-fg hover:text-status-danger-fg',
             )}
           >
             <Heart

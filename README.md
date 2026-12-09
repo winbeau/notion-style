@@ -11,10 +11,11 @@
 ```text
 notion-style/
 ├── core/                        # 共用核心范式 & 单一事实源
-│   ├── tokens.json              # Single Source of Truth（亮/暗双主题、7 分类、4 状态、字体、圆角三档）
+│   ├── tokens.json              # Single Source of Truth（亮/暗双主题、7 分类、5 状态、字号角色、间距、圆角三档）
 │   ├── css/
 │   │   ├── prose-notion.css     # Source Serif 4 + Noto Serif SC 长文排版与批注高亮 (Light + Dark)
-│   │   └── scrollbar-notion.css # Notion 胶囊细滚动条
+│   │   ├── scrollbar-notion.css # Notion 胶囊细滚动条
+│   │   └── components-notion.css # Web 组件规范样式（.ns-*），React / Vue 表单与工作区组件共用
 │   ├── generated/               # 由 scripts/build-tokens.mjs 自动编译
 │   │   ├── tokens.css           # CSS 变量 + 自动推导的 shadcn HSL 槽位
 │   │   └── tokens.ts            # TypeScript 强类型 Token 常量与运行时读取函数
@@ -22,7 +23,7 @@ notion-style/
 │       ├── PARADIGM.md          # 跨框架统一设计范式总纲（含 30 秒微调指南）
 │       └── REPO_LINEAGE.md      # GitHub 全仓库设计谱系与可复用资产盘点
 ├── frameworks/                  # 六大技术栈开箱即用可复用组件与排版底座
-│   ├── react-ts/                # Tailwind Preset + 6 态按钮/卡片/徽章 + 异步三态组件 + Zod/SSE 请求器
+│   ├── react-ts/                # Tailwind Preset + 按钮/卡片/徽章 + 表单与工作区组件 + 异步三态 + Zod/SSE 请求器
 │   ├── vue-ts/                  # Element Plus 双主题桥接 CSS + Vue 3 <script setup> 组件与 Composables
 │   ├── swift/                   # NotionStyleKit Swift Package (macOS 14+/iOS 17+ 动态外观组件 + Actor API)
 │   ├── csharp/                  # NotionStyle.Wpf (.NET 8 XAML 双主题字典 + DynamicResource 模板 + MVVM)
@@ -38,9 +39,11 @@ notion-style/
 │   └── notion-style-latex/
 ├── scripts/
 │   ├── build-tokens.mjs         # tokens.json -> CSS / TS / Vue / Swift / XAML / Python / LaTeX 多端编译器
+│   ├── check-xaml.py            # 无需 .NET SDK 的 WPF 资源引用静态校验
 │   ├── register-skills.sh       # macOS / Linux 一键跨 Agent 平台注册 CLI
 │   └── register-skills.ps1      # Windows PowerShell 一键跨 Agent 平台注册脚本
 ├── plugin.json                  # Google Antigravity 原生插件清单
+├── design-system/               # Claude Design System 镜像的生成脚本与产物（build_tokens.py / previews.py / build_site.py → project/）
 └── src/                         # 交互式风格资源站（支持在线微调、组件沙盒、五端源码复制、命令生成）
 ```
 

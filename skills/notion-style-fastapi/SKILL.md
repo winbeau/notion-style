@@ -25,7 +25,7 @@ Copy or install [`frameworks/fastapi/notion_style_api/`](../../frameworks/fastap
 
 - **Static Upload Hardening** ([`security.py`](../../frameworks/fastapi/notion_style_api/security.py)): Validate filenames with `validate_upload_filename()` (blocks `.svg/.html/.htm/.xml/.js`) and mount uploads via `HardenedStaticFiles` (`X-Content-Type-Options: nosniff`).
 - **Proxy-Safe SSE Streaming** ([`sse.py`](../../frameworks/fastapi/notion_style_api/sse.py)): Emit frames with `format_sse_event(payload, event=...)` and wrap async iterators with `sse_response()` (`X-Accel-Buffering: no`), matching `streamSse()` in `frameworks/react-ts/api/client.ts`.
-- **Server-Side Brand Tokens** ([`tokens.py`](../../frameworks/fastapi/notion_style_api/tokens.py)): Import `CategoryId`, `StatusId`, `LIGHT_PALETTE`, `DARK_PALETTE`, and `notion_status_page_css()`.
+- **Server-Side Brand Tokens** ([`tokens.py`](../../frameworks/fastapi/notion_style_api/tokens.py)): Import `CategoryId`, `StatusId`, `LIGHT_PALETTE`, `DARK_PALETTE`, `LIGHT_STATUS_COLORS` / `DARK_STATUS_COLORS`, `LIGHT_CATEGORY_COLORS` / `DARK_CATEGORY_COLORS`, `STATUS_LABELS`, `RADII`, `SPACING`, `FONT_SIZES_PX`, `MOTION_MS`, and `notion_status_page_css()` (light and dark via `prefers-color-scheme`).
 
 ## 3. Verification Checklist
 

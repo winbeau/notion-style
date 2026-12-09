@@ -22,12 +22,14 @@ Follow this workflow when building or styling React + TypeScript applications. A
 
 Copy or import directly from [`frameworks/react-ts/`](../../frameworks/react-ts/index.ts):
 
-1. **Buttons & Cards**: `NotionButton` (`primary` | `secondary` | `outline` | `ghost` | `danger` | `success`), `NotionCard`, `NotionArticleCard` ([`NotionCard.tsx`](../../frameworks/react-ts/components/NotionCard.tsx)).
+1. **Buttons & Cards**: `NotionButton` (variants `primary` | `quiet` | `ghost` | `link` | `danger` | `success`, with `secondary` / `outline` kept as aliases of `quiet`; sizes `xs` 26 | `sm` 32 | `md` 36 | `lg` 40 | `icon`), `NotionCard`, `NotionArticleCard` ([`NotionCard.tsx`](../../frameworks/react-ts/components/NotionCard.tsx)).
 2. **Semantic Badges**: `CategoryBadge` (`dot` | `chip` | `icon-chip` | `full`) & `StatusBadge` ([`Badges.tsx`](../../frameworks/react-ts/components/Badges.tsx)).
 3. **Async Triad**: `LoadingSkeleton` (`list` | `card` | `paragraph`), `EmptyState`, `ErrorState` ([`StateTriad.tsx`](../../frameworks/react-ts/components/StateTriad.tsx)).
 4. **Prose & Code**: Wrap Markdown output in `<div className="prose-notion">` and render fenced blocks with [`CodeBlock.tsx`](../../frameworks/react-ts/components/CodeBlock.tsx).
-5. **Theme & Motion**: `useNotionTheme()` ([`useNotionTheme.ts`](../../frameworks/react-ts/hooks/useNotionTheme.ts)) toggles `html.dark`; `useScrollProgressVar()` ([`motion.ts`](../../frameworks/react-ts/hooks/motion.ts)) drives compositor-only scroll animations.
-6. **Data Layer**: Route all HTTP calls through `request<T>({ method, path, schema })` ([`api/client.ts`](../../frameworks/react-ts/api/client.ts)) for automatic Zod boundary parsing, FastAPI `{ detail }` error extraction, `registerMock()` dev mocking, and `streamSse()` SSE streaming.
+5. **Form Controls** ([`Controls.tsx`](../../frameworks/react-ts/components/Controls.tsx)): `NotionTextField`, `NotionTextEditor`, `NotionSwitch`, `NotionCheckbox`, `NotionSelect`, `NotionChip`, `NotionTabBar`, `NotionFormField`, `NotionFormSection`, `NotionSheetScaffold`.
+6. **Workspace Primitives** ([`Workspace.tsx`](../../frameworks/react-ts/components/Workspace.tsx)): `NotionBadge`, `NotionAvatar`, `NotionCallout` (`neutral` | `info` | `success` | `warning` | `danger`), `NotionPropertyRow`, `NotionStatStrip`, `NotionProgressBar`, `NotionToast`, `NotionSidebar` / `NotionSidebarRow`, `NotionSectionHeader`, `NotionDataTable`. Items 5–6 render the shared `.ns-*` classes, so import [`core/css/components-notion.css`](../../core/css/components-notion.css) once next to `tokens.css`.
+7. **Theme & Motion**: `useNotionTheme()` ([`useNotionTheme.ts`](../../frameworks/react-ts/hooks/useNotionTheme.ts)) toggles `html.dark`; `useScrollProgressVar()` ([`motion.ts`](../../frameworks/react-ts/hooks/motion.ts)) drives compositor-only scroll animations.
+8. **Data Layer**: Route all HTTP calls through `request<T>({ method, path, schema })` ([`api/client.ts`](../../frameworks/react-ts/api/client.ts)) for automatic Zod boundary parsing, FastAPI `{ detail }` error extraction, `registerMock()` dev mocking, and `streamSse()` SSE streaming.
 
 ## 3. Verification Checklist
 

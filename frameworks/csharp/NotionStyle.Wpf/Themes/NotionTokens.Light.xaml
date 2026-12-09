@@ -1,6 +1,7 @@
 <!-- AUTO-GENERATED FROM core/tokens.json (LIGHT THEME) — DO NOT EDIT DIRECTLY -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Surfaces & Text -->
     <Color x:Key="Notion.Bg.Color">#FFFFFF</Color>
@@ -13,14 +14,22 @@
     <SolidColorBrush x:Key="Notion.BgElevated.Brush" Color="{StaticResource Notion.BgElevated.Color}" />
     <Color x:Key="Notion.Text.Color">#37352F</Color>
     <SolidColorBrush x:Key="Notion.Text.Brush" Color="{StaticResource Notion.Text.Color}" />
-    <Color x:Key="Notion.TextMuted.Color">#787774</Color>
+    <Color x:Key="Notion.TextMuted.Color">#72716E</Color>
     <SolidColorBrush x:Key="Notion.TextMuted.Brush" Color="{StaticResource Notion.TextMuted.Color}" />
-    <Color x:Key="Notion.TextFaint.Color">#9B9A97</Color>
+    <Color x:Key="Notion.TextFaint.Color">#8F8E8B</Color>
     <SolidColorBrush x:Key="Notion.TextFaint.Brush" Color="{StaticResource Notion.TextFaint.Color}" />
     <Color x:Key="Notion.Border.Color">#EDECE9</Color>
     <SolidColorBrush x:Key="Notion.Border.Brush" Color="{StaticResource Notion.Border.Color}" />
     <Color x:Key="Notion.BorderStrong.Color">#DCDAD4</Color>
     <SolidColorBrush x:Key="Notion.BorderStrong.Brush" Color="{StaticResource Notion.BorderStrong.Color}" />
+    <Color x:Key="Notion.BorderControl.Color">#8F8E8B</Color>
+    <SolidColorBrush x:Key="Notion.BorderControl.Brush" Color="{StaticResource Notion.BorderControl.Color}" />
+    <Color x:Key="Notion.GlowWarm.Color">#0FD9730D</Color>
+    <SolidColorBrush x:Key="Notion.GlowWarm.Brush" Color="{StaticResource Notion.GlowWarm.Color}" />
+    <Color x:Key="Notion.GlowCool.Color">#0D0B6E99</Color>
+    <SolidColorBrush x:Key="Notion.GlowCool.Brush" Color="{StaticResource Notion.GlowCool.Color}" />
+    <Color x:Key="Notion.GridLine.Color">#0F37352F</Color>
+    <SolidColorBrush x:Key="Notion.GridLine.Brush" Color="{StaticResource Notion.GridLine.Color}" />
 
     <!-- Brand & Focus -->
     <Color x:Key="Notion.Primary.Color">#37352F</Color>
@@ -29,7 +38,7 @@
     <SolidColorBrush x:Key="Notion.PrimaryHover.Brush" Color="{StaticResource Notion.PrimaryHover.Color}" />
     <Color x:Key="Notion.PrimaryFg.Color">#FFFFFF</Color>
     <SolidColorBrush x:Key="Notion.PrimaryFg.Brush" Color="{StaticResource Notion.PrimaryFg.Color}" />
-    <Color x:Key="Notion.Link.Color">#2383E2</Color>
+    <Color x:Key="Notion.Link.Color">#0172CF</Color>
     <SolidColorBrush x:Key="Notion.Link.Brush" Color="{StaticResource Notion.Link.Color}" />
     <Color x:Key="Notion.Focus.Color">#2383E2</Color>
     <SolidColorBrush x:Key="Notion.Focus.Brush" Color="{StaticResource Notion.Focus.Color}" />
@@ -44,33 +53,82 @@
     <Color x:Key="Notion.FocusRing.Color">#472383E2</Color>
     <SolidColorBrush x:Key="Notion.FocusRing.Brush" Color="{StaticResource Notion.FocusRing.Color}" />
 
+    <!-- Code & Highlight -->
+    <Color x:Key="Notion.Code.InlineBg.Color">#26878378</Color>
+    <SolidColorBrush x:Key="Notion.Code.InlineBg.Brush" Color="{StaticResource Notion.Code.InlineBg.Color}" />
+    <Color x:Key="Notion.Code.InlineFg.Color">#C12D35</Color>
+    <SolidColorBrush x:Key="Notion.Code.InlineFg.Brush" Color="{StaticResource Notion.Code.InlineFg.Color}" />
+    <Color x:Key="Notion.Highlight.FlashBg.Color">#73FFD54F</Color>
+    <SolidColorBrush x:Key="Notion.Highlight.FlashBg.Brush" Color="{StaticResource Notion.Highlight.FlashBg.Color}" />
+
+    <!-- Charts (Series.N is the fixed categorical order) -->
+    <Color x:Key="Notion.Chart.Primary.Color">#2383E2</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Primary.Brush" Color="{StaticResource Notion.Chart.Primary.Color}" />
+    <Color x:Key="Notion.Chart.Secondary.Color">#2FA492</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Secondary.Brush" Color="{StaticResource Notion.Chart.Secondary.Color}" />
+    <Color x:Key="Notion.Chart.Grid.Color">#EDECE9</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Grid.Brush" Color="{StaticResource Notion.Chart.Grid.Color}" />
+    <Color x:Key="Notion.Chart.Series1.Color">#2383E2</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series1.Brush" Color="{StaticResource Notion.Chart.Series1.Color}" />
+    <Color x:Key="Notion.Chart.Series2.Color">#2FA492</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series2.Brush" Color="{StaticResource Notion.Chart.Series2.Color}" />
+    <Color x:Key="Notion.Chart.Series3.Color">#E03E3E</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series3.Brush" Color="{StaticResource Notion.Chart.Series3.Color}" />
+    <Color x:Key="Notion.Chart.Series4.Color">#9065B0</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series4.Brush" Color="{StaticResource Notion.Chart.Series4.Color}" />
+    <Color x:Key="Notion.Chart.Series5.Color">#D9730D</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series5.Brush" Color="{StaticResource Notion.Chart.Series5.Color}" />
+    <Color x:Key="Notion.Chart.Series6.Color">#B8405E</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series6.Brush" Color="{StaticResource Notion.Chart.Series6.Color}" />
+    <Color x:Key="Notion.Chart.Series7.Color">#BE8947</Color>
+    <SolidColorBrush x:Key="Notion.Chart.Series7.Brush" Color="{StaticResource Notion.Chart.Series7.Color}" />
+
+    <!-- Shadows (first blurred layer of shadow.*) -->
+    <DropShadowEffect x:Key="Notion.Shadow.Card" BlurRadius="2" ShadowDepth="1" Direction="270" Color="#000000" Opacity="0.04" />
+    <DropShadowEffect x:Key="Notion.Shadow.Panel" BlurRadius="24" ShadowDepth="8" Direction="270" Color="#37352F" Opacity="0.06" />
+    <DropShadowEffect x:Key="Notion.Shadow.Dialog" BlurRadius="40" ShadowDepth="14" Direction="270" Color="#37352F" Opacity="0.12" />
+
     <!-- Categories -->
     <Color x:Key="Notion.Cat.Research.Fg.Color">#E03E3E</Color>
     <SolidColorBrush x:Key="Notion.Cat.Research.Fg.Brush" Color="{StaticResource Notion.Cat.Research.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Research.Text.Color">#C72129</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Research.Text.Brush" Color="{StaticResource Notion.Cat.Research.Text.Color}" />
     <Color x:Key="Notion.Cat.Research.Bg.Color">#1FE03E3E</Color>
     <SolidColorBrush x:Key="Notion.Cat.Research.Bg.Brush" Color="{StaticResource Notion.Cat.Research.Bg.Color}" />
     <Color x:Key="Notion.Cat.Course.Fg.Color">#D9730D</Color>
     <SolidColorBrush x:Key="Notion.Cat.Course.Fg.Brush" Color="{StaticResource Notion.Cat.Course.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Course.Text.Color">#A25404</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Course.Text.Brush" Color="{StaticResource Notion.Cat.Course.Text.Color}" />
     <Color x:Key="Notion.Cat.Course.Bg.Color">#1FD9730D</Color>
     <SolidColorBrush x:Key="Notion.Cat.Course.Bg.Brush" Color="{StaticResource Notion.Cat.Course.Bg.Color}" />
     <Color x:Key="Notion.Cat.Recommend.Fg.Color">#9065B0</Color>
     <SolidColorBrush x:Key="Notion.Cat.Recommend.Fg.Brush" Color="{StaticResource Notion.Cat.Recommend.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Recommend.Text.Color">#80569F</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Recommend.Text.Brush" Color="{StaticResource Notion.Cat.Recommend.Text.Color}" />
     <Color x:Key="Notion.Cat.Recommend.Bg.Color">#1F9065B0</Color>
     <SolidColorBrush x:Key="Notion.Cat.Recommend.Bg.Brush" Color="{StaticResource Notion.Cat.Recommend.Bg.Color}" />
     <Color x:Key="Notion.Cat.Competition.Fg.Color">#B8405E</Color>
     <SolidColorBrush x:Key="Notion.Cat.Competition.Fg.Brush" Color="{StaticResource Notion.Cat.Competition.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Competition.Text.Color">#B23A59</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Competition.Text.Brush" Color="{StaticResource Notion.Cat.Competition.Text.Color}" />
     <Color x:Key="Notion.Cat.Competition.Bg.Color">#1FB8405E</Color>
     <SolidColorBrush x:Key="Notion.Cat.Competition.Bg.Brush" Color="{StaticResource Notion.Cat.Competition.Bg.Color}" />
     <Color x:Key="Notion.Cat.Kaggle.Fg.Color">#0B6E99</Color>
     <SolidColorBrush x:Key="Notion.Cat.Kaggle.Fg.Brush" Color="{StaticResource Notion.Cat.Kaggle.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Kaggle.Text.Color">#096D98</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Kaggle.Text.Brush" Color="{StaticResource Notion.Cat.Kaggle.Text.Color}" />
     <Color x:Key="Notion.Cat.Kaggle.Bg.Color">#1F0B6E99</Color>
     <SolidColorBrush x:Key="Notion.Cat.Kaggle.Bg.Brush" Color="{StaticResource Notion.Cat.Kaggle.Bg.Color}" />
     <Color x:Key="Notion.Cat.Tools.Fg.Color">#0F7B6C</Color>
     <SolidColorBrush x:Key="Notion.Cat.Tools.Fg.Brush" Color="{StaticResource Notion.Cat.Tools.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Tools.Text.Color">#037365</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Tools.Text.Brush" Color="{StaticResource Notion.Cat.Tools.Text.Color}" />
     <Color x:Key="Notion.Cat.Tools.Bg.Color">#1F0F7B6C</Color>
     <SolidColorBrush x:Key="Notion.Cat.Tools.Bg.Brush" Color="{StaticResource Notion.Cat.Tools.Bg.Color}" />
     <Color x:Key="Notion.Cat.Life.Fg.Color">#B5926A</Color>
     <SolidColorBrush x:Key="Notion.Cat.Life.Fg.Brush" Color="{StaticResource Notion.Cat.Life.Fg.Color}" />
+    <Color x:Key="Notion.Cat.Life.Text.Color">#85643E</Color>
+    <SolidColorBrush x:Key="Notion.Cat.Life.Text.Brush" Color="{StaticResource Notion.Cat.Life.Text.Color}" />
     <Color x:Key="Notion.Cat.Life.Bg.Color">#1FB5926A</Color>
     <SolidColorBrush x:Key="Notion.Cat.Life.Bg.Brush" Color="{StaticResource Notion.Cat.Life.Bg.Color}" />
 
@@ -81,11 +139,11 @@
     <SolidColorBrush x:Key="Notion.Status.Success.Bg.Brush" Color="{StaticResource Notion.Status.Success.Bg.Color}" />
     <Color x:Key="Notion.Status.Success.Border.Color">#520F7B6C</Color>
     <SolidColorBrush x:Key="Notion.Status.Success.Border.Brush" Color="{StaticResource Notion.Status.Success.Border.Color}" />
-    <Color x:Key="Notion.Status.Warning.Fg.Color">#D9730D</Color>
+    <Color x:Key="Notion.Status.Warning.Fg.Color">#876706</Color>
     <SolidColorBrush x:Key="Notion.Status.Warning.Fg.Brush" Color="{StaticResource Notion.Status.Warning.Fg.Color}" />
-    <Color x:Key="Notion.Status.Warning.Bg.Color">#1FD9730D</Color>
+    <Color x:Key="Notion.Status.Warning.Bg.Color">#1FDFAB01</Color>
     <SolidColorBrush x:Key="Notion.Status.Warning.Bg.Brush" Color="{StaticResource Notion.Status.Warning.Bg.Color}" />
-    <Color x:Key="Notion.Status.Warning.Border.Color">#52D9730D</Color>
+    <Color x:Key="Notion.Status.Warning.Border.Color">#52DFAB01</Color>
     <SolidColorBrush x:Key="Notion.Status.Warning.Border.Brush" Color="{StaticResource Notion.Status.Warning.Border.Color}" />
     <Color x:Key="Notion.Status.Danger.Fg.Color">#B91C1C</Color>
     <SolidColorBrush x:Key="Notion.Status.Danger.Fg.Brush" Color="{StaticResource Notion.Status.Danger.Fg.Color}" />
@@ -93,7 +151,13 @@
     <SolidColorBrush x:Key="Notion.Status.Danger.Bg.Brush" Color="{StaticResource Notion.Status.Danger.Bg.Color}" />
     <Color x:Key="Notion.Status.Danger.Border.Color">#52E03E3E</Color>
     <SolidColorBrush x:Key="Notion.Status.Danger.Border.Brush" Color="{StaticResource Notion.Status.Danger.Border.Color}" />
-    <Color x:Key="Notion.Status.Neutral.Fg.Color">#787774</Color>
+    <Color x:Key="Notion.Status.Info.Fg.Color">#096D98</Color>
+    <SolidColorBrush x:Key="Notion.Status.Info.Fg.Brush" Color="{StaticResource Notion.Status.Info.Fg.Color}" />
+    <Color x:Key="Notion.Status.Info.Bg.Color">#1F0B6E99</Color>
+    <SolidColorBrush x:Key="Notion.Status.Info.Bg.Brush" Color="{StaticResource Notion.Status.Info.Bg.Color}" />
+    <Color x:Key="Notion.Status.Info.Border.Color">#520B6E99</Color>
+    <SolidColorBrush x:Key="Notion.Status.Info.Border.Brush" Color="{StaticResource Notion.Status.Info.Border.Color}" />
+    <Color x:Key="Notion.Status.Neutral.Fg.Color">#6C6B68</Color>
     <SolidColorBrush x:Key="Notion.Status.Neutral.Fg.Brush" Color="{StaticResource Notion.Status.Neutral.Fg.Color}" />
     <Color x:Key="Notion.Status.Neutral.Bg.Color">#1A9B9A97</Color>
     <SolidColorBrush x:Key="Notion.Status.Neutral.Bg.Brush" Color="{StaticResource Notion.Status.Neutral.Bg.Color}" />
@@ -105,7 +169,45 @@
     <CornerRadius x:Key="Notion.Radius.Sm">6</CornerRadius>
     <CornerRadius x:Key="Notion.Radius.Md">8</CornerRadius>
     <CornerRadius x:Key="Notion.Radius.Lg">12</CornerRadius>
+    <CornerRadius x:Key="Notion.Radius.Xl">16</CornerRadius>
+    <CornerRadius x:Key="Notion.Radius.Pill">9999</CornerRadius>
     <FontFamily x:Key="Notion.Font.Sans">Inter Tight, Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
     <FontFamily x:Key="Notion.Font.Serif">Source Serif 4, Noto Serif SC, Georgia, Songti SC</FontFamily>
     <FontFamily x:Key="Notion.Font.Mono">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+
+    <!-- Font sizes (typography.scale.*.desktop) -->
+    <sys:Double x:Key="Notion.FontSize.Display">30</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Title">19</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Headline">14</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Body">13</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Control">12.5</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Callout">12</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Caption">11</sys:Double>
+    <sys:Double x:Key="Notion.FontSize.Mono">12</sys:Double>
+
+    <!-- Spacing -->
+    <sys:Double x:Key="Notion.Space.Xxs">2</sys:Double>
+    <sys:Double x:Key="Notion.Space.Xs">4</sys:Double>
+    <sys:Double x:Key="Notion.Space.Sm">6</sys:Double>
+    <sys:Double x:Key="Notion.Space.Md">8</sys:Double>
+    <sys:Double x:Key="Notion.Space.Lg">12</sys:Double>
+    <sys:Double x:Key="Notion.Space.Xl">16</sys:Double>
+    <sys:Double x:Key="Notion.Space.Xxl">24</sys:Double>
+    <sys:Double x:Key="Notion.Space.Xxxl">32</sys:Double>
+
+    <!-- Layout -->
+    <sys:Double x:Key="Notion.Layout.ReadingWidth">720</sys:Double>
+    <sys:Double x:Key="Notion.Layout.ContentWidth">1120</sys:Double>
+    <sys:Double x:Key="Notion.Layout.WideWidth">1400</sys:Double>
+    <sys:Double x:Key="Notion.Layout.HeaderHeight">56</sys:Double>
+    <sys:Double x:Key="Notion.Layout.ControlHeightXs">26</sys:Double>
+    <sys:Double x:Key="Notion.Layout.ControlHeightSm">32</sys:Double>
+    <sys:Double x:Key="Notion.Layout.ControlHeightMd">36</sys:Double>
+    <sys:Double x:Key="Notion.Layout.ControlHeightLg">40</sys:Double>
+    <sys:Double x:Key="Notion.Layout.TouchTarget">44</sys:Double>
+
+    <!-- Motion & State -->
+    <Duration x:Key="Notion.Motion.Fast">0:0:0.15</Duration>
+    <Duration x:Key="Notion.Motion.Spring">0:0:0.22</Duration>
+    <sys:Double x:Key="Notion.Opacity.Disabled">0.5</sys:Double>
 </ResourceDictionary>

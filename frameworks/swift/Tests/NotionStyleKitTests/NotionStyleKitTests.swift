@@ -62,15 +62,15 @@ final class NotionStyleKitTests: XCTestCase {
         XCTAssertEqual(chartPrimaryLight.r, 0x23 / 255.0, accuracy: 0.01)
         XCTAssertEqual(chartPrimaryLight.g, 0x83 / 255.0, accuracy: 0.01)
         XCTAssertEqual(chartPrimaryLight.b, 0xe2 / 255.0, accuracy: 0.01)
-        XCTAssertEqual(chartPrimaryDark.r, 0x58 / 255.0, accuracy: 0.01)
-        XCTAssertEqual(chartPrimaryDark.g, 0xa6 / 255.0, accuracy: 0.01)
-        XCTAssertEqual(chartPrimaryDark.b, 0xff / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartPrimaryDark.r, 0x52 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartPrimaryDark.g, 0xa0 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartPrimaryDark.b, 0xf8 / 255.0, accuracy: 0.01)
 
         let chartSecondaryLight = resolveSRGB(NotionColors.chartSecondary, appearanceName: .aqua)
         let chartSecondaryDark = resolveSRGB(NotionColors.chartSecondary, appearanceName: .darkAqua)
-        XCTAssertEqual(chartSecondaryLight.r, 0x34 / 255.0, accuracy: 0.01)
-        XCTAssertEqual(chartSecondaryLight.g, 0xa8 / 255.0, accuracy: 0.01)
-        XCTAssertEqual(chartSecondaryLight.b, 0x96 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartSecondaryLight.r, 0x2f / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartSecondaryLight.g, 0xa4 / 255.0, accuracy: 0.01)
+        XCTAssertEqual(chartSecondaryLight.b, 0x92 / 255.0, accuracy: 0.01)
         XCTAssertEqual(chartSecondaryDark.r, 0x3f / 255.0, accuracy: 0.01)
         XCTAssertEqual(chartSecondaryDark.g, 0xb9 / 255.0, accuracy: 0.01)
         XCTAssertEqual(chartSecondaryDark.b, 0x50 / 255.0, accuracy: 0.01)
@@ -104,10 +104,11 @@ final class NotionStyleKitTests: XCTestCase {
         for category in NotionCategory.allCases {
             XCTAssertFalse(category.label.isEmpty)
             _ = category.foreground
+            _ = category.tintForeground
             _ = category.tintBackground
         }
 
-        XCTAssertEqual(NotionStatus.allCases, [.success, .warning, .danger, .neutral])
+        XCTAssertEqual(NotionStatus.allCases, [.success, .warning, .danger, .info, .neutral])
         for status in NotionStatus.allCases {
             _ = status.foreground
             _ = status.background
@@ -222,5 +223,44 @@ final class NotionStyleKitTests: XCTestCase {
 
         let error = NotionAPIError(status: 422, detail: "Invalid deadline format", path: "/tasks")
         XCTAssertEqual(error.errorDescription, "Invalid deadline format")
+    }
+
+    // MARK: - Design-audit additions
+
+    func testTokenFamiliesAddedByTheDesignAudit() {
+        XCTAssertEqual(NotionTokens.Layout.controlHeightXs, 26)
+        XCTAssertEqual(NotionTokens.Layout.controlHeightLg, 40)
+        XCTAssertEqual(NotionControlSize.small.height, NotionTokens.Layout.controlHeightXs)
+        XCTAssertEqual(NotionTokens.FontSize.body, 13)
+        XCTAssertEqual(NotionTokens.Spacing.md, 8)
+        XCTAssertEqual(NotionTokens.Opacity.disabled, 0.5)
+        XCTAssertEqual(NotionTokens.Motion.fastDuration, 0.15)
+        XCTAssertEqual(NotionTokens.Colors.chartCategorical.count, 7)
+        XCTAssertEqual(NotionChartPalette.categorical.count, 7)
+        XCTAssertEqual(NotionTokens.Shadow.panel.light, NotionShadowLayer(radius: 12, x: 0, y: 8))
+        XCTAssertEqual(NotionTokens.Shadow.dialog.layer(for: .dark).y, 16)
+        _ = NotionTokens.Colors.borderControl
+        _ = NotionStatus.info.border
+    }
+
+    func testEditorialComponents() {
+        let item = NotionArticleCardData(
+            id: "a1",
+            title: "Token 编译器",
+            summary: "一份 tokens.json 输出七个目标。",
+            category: .tools,
+            authorName: "wen",
+            readMinutes: 4,
+            createdAtLabel: "12-09"
+        )
+        XCTAssertFalse(item.liked)
+        _ = NotionArticleCard(item, highlight: "token", onOpen: {})
+        _ = NotionCodeBlock("let a = 1", language: "swift", title: "A.swift")
+        _ = NotionProse { NotionProseHeading("标题", level: 9) }
+        XCTAssertEqual(NotionProseHeading("标题", level: 9).level, 3)
+
+        let marked = NotionArticleCard.highlighted("Token 与 token", query: "TOKEN")
+        XCTAssertEqual(marked.runs.filter { $0.backgroundColor != nil }.count, 2)
+        XCTAssertEqual(NotionArticleCard.highlighted("abc", query: "  ").runs.filter { $0.backgroundColor != nil }.count, 0)
     }
 }

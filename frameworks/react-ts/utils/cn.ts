@@ -1,5 +1,21 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+/**
+ * The preset adds named font sizes (`text-control`) and overlay background images
+ * (`bg-overlay-hover`). Without this, tailwind-merge would read them as a text or
+ * background *colour* and drop a real colour class such as `text-text`.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [
+        { text: ['display', 'title', 'headline', 'body', 'control', 'callout', 'caption', 'code'] },
+      ],
+      'bg-image': [{ bg: ['overlay-hover', 'overlay-selected', 'overlay-pressed'] }],
+    },
+  },
+})
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))

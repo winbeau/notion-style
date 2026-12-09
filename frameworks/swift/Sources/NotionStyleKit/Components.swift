@@ -37,7 +37,7 @@ public struct NotionCategoryPill: View {
                 .font(.system(size: 11, weight: .medium))
                 .padding(.horizontal, 7)
                 .padding(.vertical, 3)
-                .foregroundStyle(category.foreground)
+                .foregroundStyle(category.tintForeground)
                 .background(
                     category.tintBackground,
                     in: RoundedRectangle(cornerRadius: NotionTokens.Radius.xs)
@@ -99,7 +99,6 @@ public struct NotionAvatar: View {
 }
 
 public struct NotionCard<Content: View>: View {
-    @Environment(\.colorScheme) private var colorScheme
     public var subtle: Bool
     public var padding: CGFloat
     @ViewBuilder public var content: Content
@@ -126,12 +125,7 @@ public struct NotionCard<Content: View>: View {
                     .stroke(NotionTokens.Colors.border, lineWidth: 1)
                     .allowsHitTesting(false)
             )
-            .shadow(
-                color: Color.black.opacity(colorScheme == .dark ? 0.32 : 0.04),
-                radius: colorScheme == .dark ? 3 : 2,
-                x: 0,
-                y: 1
-            )
+            .notionShadow(NotionTokens.Shadow.card)
     }
 }
 
@@ -146,7 +140,7 @@ public enum NotionControlSize: Sendable, CaseIterable {
 
     public var height: CGFloat {
         switch self {
-        case .small: return 26
+        case .small: return NotionTokens.Layout.controlHeightXs
         case .regular: return NotionTokens.Layout.controlHeightSm
         case .large: return NotionTokens.Layout.controlHeightMd
         }
@@ -154,9 +148,9 @@ public enum NotionControlSize: Sendable, CaseIterable {
 
     public var fontSize: CGFloat {
         switch self {
-        case .small: return 12
-        case .regular: return 12.5
-        case .large: return 13
+        case .small: return NotionTokens.FontSize.callout
+        case .regular: return NotionTokens.FontSize.control
+        case .large: return NotionTokens.FontSize.body
         }
     }
 
@@ -180,7 +174,7 @@ public enum NotionControlSize: Sendable, CaseIterable {
 // MARK: - Buttons
 
 /// Solid ink (light) / accent blue (dark) button. Hover → `primaryHover`,
-/// press → `primaryHover` + 0.985 scale, disabled → 45% opacity.
+/// press → `primaryHover` + 0.985 scale, disabled → `opacity.disabled`.
 /// Use at most once per view region: it is the region's single primary action.
 public struct NotionPrimaryButtonStyle: ButtonStyle {
     public var size: NotionControlSize
@@ -276,6 +270,7 @@ private struct NotionButtonBody: View {
 
     @State private var isHovered = false
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.isFocused) private var isFocused
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var hovered: Bool { isHovered && isEnabled }
@@ -343,7 +338,15 @@ private struct NotionButtonBody: View {
                     shape.strokeBorder(stroke, lineWidth: 1).allowsHitTesting(false)
                 }
             }
-            .opacity(isEnabled ? 1 : 0.45)
+            // Keyboard focus: the same 3pt `focusRing` halo text inputs use.
+            .background(
+                RoundedRectangle(cornerRadius: NotionTokens.Radius.sm + 3, style: .continuous)
+                    .fill(NotionTokens.Colors.focusRing)
+                    .padding(-3)
+                    .opacity(isFocused && isEnabled ? 1 : 0)
+                    .allowsHitTesting(false)
+            )
+            .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
             .scaleEffect(configuration.isPressed && variant == .primary ? 0.985 : 1)
             .onHover { isHovered = $0 }
             .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: hovered)
@@ -454,7 +457,7 @@ public struct NotionLoadingSkeleton: View {
     public init(
         preset: NotionSkeletonPreset = .list,
         count: Int = 3,
-        accessibilityLabel: String = "Loading"
+        accessibilityLabel: String = "加载中"
     ) {
         self.preset = preset
         self.count = max(1, count)
@@ -543,9 +546,9 @@ public struct NotionErrorState: View {
 
     public init(
         systemImage: String = "exclamationmark.circle",
-        title: String = "Failed to load",
+        title: String = "加载失败",
         message: String,
-        retryTitle: String = "Retry",
+        retryTitle: String = "重试",
         onRetry: (() -> Void)? = nil
     ) {
         self.systemImage = systemImage

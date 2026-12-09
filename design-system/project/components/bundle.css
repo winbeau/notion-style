@@ -1,0 +1,751 @@
+/* ==========================================================================
+   1. 桥接：把 winbeau/notion-style 的 core/generated/tokens.css 变量名
+   映射到本设计系统 tokens.json 生成的变量名。只做别名，不含任何取值。
+   声明在 :root 与 [data-theme] 上，嵌套的主题面板会重新解析。
+   ========================================================================== */
+:root,[data-theme]{
+  --color-bg:var(--surface-bg);
+  --color-bg-subtle:var(--surface-bgSubtle);
+  --color-bg-hover:var(--surface-bgHover);
+  --color-bg-elevated:var(--surface-bgElevated);
+  --brand-panel-glow-warm:var(--surface-glowWarm);
+  --brand-panel-glow-cool:var(--surface-glowCool);
+  --brand-panel-grid:var(--surface-gridLine);
+  --color-text:var(--text-primary);
+  --color-text-muted:var(--text-muted);
+  --color-text-faint:var(--text-faint);
+  --color-border:var(--border-subtle);
+  --color-border-strong:var(--border-strong);
+  --color-border-control:var(--border-control);
+  --color-primary:var(--brand-primary);
+  --color-primary-hover:var(--brand-primaryHover);
+  --color-primary-fg:var(--brand-primaryFg);
+  --color-link:var(--brand-link);
+  --color-focus:var(--brand-focus);
+  --code-inline-bg:var(--code-inlineBg);
+  --code-inline-fg:var(--code-inlineFg);
+  --highlight-flash-bg:var(--highlight-flashBg);
+  --focus-ring:var(--interaction-focusRing);
+  --chart-1:var(--chart-categorical-1);
+  --chart-2:var(--chart-categorical-2);
+  --chart-3:var(--chart-categorical-3);
+  --chart-4:var(--chart-categorical-4);
+  --chart-5:var(--chart-categorical-5);
+  --chart-6:var(--chart-categorical-6);
+  --chart-7:var(--chart-categorical-7);
+  --cat-research:var(--category-research-fg);
+  --cat-research-text:var(--category-research-text);
+  --tag-research-bg:var(--category-research-bg);
+  --cat-course:var(--category-course-fg);
+  --cat-course-text:var(--category-course-text);
+  --tag-course-bg:var(--category-course-bg);
+  --cat-recommend:var(--category-recommend-fg);
+  --cat-recommend-text:var(--category-recommend-text);
+  --tag-recommend-bg:var(--category-recommend-bg);
+  --cat-competition:var(--category-competition-fg);
+  --cat-competition-text:var(--category-competition-text);
+  --tag-competition-bg:var(--category-competition-bg);
+  --cat-kaggle:var(--category-kaggle-fg);
+  --cat-kaggle-text:var(--category-kaggle-text);
+  --tag-kaggle-bg:var(--category-kaggle-bg);
+  --cat-tools:var(--category-tools-fg);
+  --cat-tools-text:var(--category-tools-text);
+  --tag-tools-bg:var(--category-tools-bg);
+  --cat-life:var(--category-life-fg);
+  --cat-life-text:var(--category-life-text);
+  --tag-life-bg:var(--category-life-bg);
+  --radius-xs:var(--radii-xs);
+  --radius-sm:var(--radii-sm);
+  --radius-md:var(--radii-md);
+  --radius-lg:var(--radii-lg);
+  --radius-xl:var(--radii-xl);
+  --radius-pill:var(--radii-pill);
+  --layout-reading-width:var(--layout-readingWidth);
+  --layout-content-width:var(--layout-contentWidth);
+  --layout-wide-width:var(--layout-wideWidth);
+  --layout-header-height:var(--layout-headerHeight);
+  --control-height-xs:var(--layout-controlHeightXs);
+  --control-height-sm:var(--layout-controlHeightSm);
+  --control-height-md:var(--layout-controlHeightMd);
+  --control-height-lg:var(--layout-controlHeightLg);
+  --size-target:var(--layout-touchTarget);
+  --space-xxs:var(--spacing-xxs);
+  --space-xs:var(--spacing-xs);
+  --space-sm:var(--spacing-sm);
+  --space-md:var(--spacing-md);
+  --space-lg:var(--spacing-lg);
+  --space-xl:var(--spacing-xl);
+  --space-xxl:var(--spacing-xxl);
+  --space-xxxl:var(--spacing-xxxl);
+  --opacity-disabled:var(--opacity-disabled);
+  --transition:var(--motion-fast);
+  --transition-spring:var(--motion-spring);
+  --ui-font-size:var(--typography-uiFontSize);
+  --prose-font-size:var(--typography-proseFontSize);
+  --line-height-ui:var(--typography-lineHeightUi);
+  --line-height-prose:var(--typography-lineHeightProse);
+  --font-size-display:var(--typography-scale-display-web);
+  --font-size-title:var(--typography-scale-title-web);
+  --font-size-headline:var(--typography-scale-headline-web);
+  --font-size-body:var(--typography-scale-body-web);
+  --font-size-control:var(--typography-scale-control-web);
+  --font-size-callout:var(--typography-scale-callout-web);
+  --font-size-caption:var(--typography-scale-caption-web);
+  --font-size-mono:var(--typography-scale-mono-web);
+}
+:root,[data-theme]{
+  --duration-fast:150ms;
+  --ease-fast:ease;
+  --duration-spring:220ms;
+  --ease-spring:cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bg-hover:var(--color-bg-hover);
+  --line-strong:var(--color-border-strong);
+  --chart-blue:var(--chart-primary);
+  --chart-teal:var(--chart-secondary);
+}
+[data-density="desktop"],[data-density="desktop"] [data-theme]{
+  --font-size-display:var(--typography-scale-display-desktop);
+  --font-size-title:var(--typography-scale-title-desktop);
+  --font-size-headline:var(--typography-scale-headline-desktop);
+  --font-size-body:var(--typography-scale-body-desktop);
+  --font-size-control:var(--typography-scale-control-desktop);
+  --font-size-callout:var(--typography-scale-callout-desktop);
+  --font-size-caption:var(--typography-scale-caption-desktop);
+  --font-size-mono:var(--typography-scale-mono-desktop);
+}
+
+/* ==========================================================================
+   2. core/css/components-notion.css 原文（Web 组件的规范样式）
+   ========================================================================== */
+/* ==========================================================================
+   Notion-Style · 跨框架组件样式（Web）
+   React（frameworks/react-ts/components）与 Vue（frameworks/vue-ts/components）的组件
+   只输出这里的类名；SwiftUI / WPF 以相同的数值各自实现。
+   依赖 core/generated/tokens.css，颜色、圆角、字号、间距、动效全部走变量。
+
+   约定
+   · 密度：默认 Web 字阶；容器加 data-density="desktop" 切到桌面字阶（SwiftUI / WPF 同值）。
+   · 语义色：元素加 data-cat="…" 或 data-status="…"，得到
+       --ns-fg 强调色（圆点、图标、色条）  --ns-text 色底上的文字色（≥ 4.5:1）
+       --ns-tint 色底                      --ns-line 描边
+   · 交互四态：可点击表面加 .ns-ov，悬停 / 选中 / 按下只叠加 interaction.*，不换边不换底；
+     受控状态用 .is-selected / .is-disabled，文档里可用 .is-hover / .is-pressed / .is-focus 固定状态。
+   · 焦点：键盘聚焦统一 3px interaction.focusRing 外晕。
+   · 次要操作：.ns-reveal 在所属 .ns-ov 悬停或获得焦点时显现。
+   ========================================================================== */
+
+.ns-ico{display:inline-block;flex:none;width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.125em}
+.ns-dot{display:inline-block;flex:none;border-radius:50%;background:currentColor}
+.ns-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){[class^="ns-"],[class*=" ns-"],[class^="ns-"]::before,[class^="ns-"]::after,[class*=" ns-"]::after{transition:none!important;animation:none!important}}
+
+/* ---- 字阶（typography.scale） ---- */
+.ns-t-display{font:700 var(--font-size-display)/1.2 var(--font-serif)}
+.ns-t-title{font:600 var(--font-size-title)/1.3 var(--font-serif)}
+.ns-t-headline{font:600 var(--font-size-headline)/1.4 var(--font-sans)}
+.ns-t-body{font:400 var(--font-size-body)/1.5 var(--font-sans)}
+.ns-t-control{font:500 var(--font-size-control)/1.4 var(--font-sans)}
+.ns-t-callout{font:400 var(--font-size-callout)/1.45 var(--font-sans)}
+.ns-t-caption{font:400 var(--font-size-caption)/1.4 var(--font-sans)}
+.ns-t-mono{font:400 var(--font-size-mono)/1.4 var(--font-mono)}
+.ns-t-monocap{font:500 var(--font-size-caption)/1.4 var(--font-mono)}
+
+/* ---- 语义色作用域 ---- */
+[data-cat="research"]{--ns-fg:var(--cat-research);--ns-text:var(--cat-research-text);--ns-tint:var(--tag-research-bg)}
+[data-cat="course"]{--ns-fg:var(--cat-course);--ns-text:var(--cat-course-text);--ns-tint:var(--tag-course-bg)}
+[data-cat="recommend"]{--ns-fg:var(--cat-recommend);--ns-text:var(--cat-recommend-text);--ns-tint:var(--tag-recommend-bg)}
+[data-cat="competition"]{--ns-fg:var(--cat-competition);--ns-text:var(--cat-competition-text);--ns-tint:var(--tag-competition-bg)}
+[data-cat="kaggle"]{--ns-fg:var(--cat-kaggle);--ns-text:var(--cat-kaggle-text);--ns-tint:var(--tag-kaggle-bg)}
+[data-cat="tools"]{--ns-fg:var(--cat-tools);--ns-text:var(--cat-tools-text);--ns-tint:var(--tag-tools-bg)}
+[data-cat="life"]{--ns-fg:var(--cat-life);--ns-text:var(--cat-life-text);--ns-tint:var(--tag-life-bg)}
+[data-status="success"]{--ns-fg:var(--status-success-fg);--ns-text:var(--status-success-fg);--ns-tint:var(--status-success-bg);--ns-line:var(--status-success-border)}
+[data-status="warning"]{--ns-fg:var(--status-warning-fg);--ns-text:var(--status-warning-fg);--ns-tint:var(--status-warning-bg);--ns-line:var(--status-warning-border)}
+[data-status="danger"]{--ns-fg:var(--status-danger-fg);--ns-text:var(--status-danger-fg);--ns-tint:var(--status-danger-bg);--ns-line:var(--status-danger-border)}
+[data-status="info"]{--ns-fg:var(--status-info-fg);--ns-text:var(--status-info-fg);--ns-tint:var(--status-info-bg);--ns-line:var(--status-info-border)}
+[data-status="neutral"]{--ns-fg:var(--status-neutral-fg);--ns-text:var(--status-neutral-fg);--ns-tint:var(--status-neutral-bg);--ns-line:var(--status-neutral-border)}
+
+/* ---- 交互叠加层（Interaction.swift · NotionInteractionState）
+   idle 透明；pressed > selected > hover；叠在底色之上、内容之下 ---- */
+.ns-ov{--ns-ov:transparent;--ns-halo:transparent;box-shadow:inset 0 0 0 100vmax var(--ns-ov),0 0 0 3px var(--ns-halo);transition:box-shadow var(--transition),border-color var(--transition),color var(--transition),background-color var(--transition)}
+.ns-ov:hover,.ns-ov.is-hover{--ns-ov:var(--interaction-hover)}
+.ns-ov.is-selected{--ns-ov:var(--interaction-selected)}
+.ns-ov:not(.ns-ov--nopress):active,.ns-ov.is-pressed{--ns-ov:var(--interaction-pressed)}
+.ns-ov:focus-visible,.ns-ov.is-focus{--ns-halo:var(--focus-ring)}
+/* 焦点环：所有可聚焦控件统一 3px interaction.focusRing 外晕 */
+.ns-btn:not(.ns-ov):focus-visible,.ns-btn:not(.ns-ov).is-focus,.ns-link:focus-visible,.ns-link.is-focus,.ns-code-copy:focus-visible,.ns-code-copy.is-focus,.ns-field-clear:focus-visible,
+.ns-switch input:focus-visible+.ns-switch-track,.ns-switch.is-focus .ns-switch-track,input:focus-visible+.ns-check,.ns-check.is-focus{outline:0;box-shadow:0 0 0 3px var(--focus-ring)}
+.ns-reveal{opacity:0;transition:opacity var(--transition)}
+.ns-ov:hover .ns-reveal,.ns-ov.is-hover .ns-reveal,.ns-ov:focus-within .ns-reveal,.ns-reveal.is-pinned{opacity:1}
+
+/* ---- Button · 变体 primary / quiet / ghost / icon / link，危险态加 .is-danger
+   尺寸 xs 26 · sm 32（默认）· md 36 · lg 40，取自 layout.controlHeight*
+   Swift small / regular / large = xs / sm / md；React sm / md / lg 同名 ---- */
+.ns-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:var(--control-height-sm);padding:0 13px;border:1px solid transparent;border-radius:var(--radius-sm);background-color:transparent;color:var(--color-text);font:500 var(--font-size-control)/1 var(--font-sans);white-space:nowrap;cursor:default;outline:0;transition:background-color var(--transition),border-color var(--transition),color var(--transition),box-shadow var(--transition),transform var(--transition)}
+.ns-btn .ns-ico{width:12px;height:12px}
+.ns-btn--xs{height:var(--control-height-xs);padding:0 9px;font-size:var(--font-size-callout)}
+.ns-btn--xs .ns-ico{width:11px;height:11px}
+.ns-btn--md{height:var(--control-height-md);padding:0 15px}
+.ns-btn--md .ns-ico,.ns-btn--lg .ns-ico{width:13px;height:13px}
+.ns-btn--lg{height:var(--control-height-lg);padding:0 20px;border-radius:var(--radius-md)}
+[data-density="desktop"] .ns-btn--md{font-size:var(--font-size-body)}
+.ns-btn:disabled,.ns-btn.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-link:disabled,.ns-link.is-disabled,.ns-cardbtn:disabled,.ns-cardbtn.is-disabled,.ns-tab:disabled,.ns-chip:disabled,.ns-siderow:disabled,.ns-table-row:disabled,.ns-checkbox.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-btn--primary{background-color:var(--color-primary);color:var(--color-primary-fg);font-weight:600}
+.ns-btn--primary:hover,.ns-btn--primary.is-hover,.ns-btn--primary:active,.ns-btn--primary.is-pressed{background-color:var(--color-primary-hover)}
+.ns-btn--primary:active,.ns-btn--primary.is-pressed{transform:scale(.985)}
+.ns-btn--quiet{background-color:var(--color-bg);border-color:var(--color-border)}
+.ns-btn--quiet:hover,.ns-btn--quiet.is-hover,.ns-btn--quiet:active,.ns-btn--quiet.is-pressed{border-color:var(--color-border-strong)}
+.ns-btn--ghost,.ns-btn--icon{color:var(--color-text-muted)}
+.ns-btn--ghost:hover,.ns-btn--ghost.is-hover,.ns-btn--ghost:active,.ns-btn--ghost.is-pressed,.ns-btn--ghost.is-selected,
+.ns-btn--icon:hover,.ns-btn--icon.is-hover,.ns-btn--icon:active,.ns-btn--icon.is-pressed{color:var(--color-text)}
+.ns-btn--icon{width:var(--control-height-sm);padding:0}
+.ns-btn--icon.ns-btn--xs{width:var(--control-height-xs)}
+.ns-btn--icon.ns-btn--md{width:var(--control-height-md)}
+.ns-btn--icon.ns-btn--lg{width:var(--control-height-lg)}
+.ns-btn--quiet.is-danger,.ns-btn--ghost.is-danger,.ns-btn--icon.is-danger:hover,.ns-btn--icon.is-danger.is-hover{color:var(--status-danger-fg)}
+/* 状态色按钮（原 React danger / success）：底、字、边取自同一状态三元组 */
+.ns-btn--status{background-color:var(--ns-tint);border-color:var(--ns-line);color:var(--ns-text)}
+.ns-link{padding:0;border:0;background:none;font:400 var(--font-size-control)/1.4 var(--font-sans);color:var(--color-link);text-decoration:underline transparent;text-underline-offset:2px;cursor:pointer}
+.ns-link:hover,.ns-link.is-hover{text-decoration-color:color-mix(in srgb,var(--color-link) 60%,transparent)}
+.ns-link:active,.ns-link.is-pressed{opacity:.7}
+.ns-link--mono{font-family:var(--font-mono)}
+
+
+/* ---- Card（NotionCard / NotionCardButtonStyle） ---- */
+.ns-card{padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);box-shadow:var(--shadow-card);color:var(--color-text)}
+.ns-card--subtle{background:var(--color-bg-subtle)}
+.ns-cardbtn{display:block;width:100%;padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background-color:var(--color-bg);color:var(--color-text);font:inherit;text-align:left;cursor:default;outline:0}
+.ns-cardbtn--subtle{background-color:var(--color-bg-subtle)}
+.ns-card-meta{display:flex;align-items:center;gap:8px;margin-top:8px}
+
+/* ---- ArticleCard（React NotionArticleCard） ---- */
+.ns-article{display:flex;flex-direction:column;padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);box-shadow:var(--shadow-card);transition:box-shadow var(--transition)}
+.ns-article:hover,.ns-article.is-hover{box-shadow:var(--shadow-card),inset 0 0 0 100vmax var(--interaction-hover)}
+.ns-article-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:var(--font-size-callout);color:var(--color-text-faint)}
+.ns-article-time{display:inline-flex;align-items:center;gap:4px;font:400 var(--font-size-caption)/1.4 var(--font-mono)}
+.ns-article-time .ns-ico{width:12px;height:12px}
+.ns-article h3{margin:0 0 6px;font:600 var(--font-size-headline)/1.375 var(--font-serif);color:var(--color-text)}
+.ns-article p{margin:0 0 12px;font:400 var(--font-size-headline)/1.625 var(--font-sans);color:var(--color-text-muted)}
+.ns-article-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;font-size:var(--font-size-callout);line-height:1.33;color:var(--color-text-faint)}
+.ns-article-author{display:inline-flex;align-items:center;gap:6px}
+.ns-article-initial{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--color-border);border-radius:50%;background:var(--color-bg-subtle);font:500 10px/1 var(--font-mono);color:var(--color-text)}
+.ns-article-stats{display:inline-flex;align-items:center;gap:12px;font:400 var(--font-size-caption)/1.4 var(--font-mono)}
+.ns-article-stat{display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border:0;border-radius:var(--radius-xs);background:none;font:inherit;color:inherit}
+.ns-article-stat .ns-ico{width:12px;height:12px}
+button.ns-article-stat:hover{background:var(--interaction-hover);color:var(--color-text)}
+.ns-article-stat.is-liked,button.ns-article-stat.is-liked:hover{color:var(--status-danger-fg)}
+.ns-article-stat.is-liked .ns-ico{fill:currentColor}
+mark.ns-hit{padding:0 2px;border-radius:var(--radius-xs);background:var(--highlight-flash-bg);color:inherit}
+
+/* ---- Badge / CategoryPill / StatusPill / Avatar ---- */
+.ns-badge{display:inline-flex;align-items:center;gap:5px;padding:2.5px 6px;border-radius:var(--radius-xs);background:var(--color-bg-subtle);box-shadow:inset 0 0 0 1px var(--color-border);font:500 11.5px/1.25 var(--font-sans);color:var(--color-text-muted);white-space:nowrap}
+.ns-badge--mono{font:500 var(--font-size-caption)/1.3 var(--font-mono)}
+.ns-badge .ns-dot{width:5.5px;height:5.5px}
+.ns-badge[data-cat]{background:var(--ns-tint);box-shadow:none;color:var(--ns-text)}
+.ns-badge[data-cat] .ns-dot,.ns-badge[data-status] .ns-dot,.ns-statuspill .ns-dot{background:var(--ns-fg)}
+.ns-badge--solid[data-cat]{background:var(--ns-text);color:var(--color-bg)}
+.ns-badge[data-status]{background:var(--ns-tint);box-shadow:inset 0 0 0 1px var(--ns-line);color:var(--ns-text)}
+.ns-catpill{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:var(--radius-xs);background:var(--ns-tint);font:500 var(--font-size-caption)/1.25 var(--font-sans);color:var(--ns-text);white-space:nowrap}
+.ns-catdot{display:inline-flex;align-items:center;gap:6px;font:400 var(--font-size-callout)/1.3 var(--font-sans);color:var(--color-text-muted);white-space:nowrap}
+.ns-catdot .ns-dot{width:7px;height:7px;background:var(--ns-fg)}
+.ns-catpill .ns-ico{width:12px;height:12px}
+.ns-catfull{display:flex;flex-direction:column;gap:4px}
+.ns-catfull b{display:inline-flex;align-items:center;gap:6px;font:500 var(--font-size-control)/1.43 var(--font-sans);color:var(--ns-text)}
+.ns-catfull b .ns-ico{width:15px;height:15px;color:var(--ns-fg)}
+.ns-catfull span{font:400 var(--font-size-caption)/1.33 var(--font-sans);color:var(--color-text-muted)}
+.ns-statuspill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:var(--radius-xs);background:var(--ns-tint);box-shadow:inset 0 0 0 1px var(--ns-line);font:500 var(--font-size-caption)/1.25 var(--font-sans);color:var(--ns-text);white-space:nowrap}
+.ns-statuspill .ns-dot{width:6px;height:6px}
+.ns-avatar{display:inline-flex;align-items:center;justify-content:center;width:var(--ns-size,32px);height:var(--ns-size,32px);border-radius:calc(var(--ns-size,32px)*.32);background:var(--ns-tint);font:600 calc(var(--ns-size,32px)*.4)/1 var(--font-sans);color:var(--ns-text)}
+
+/* ---- 三态：LoadingSkeleton / EmptyState / ErrorState ---- */
+.ns-bone{display:block;border-radius:var(--radius-xs);background:var(--color-bg-hover);animation:ns-pulse 1s ease-in-out infinite alternate}
+@keyframes ns-pulse{from{opacity:1}to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.ns-bone{opacity:.85}}
+.ns-skel{display:flex;flex-direction:column;gap:12px}
+.ns-skel-row{display:flex;align-items:center;gap:12px;padding:4px 0}
+.ns-skel-lines{display:flex;flex-direction:column;gap:8px}
+.ns-skel-card{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.ns-skel-para{display:flex;flex-direction:column;gap:8px}
+.ns-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:32px;text-align:center}
+.ns-empty>.ns-ico{width:var(--ns-state-icon,36px);height:var(--ns-state-icon,36px);stroke-width:1.5;color:var(--color-text-faint)}
+[data-density="desktop"]{--ns-state-icon:28px}
+.ns-state-title{margin:0;font:600 var(--font-size-headline)/1.4 var(--font-sans);color:var(--color-text)}
+.ns-state-msg{margin:0;max-width:340px;font:400 var(--font-size-control)/1.5 var(--font-sans);color:var(--color-text-muted)}
+.ns-state-action{margin-top:4px}
+.ns-empty--boxed{gap:12px;padding:40px 24px;border:1px dashed var(--color-border-strong);border-radius:var(--radius-md);background:color-mix(in srgb,var(--color-bg-subtle) 50%,transparent)}
+.ns-empty--boxed .ns-state-msg{max-width:384px;margin-top:4px;font-size:var(--font-size-callout);line-height:1.625}
+.ns-error{display:flex;flex-direction:column;align-items:center;gap:10px;padding:32px 24px;border:1px solid var(--status-danger-border);border-radius:var(--radius-md);background:color-mix(in srgb,var(--status-danger-bg) 45%,transparent);text-align:center}
+.ns-error>.ns-ico{width:var(--ns-state-icon,36px);height:var(--ns-state-icon,36px);stroke-width:1.5;color:var(--status-danger-fg)}
+.ns-error .ns-state-msg{max-width:380px}
+
+/* ---- TextField / TextEditor（Controls.swift · NotionFieldChrome） ---- */
+.ns-field{display:flex;align-items:center;gap:6px;width:100%;height:var(--control-height-sm);padding:0 10px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-bg-subtle);color:var(--color-text);font:400 var(--font-size-body)/1 var(--font-sans);transition:border-color var(--transition),box-shadow var(--transition)}
+.ns-field--raised{background:var(--color-bg)}
+.ns-field--sm{height:var(--control-height-xs);padding:0 8px;font-size:var(--font-size-control)}
+.ns-field--lg{height:var(--control-height-md);font-size:13.5px}
+.ns-field--mono{font-family:var(--font-mono);font-size:var(--font-size-control)}
+.ns-field:hover,.ns-field.is-hover{border-color:var(--color-border-strong)}
+.ns-field:focus-within,.ns-field.is-focus,.ns-editor:focus,.ns-editor.is-focus{border-color:var(--color-focus);box-shadow:0 0 0 3px var(--focus-ring)}
+.ns-field.is-disabled,.ns-editor:disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-field>.ns-ico{width:12px;height:12px;color:var(--color-text-faint)}
+.ns-field input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:inherit;font:inherit}
+.ns-field input::placeholder,.ns-editor::placeholder{color:var(--color-text-faint);opacity:1}
+.ns-field-clear{display:inline-flex;padding:0;border:0;background:none;color:var(--color-text-faint)}
+.ns-field-clear .ns-ico{width:12px;height:12px;fill:currentColor;stroke:var(--color-bg-subtle)}
+.ns-editor{display:block;width:100%;min-height:112px;padding:8px 13px;border:1px solid var(--color-border);border-radius:var(--radius-md);outline:0;background:var(--color-bg-subtle);color:var(--color-text);font:400 13.5px/1.55 var(--font-sans);resize:none;transition:border-color var(--transition),box-shadow var(--transition)}
+.ns-editor--raised{background:var(--color-bg)}
+.ns-editor:hover,.ns-editor.is-hover{border-color:var(--color-border-strong)}
+
+/* ---- MenuPicker（NotionMenuButton 触发器：field / chip / ghost） ---- */
+.ns-menu{display:inline-flex;align-items:center;gap:5px;height:var(--control-height-xs);padding:0 8px;border:1px solid transparent;border-radius:calc(var(--radius-xs) + 1px);background-color:transparent;color:var(--color-text-muted);font:500 var(--font-size-callout)/1 var(--font-sans);white-space:nowrap;cursor:default;outline:0}
+.ns-menu>.ns-ico{width:8.5px;height:8.5px;stroke-width:3;color:var(--color-text-faint)}
+.ns-menu--chip{border-color:var(--color-border)}
+.ns-menu--chip:hover,.ns-menu--chip.is-hover,.ns-menu--chip.is-selected{border-color:var(--color-border-strong)}
+.ns-menu--chip.is-selected{color:var(--color-text);font-weight:600}
+.ns-menu--field{display:flex;width:100%;height:var(--control-height-sm);padding:0 10px;border-color:var(--color-border);border-radius:var(--radius-sm);background-color:var(--color-bg-subtle);color:var(--color-text);font-size:var(--font-size-control);text-align:left}
+.ns-menu--field:hover,.ns-menu--field.is-hover{border-color:var(--color-border-strong)}
+.ns-menu--field>.ns-ico{width:9.5px;height:9.5px}
+.ns-menu--field>span{flex:1;min-width:0}
+.ns-menu.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+
+/* ---- Switch / Checkbox / CheckboxRow ---- */
+.ns-switch{display:flex;align-items:center;gap:8px;font:400 var(--font-size-body)/1.3 var(--font-sans);color:var(--color-text);cursor:default}
+.ns-switch>span:first-child{flex:1;min-width:0}
+.ns-switch-track{position:relative;flex:none;width:var(--control-height-xs);height:15px;border-radius:var(--radius-pill);background:var(--color-border-control);transition:background-color var(--transition-spring),box-shadow var(--transition)}
+.ns-switch-track::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--color-primary-fg);box-shadow:var(--shadow-card);transition:transform var(--transition-spring)}
+.ns-switch input,.ns-checkbox input,.ns-checkrow input{position:absolute;opacity:0;pointer-events:none}
+.ns-switch input:checked+.ns-switch-track,.ns-switch.is-on .ns-switch-track{background:var(--color-link)}
+.ns-switch input:checked+.ns-switch-track::after,.ns-switch.is-on .ns-switch-track::after{transform:translateX(11px)}
+.ns-switch:hover .ns-switch-track,.ns-switch.is-hover .ns-switch-track{box-shadow:inset 0 0 0 100vmax var(--interaction-hover)}
+.ns-switch.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-checkbox{display:inline-flex;align-items:center;gap:8px;font:400 var(--font-size-control)/1.3 var(--font-sans);color:var(--color-text);cursor:default}
+.ns-check{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;border-radius:calc(var(--radius-xs) - 1px);background:var(--color-bg);box-shadow:inset 0 0 0 1.25px var(--color-border-control)}
+.ns-check .ns-ico{display:none;width:9.6px;height:9.6px;stroke-width:4;color:var(--color-primary-fg)}
+input:checked+.ns-check,.ns-check.is-on{background:var(--color-link);box-shadow:none}
+input:checked+.ns-check .ns-ico,.ns-check.is-on .ns-ico{display:block}
+.ns-checkrow{padding:6px 8px;border-radius:var(--radius-sm)}
+.ns-checkrow-main{display:flex;align-items:flex-start;gap:8px}
+.ns-checkrow-toggle{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;cursor:default}
+.ns-checkrow-toggle .ns-check{margin-top:1.5px}
+.ns-checkrow-title{display:block;font:400 13.5px/1.35 var(--font-sans);color:var(--color-text)}
+.ns-checkrow-sub{display:block;margin-top:3px;font:400 var(--font-size-callout)/1.35 var(--font-sans);color:var(--color-text-muted)}
+.ns-checkrow input:checked~.ns-checkrow-text .ns-checkrow-title,.ns-checkrow.is-done .ns-checkrow-title{color:var(--color-text-muted);text-decoration:line-through var(--color-text-faint)}
+.ns-checkrow-detail{margin-top:4px;padding-left:26px}
+
+/* ---- TabBar / Chip ---- */
+.ns-tabs{display:flex;gap:2px;padding-bottom:6px}
+.ns-tab{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 8px;border:0;border-radius:var(--radius-sm);background-color:transparent;color:var(--color-text-muted);font:500 var(--font-size-control)/1 var(--font-sans);white-space:nowrap;cursor:default;outline:0}
+.ns-tab>i{font:500 var(--font-size-caption)/1 var(--font-mono);font-style:normal;color:var(--color-text-faint)}
+.ns-tab[aria-selected="true"]{color:var(--color-text);font-weight:600}
+.ns-tab[aria-selected="true"]::after{content:"";position:absolute;left:6px;right:6px;bottom:-5px;height:2px;background:var(--color-text)}
+.ns-tab.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-chip{display:inline-flex;align-items:center;gap:5px;height:var(--control-height-xs);padding:0 8px;border:1px solid var(--color-border);border-radius:calc(var(--radius-xs) + 1px);background-color:transparent;color:var(--color-text-muted);font:500 var(--font-size-callout)/1 var(--font-sans);white-space:nowrap;cursor:default;outline:0}
+.ns-chip .ns-ico{width:10px;height:10px}
+.ns-chip:hover,.ns-chip.is-hover,.ns-chip:active,.ns-chip.is-pressed,.ns-chip.is-selected{border-color:var(--color-border-strong)}
+.ns-chip.is-selected{color:var(--color-text);font-weight:600}
+.ns-chip.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+
+/* ---- SidebarRow（WorkspaceComponents.swift） ---- */
+.ns-sidebar{display:flex;flex-direction:column;gap:1px;padding:8px;background:var(--color-bg-subtle)}
+.ns-siderow{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 8px;border:0;border-radius:var(--radius-sm);background-color:transparent;color:var(--color-text-muted);font:500 var(--font-size-body)/1 var(--font-sans);text-align:left;cursor:default;outline:0}
+.ns-siderow>.ns-ico{width:13px;height:13px;margin:0 2.5px}
+.ns-siderow>span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-siderow.is-selected{color:var(--color-text);font-weight:600}
+.ns-siderow.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-sidebadge{padding:1.5px 6px;border-radius:var(--radius-xs);background:var(--interaction-selected);font:500 var(--font-size-caption)/1.3 var(--font-mono);color:var(--color-text)}
+
+/* ---- DataTable：表头与各行共用 --ns-cols ---- */
+.ns-table{overflow:hidden;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.ns-table-head,.ns-table-row{display:grid;grid-template-columns:var(--ns-cols);column-gap:12px;align-items:center}
+.ns-table-head{height:32px;padding:0 12px;border-bottom:1px solid var(--color-border);background:var(--color-bg-subtle);font:500 var(--font-size-callout)/1 var(--font-sans);color:var(--color-text-muted)}
+.ns-th{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.ns-th .ns-ico{width:10.5px;height:10.5px;color:var(--color-text-faint)}
+.ns-table-row{width:100%;padding:9px 12px;border:0;background-color:transparent;color:var(--color-text);font:400 var(--font-size-body)/1.4 var(--font-sans);text-align:left;cursor:default;outline:0}
+.ns-table-row+.ns-table-row{border-top:1px solid var(--color-border)}
+.ns-table-row.is-disabled{opacity:var(--opacity-disabled);pointer-events:none}
+.ns-table-empty{padding:22px 0;font:400 var(--font-size-callout)/1.45 var(--font-sans);color:var(--color-text-muted);text-align:center}
+.ns-al-c{justify-self:center}
+.ns-al-r{justify-self:end}
+
+/* ---- Callout / PropertyRow / StatStrip / ProgressBar / Toast ---- */
+.ns-callout{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--ns-tint);box-shadow:inset 0 0 0 1px var(--ns-line);color:var(--color-text)}
+.ns-callout>.ns-ico{width:14px;height:14px;margin:3px 2px 0;color:var(--ns-fg)}
+.ns-callout>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.ns-callout b{font:600 var(--font-size-body)/1.4 var(--font-sans)}
+.ns-callout span{font:400 var(--font-size-control)/1.5 var(--font-sans)}
+.ns-prop{display:flex;align-items:baseline;gap:12px;padding:5px 0}
+.ns-prop-label{display:inline-flex;align-items:center;gap:6px;flex:none;width:120px;font:400 var(--font-size-control)/1.4 var(--font-sans);color:var(--color-text-muted);white-space:nowrap}
+.ns-prop-label .ns-ico{width:12px;height:12px;margin:0 1px;color:var(--color-text-faint)}
+.ns-prop-value{flex:1;min-width:0;font:400 var(--font-size-body)/1.4 var(--font-sans);color:var(--color-text)}
+.ns-stats{display:flex;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.ns-stat{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;padding:14px 18px}
+.ns-stat+.ns-stat{border-left:1px solid var(--color-border)}
+.ns-stat-label{display:flex;align-items:center;gap:6px;font:400 var(--font-size-callout)/1.45 var(--font-sans);color:var(--color-text-muted);white-space:nowrap}
+.ns-stat-label .ns-dot{width:6px;height:6px;background:var(--ns-fg)}
+.ns-stat-value{font:600 24px/1.15 var(--font-mono);font-variant-numeric:tabular-nums;color:var(--color-text)}
+.ns-stat-detail{font:400 var(--font-size-caption)/1.4 var(--font-sans);color:var(--color-text-muted);white-space:nowrap}
+.ns-progress{height:4px;overflow:hidden;border-radius:var(--radius-pill);background:var(--color-border)}
+.ns-progress>i{display:block;height:100%;border-radius:inherit;background:var(--chart-primary)}
+.ns-progress.is-complete>i{background:var(--chart-secondary)}
+.ns-progress--tint>i{background:var(--ns-fg)}
+.ns-toast{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg-elevated);box-shadow:var(--shadow-panel);font:500 var(--font-size-control)/1.3 var(--font-sans);color:var(--color-text)}
+.ns-toast .ns-dot{width:7px;height:7px;background:var(--ns-fg)}
+
+/* ---- SectionHeader / Eyebrow / Divider ---- */
+.ns-sechead{display:flex;align-items:baseline;gap:8px}
+.ns-sechead h3{margin:0;font:600 var(--font-size-title)/1.3 var(--font-serif);color:var(--color-text)}
+.ns-sechead>i{font:500 var(--font-size-caption)/1.4 var(--font-mono);font-style:normal;color:var(--color-text-faint)}
+.ns-sechead>div{display:flex;align-items:center;gap:4px;margin-left:auto;align-self:center}
+.ns-eyebrow{margin:0;font:600 10.5px/1.3 var(--font-mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--color-text-faint)}
+.ns-divider{height:1px;margin:0;border:0;background:var(--color-border)}
+
+/* ---- FormField / FormSection / SheetScaffold ---- */
+.ns-formfield{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ns-formfield>label,.ns-formfield>.ns-formlabel{font:500 var(--font-size-callout)/1.3 var(--font-sans);color:var(--color-text-muted)}
+.ns-req{margin-left:2px;color:var(--color-text-faint)}
+.ns-formsection{display:flex;flex-direction:column;gap:14px}
+.ns-formsection-head{display:flex;flex-direction:column;gap:8px}
+.ns-formsection-head b{font:600 var(--font-size-body)/1.4 var(--font-sans);color:var(--color-text)}
+.ns-sheet{width:560px;max-width:100%;border:1px solid var(--color-border);background:var(--color-bg)}
+.ns-sheet-head{padding:20px 24px 16px;border-bottom:1px solid var(--color-border)}
+.ns-sheet-head h3{margin:0;font:600 var(--font-size-title)/1.3 var(--font-serif);color:var(--color-text)}
+.ns-sheet-body{display:flex;flex-direction:column;gap:24px;padding:24px}
+.ns-sheet-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 24px;border-top:1px solid var(--color-border);background:var(--color-bg-subtle)}
+
+/* ---- CodeBlock（React CodeBlock.tsx） ---- */
+.ns-code{overflow:hidden;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg-subtle)}
+.ns-code-head{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--color-border);background:color-mix(in srgb,var(--color-bg) 60%,transparent)}
+.ns-code-head>div{display:flex;align-items:center;gap:8px}
+.ns-code-lang{padding:2px 6px;border:1px solid var(--color-border);border-radius:var(--radius-xs);background:var(--color-bg-subtle);font:400 10.5px/1.3 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-muted)}
+.ns-code-title{font:400 var(--font-size-callout)/1.33 var(--font-mono);color:var(--color-text-muted)}
+.ns-code-copy{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid var(--color-border);border-radius:var(--radius-xs);background:var(--color-bg);font:400 var(--font-size-caption)/1.5 var(--font-mono);color:var(--color-text-muted);cursor:default;transition:background-color var(--transition),border-color var(--transition),color var(--transition),box-shadow var(--transition)}
+.ns-code-copy .ns-ico{width:12px;height:12px}
+.ns-code-copy:hover,.ns-code-copy.is-hover{background-image:linear-gradient(var(--interaction-hover),var(--interaction-hover));color:var(--color-text)}
+.ns-code-copy.is-copied{border-color:var(--status-success-border);background:var(--status-success-bg);color:var(--status-success-fg)}
+.ns-code pre{max-height:440px;margin:0;padding:14px;overflow:auto;font:400 var(--font-size-control)/1.625 var(--font-mono);color:var(--color-text)}
+
+/* ---- Web：原生 select 承载 MenuPicker 的交互（触发器外观不变） ---- */
+.ns-menu{position:relative}
+.ns-menu select{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;opacity:0;font:inherit;cursor:default}
+.ns-menu:focus-within{box-shadow:0 0 0 3px var(--focus-ring)}
+.ns-menu.ns-ov:focus-within{--ns-halo:var(--focus-ring)}
+
+/* ==========================================================================
+   预览脚手架：只负责预览页的分栏、标注与 Token 展示。
+   组件本身的样式来自仓库 core/css/components-notion.css（由 build_site.py 原样并入）。
+   ========================================================================== */
+
+/* ---- 预览框架（非组件） ---- */
+.ns-doc{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--ui-font-size);line-height:var(--line-height-ui);-webkit-font-smoothing:antialiased;caret-color:transparent}
+.ns-doc *,.ns-doc *::before,.ns-doc *::after{box-sizing:border-box}
+.ns-doc input,.ns-doc textarea{caret-color:auto}
+.ns-doc button{font-family:inherit}
+.ns-themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.ns-themes.is-stacked{grid-template-columns:1fr}
+.ns-pane{min-width:0;padding:16px 24px 24px;background:var(--color-bg);color:var(--color-text)}
+.ns-pane-tag{margin:0 0 14px;font:500 11px/1 var(--font-sans);color:var(--color-text)}
+.ns-cap{margin:0;font:500 10.5px/1.3 var(--font-mono);color:var(--color-text)}
+.ns-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.ns-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ns-block{margin-top:18px}
+.ns-cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;align-items:start}
+.ns-cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.ns-cols2>.ns-col,.ns-cols3>.ns-col{align-items:stretch!important}
+.ns-matrix{display:grid;gap:10px 12px;align-items:center;justify-items:start}
+.ns-na{display:inline-flex;align-items:center;height:26px;padding:0 8px;border:1px dashed var(--color-border-strong);border-radius:var(--radius-xs);font:500 10.5px/1 var(--font-mono);color:var(--color-text)}
+.ns-surface{padding:12px;border-radius:var(--radius-md)}
+.ns-surface--bg{background:var(--color-bg);box-shadow:inset 0 0 0 1px var(--color-border)}
+.ns-surface--subtle{background:var(--color-bg-subtle)}
+.ns-surface--elevated{background:var(--color-bg-elevated);box-shadow:inset 0 0 0 1px var(--color-border)}
+.ns-muted{color:var(--color-text-muted)}
+.ns-faint{color:var(--color-text-faint)}
+.ns-grow{flex:1;min-width:0}
+@media (prefers-reduced-motion:reduce){.ns-doc *,.ns-doc *::before,.ns-doc *::after{transition:none!important;animation:none!important}}
+
+
+
+/* ---- ChartPalette（Charts.swift） ---- */
+.ns-chart{display:block;width:100%;height:auto}
+.ns-chart-grid{stroke:var(--chart-grid);stroke-width:1}
+.ns-chart text{font:400 11px var(--font-sans);fill:var(--color-text-muted)}
+.ns-chart text.ns-chart-value{font:500 11px var(--font-mono);fill:var(--color-text)}
+.ns-s1{fill:var(--chart-1)}
+.ns-s2{fill:var(--chart-2)}
+.ns-s3{fill:var(--chart-3)}
+.ns-s4{fill:var(--chart-4)}
+.ns-s5{fill:var(--chart-5)}
+.ns-s6{fill:var(--chart-6)}
+.ns-s7{fill:var(--chart-7)}
+.ns-s-muted{fill:color-mix(in srgb,var(--color-text-faint) 45%,transparent)}
+.ns-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font:400 11px/1.4 var(--font-sans);color:var(--color-text)}
+.ns-legend span{display:inline-flex;align-items:center;gap:6px}
+.ns-legend i{width:10px;height:10px;border-radius:2px}
+.ns-bg1{background:var(--chart-1)}
+.ns-bg2{background:var(--chart-2)}
+.ns-bg3{background:var(--chart-3)}
+.ns-bg4{background:var(--chart-4)}
+.ns-bg5{background:var(--chart-5)}
+.ns-bg6{background:var(--chart-6)}
+.ns-bg7{background:var(--chart-7)}
+.ns-bg-muted{background:color-mix(in srgb,var(--color-text-faint) 45%,transparent)}
+
+/* ---- Token 展示页 ---- */
+.ns-tk-group{margin:0 0 6px;font:600 12px/1.3 var(--font-mono);color:var(--color-text)}
+.ns-tk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin-bottom:16px}
+.ns-tk{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:10px}
+.ns-tk-chip{width:28px;height:28px;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px var(--color-border-strong)}
+.ns-tk b{display:block;font:500 11.5px/1.3 var(--font-mono);color:var(--color-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-tk span{display:block;font:400 10.5px/1.3 var(--font-mono);color:var(--color-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-tk-shadow{height:44px;border-radius:var(--radius-md);background:var(--color-bg-elevated)}
+.ns-ovdemo{display:flex;flex-direction:column;gap:4px}
+.ns-ovrow{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 10px;border-radius:var(--radius-sm);font:500 12px/1 var(--font-mono);color:var(--color-text)}
+.ns-ovrow i{font-style:normal;font-weight:400}
+.ns-ovrow--opaque{background:var(--color-bg-hover)}
+.ns-ovfocus{display:flex;align-items:center;height:30px;margin:7px 3px 3px;padding:0 10px;border:1px solid var(--color-focus);border-radius:var(--radius-sm);box-shadow:0 0 0 3px var(--focus-ring);font:500 12px/1 var(--font-mono);color:var(--color-text)}
+.ns-radius-box{width:64px;height:48px;border:1px solid var(--color-text);background:var(--color-bg-subtle)}
+.ns-measure{display:flex;align-items:center;gap:10px;font:500 11.5px/1.3 var(--font-mono);color:var(--color-text)}
+.ns-measure>i{display:block;flex:none;background:var(--color-bg-subtle);box-shadow:inset 0 0 0 1px var(--color-border-strong);border-radius:var(--radius-sm)}
+.ns-widthbar{height:10px;border-radius:var(--radius-xs);background:var(--color-bg-subtle);box-shadow:inset 0 0 0 1px var(--color-border-strong)}
+.ns-motion-demo{display:inline-flex;align-items:center;justify-content:center;width:150px;height:36px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background-color:var(--color-bg);font:500 11.5px/1 var(--font-mono);color:var(--color-text)}
+.ns-motion-demo--fast{transition:box-shadow var(--transition),border-color var(--transition)}
+.ns-motion-demo--spring{transition:transform var(--transition-spring)}
+.ns-motion-demo--spring:hover{transform:translateY(-2px)}
+
+/* ==========================================================================
+   4. core/css/prose-notion.css 原文
+   ========================================================================== */
+/* ==========================================================================
+   prose-notion.css — Notion / Claude Editorial Markdown 排版容器 (Light + Dark)
+   ----------------------------------------------------------------------------
+   源自 xju-feiyue/frontend/src/styles/prose-claude.css，补齐 .dark 双主题适配：
+   - 720px 最佳长文阅读行宽 (--layout-reading-width)
+   - Source Serif 4 + Noto Serif SC 衬线主体，H2 底边发丝分割线
+   - 圆角包边表格 (border-collapse: separate) 与暖灰表头
+   - 行内代码胶囊 + 代码块顶部语言签与复制按钮让位
+   - CSS Custom Highlight API 跳转闪烁 + 批注虚线下划线
+   ========================================================================== */
+
+.prose-notion,
+.prose-claude {
+  max-width: var(--layout-reading-width, 720px);
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: var(--prose-font-size, 16px);
+  line-height: var(--line-height-prose, 1.75);
+  color: var(--color-text);
+}
+
+.prose-notion h1,
+.prose-claude h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin: 2rem 0 1rem;
+  color: var(--color-text);
+}
+
+.prose-notion h2,
+.prose-claude h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+  margin: 2rem 0 1rem;
+  color: var(--color-text);
+}
+
+.prose-notion h3,
+.prose-notion h4,
+.prose-claude h3,
+.prose-claude h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--color-text);
+}
+
+.prose-notion h3,
+.prose-claude h3 {
+  font-size: 1.25rem;
+}
+
+.prose-notion h4,
+.prose-claude h4 {
+  font-size: 1.05rem;
+}
+
+.prose-notion p,
+.prose-claude p {
+  margin: 1em 0;
+}
+
+.prose-notion blockquote,
+.prose-claude blockquote {
+  border-left: 3px solid var(--color-text-muted);
+  padding-left: 1em;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin: 1.1em 0;
+}
+
+.prose-notion ul,
+.prose-notion ol,
+.prose-claude ul,
+.prose-claude ol {
+  padding-left: 1.5em;
+}
+
+.prose-notion ul,
+.prose-claude ul {
+  list-style: disc;
+}
+
+.prose-notion ol,
+.prose-claude ol {
+  list-style: decimal;
+}
+
+.prose-notion li,
+.prose-claude li {
+  margin: 0.28em 0;
+}
+
+.prose-notion a,
+.prose-claude a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-notion table,
+.prose-claude table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.5em 0;
+  font-size: 0.94em;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.prose-notion thead,
+.prose-claude thead {
+  background: var(--color-bg-subtle);
+}
+
+.prose-notion th,
+.prose-notion td,
+.prose-claude th,
+.prose-claude td {
+  padding: 0.55em 1em;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.prose-notion th,
+.prose-claude th {
+  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.88em;
+  color: var(--color-text-muted);
+}
+
+.prose-notion tr:last-child td,
+.prose-claude tr:last-child td {
+  border-bottom: none;
+}
+
+.prose-notion code,
+.prose-claude code {
+  background: var(--code-inline-bg);
+  color: var(--code-inline-fg);
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-xs, 4px);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+.prose-notion pre,
+.prose-claude pre {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  line-height: 1.65;
+  position: relative;
+}
+
+.prose-notion pre code,
+.prose-claude pre code {
+  background: transparent;
+  color: var(--color-text);
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+.prose-notion img,
+.prose-claude img {
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+}
+
+.prose-notion hr,
+.prose-claude hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2em 0;
+}
+
+::highlight(flash-anchor) {
+  background-color: var(--highlight-flash-bg);
+  color: inherit;
+}
+
+mark.flash-highlight {
+  background: var(--highlight-flash-bg);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: var(--radius-xs, 4px);
+  animation: notion-flash-fade 1.6s ease-out forwards;
+}
+
+@keyframes notion-flash-fade {
+  0%,
+  60% {
+    background: var(--highlight-flash-bg);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+mark.anchor-mark {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--highlight-flash-bg);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition:
+    background 180ms ease-out,
+    text-decoration-color 180ms ease-out;
+}
+
+mark.anchor-mark:hover,
+mark.anchor-mark.anchor-active {
+  background: var(--highlight-flash-bg);
+  text-decoration-color: transparent;
+}

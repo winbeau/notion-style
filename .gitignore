@@ -24,3 +24,6 @@ frameworks/csharp/**/obj/
 .DS_Store
 *.log
 .env.local
+
+# Design-system generator scratch output
+design-system/.out/

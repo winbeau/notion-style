@@ -21,6 +21,7 @@ import './styles/tokens.css'               // from core/generated/tokens.css
 import './styles/element-plus-bridge.css'  // from frameworks/vue-ts/styles/element-plus-bridge.css
 import './styles/prose-notion.css'         // from core/css/prose-notion.css
 import './styles/scrollbar-notion.css'     // from core/css/scrollbar-notion.css
+import './styles/components-notion.css'    // from core/css/components-notion.css (the .ns-* classes the SFCs render)
 ```
 
 If Tailwind CSS is also used, share [`frameworks/react-ts/tailwind.preset.ts`](../../frameworks/react-ts/tailwind.preset.ts) and add `./src/**/*.{vue,ts}` to `content`.
@@ -30,7 +31,7 @@ If Tailwind CSS is also used, share [`frameworks/react-ts/tailwind.preset.ts`](.
 Copy from [`frameworks/vue-ts/`](../../frameworks/vue-ts/):
 
 1. **Theme Composable**: [`useNotionTheme.ts`](../../frameworks/vue-ts/composables/useNotionTheme.ts) syncs `preference` (`light` | `dark` | `system`) to `document.documentElement.classList.toggle('dark', ...)` so both custom CSS variables and Element Plus (`--el-*`) switch simultaneously.
-2. **Async Query Composable + Triad SFC**: Pair [`useNotionQuery.ts`](../../frameworks/vue-ts/composables/useApiClient.ts) with [`StateTriad.vue`](../../frameworks/vue-ts/components/StateTriad.vue):
+2. **Async Query Composable + Triad SFC**: Pair `useNotionQuery` from [`useApiClient.ts`](../../frameworks/vue-ts/composables/useApiClient.ts) with [`StateTriad.vue`](../../frameworks/vue-ts/components/StateTriad.vue):
    ```vue
    <StateTriad :loading="loading" :error="error" :empty="checkEmpty()" @retry="execute">
      <NotionCard v-for="item in data" :key="item.id" interactive>
@@ -41,6 +42,7 @@ Copy from [`frameworks/vue-ts/`](../../frameworks/vue-ts/):
    </StateTriad>
    ```
 3. **Cards & Badges**: [`NotionCard.vue`](../../frameworks/vue-ts/components/NotionCard.vue) and [`NotionBadge.vue`](../../frameworks/vue-ts/components/NotionBadge.vue) (`dot` | `chip` | `status`).
+4. **Buttons, Forms & Workspace SFCs** (all exported from [`index.ts`](../../frameworks/vue-ts/index.ts), same names and looks as the React kit): `NotionButton` (`primary` | `quiet` | `ghost` | `icon` | `link`, sizes `xs` | `sm` | `md` | `lg`, `danger`), `NotionTextField`, `NotionTextEditor`, `NotionSwitch`, `NotionCheckbox`, `NotionSelect`, `NotionChip`, `NotionTabBar`, `NotionFormField`, `NotionFormSection`, `NotionSheet`, `NotionAvatar`, `NotionCallout`, `NotionPropertyRow`, `NotionStatStrip`, `NotionProgressBar`, `NotionToast`, `NotionSidebarRow`, `NotionSectionHeader`, `NotionDataTable` (`cell-<id>` slots), `NotionCodeBlock`, `NotionArticleCard`, `NotionIcon`. Inputs use `v-model`. `StateTriad` takes `skeleton-preset` (`list` | `card` | `paragraph`).
 
 ## 3. Verification Checklist
 

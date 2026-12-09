@@ -17,7 +17,7 @@
   --el-color-success: var(--status-success-fg);
   --el-color-warning: var(--status-warning-fg);
   --el-color-danger: var(--status-danger-fg);
-  --el-color-info: var(--cat-kaggle);
+  --el-color-info: var(--status-info-fg);
 
   --el-text-color-primary: var(--color-text);
   --el-text-color-regular: var(--color-text-muted);
@@ -54,15 +54,24 @@
     background-color var(--transition),
     border-color var(--transition),
     color var(--transition),
-    transform 150ms ease;
+    transform var(--transition);
 }
 .el-button:hover {
   color: var(--color-text);
-  border-color: var(--line-strong);
-  background: var(--bg-hover);
+  background-image: linear-gradient(var(--interaction-hover), var(--interaction-hover));
 }
 .el-button:active {
+  background-image: linear-gradient(var(--interaction-pressed), var(--interaction-pressed));
   transform: scale(0.985);
+}
+.el-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  opacity: var(--opacity-disabled);
+  background-image: none;
 }
 .el-button--primary {
   color: var(--color-primary-fg);
@@ -73,6 +82,7 @@
 .el-button--primary:focus {
   color: var(--color-primary-fg);
   background: var(--color-primary-hover);
+  background-image: none;
   border-color: var(--color-primary-hover);
 }
 .el-button--success {
@@ -99,13 +109,13 @@
   transition: box-shadow var(--transition), background-color var(--transition);
 }
 .el-input__wrapper:hover {
-  box-shadow: 0 0 0 1px var(--line-strong) inset;
+  box-shadow: 0 0 0 1px var(--color-border-strong) inset;
 }
 .el-input__wrapper.is-focus,
 .el-textarea__inner:focus {
   box-shadow:
     0 0 0 1px var(--color-focus) inset,
-    0 0 0 3px color-mix(in srgb, var(--color-focus) 14%, transparent);
+    0 0 0 3px var(--focus-ring);
 }
 
 .el-card {
@@ -122,7 +132,7 @@
 .el-table {
   --el-table-border-color: var(--color-border);
   --el-table-header-bg-color: var(--color-bg-subtle);
-  --el-table-row-hover-bg-color: var(--color-bg-subtle);
+  --el-table-row-hover-bg-color: var(--color-bg-hover);
   color: var(--color-text);
 }
 .el-table th.el-table__cell {

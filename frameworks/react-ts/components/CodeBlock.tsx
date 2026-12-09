@@ -60,14 +60,14 @@ export function CodeBlock({
           onClick={handleCopy}
           aria-label={copied ? '已复制代码' : '复制代码'}
           className={cn(
-            'inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition',
+            'inline-flex items-center gap-1 rounded-xs border px-2 py-0.5 font-mono text-[11px] transition focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-focus',
             copied
               ? 'border-status-success-border bg-status-success-bg text-status-success-fg'
-              : 'border-border-subtle bg-bg text-text-muted hover:border-border-strong hover:text-text',
+              : 'border-border-subtle bg-bg text-text-muted hover:bg-overlay-hover hover:text-text',
           )}
         >
           {copied ? <Check size={12} aria-hidden /> : <Copy size={12} aria-hidden />}
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? '已复制' : '复制'}
         </button>
       </div>
 

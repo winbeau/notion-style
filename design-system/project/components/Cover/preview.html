@@ -1,0 +1,107 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Notion-Style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface-bg); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* 构图：960 宽版面的右半边，480 宽，与名称互不遮挡 */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:640px; height:288px; }
+  .subtle { fill:var(--surface-bgSubtle); }
+  .card { fill:var(--surface-bg); stroke:var(--border-subtle); }
+  .hair { stroke:var(--border-subtle); }
+  .sel { fill:var(--interaction-selected); }
+  .hov { fill:var(--interaction-hover); }
+  .ink { fill:var(--text-primary); }
+  .muted { fill:var(--text-muted); }
+  .faint { fill:var(--text-faint); }
+  .primary { fill:var(--brand-primary); }
+  .onprimary { fill:var(--brand-primaryFg); }
+  .md { rx:var(--radii-md); }
+  .sm { rx:var(--radii-sm); }
+  .xs { rx:var(--radii-xs); }
+  .words { position:absolute; left:24px; right:24px; bottom:24px; max-width:440px; }
+  .name { margin:0; font-family:var(--font-serif); font-size:64px; line-height:1; font-weight:700; color:var(--text-primary); white-space:nowrap; }
+  .tag { margin:12px 0 0 2px; font-size:14px; line-height:20px; color:var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 640 288" width="640" height="288">
+<!--
+  色块    surface.bgSubtle 的侧栏 136×224 · surface.bg 加 border.subtle 发丝边的数据表 232×224 · brand.primary 的主操作色块，向上、向右出血
+  排布    三块底边对齐在距底 24 的一条线上，间距 16
+  图案    侧栏行与表格行：行内是 text.muted 的文字条；侧栏第 2 行叠 interaction.selected，第 4 行与表格第 3 行叠 interaction.hover（布局即引导：状态用叠加层表达）
+  语义色  表格七行各带一个分类标签（categories 的 bg 底 + fg 条，按 tokens.json 的顺序）和一个状态圆点（statuses 的 fg）
+  刻度    圆角 radii.md / sm / xs；侧栏行距 34，表格行高 32
+-->
+<rect class="subtle md" x="16" y="40" width="136" height="224" rx="8"/>
+<rect class="faint" x="38" y="60" width="10" height="10" rx="2"/>
+<rect class="muted" x="58" y="62" width="52" height="6" rx="3"/>
+<rect class="sel sm" x="28" y="86" width="112" height="26" rx="6"/>
+<rect class="faint" x="38" y="94" width="10" height="10" rx="2"/>
+<rect class="ink" x="58" y="96" width="64" height="6" rx="3"/>
+<rect class="faint" x="38" y="128" width="10" height="10" rx="2"/>
+<rect class="muted" x="58" y="130" width="44" height="6" rx="3"/>
+<rect class="hov sm" x="28" y="154" width="112" height="26" rx="6"/>
+<rect class="faint" x="38" y="162" width="10" height="10" rx="2"/>
+<rect class="muted" x="58" y="164" width="58" height="6" rx="3"/>
+<rect class="faint" x="38" y="196" width="10" height="10" rx="2"/>
+<rect class="muted" x="58" y="198" width="40" height="6" rx="3"/>
+<rect class="faint" x="38" y="230" width="10" height="10" rx="2"/>
+<rect class="muted" x="58" y="232" width="62" height="6" rx="3"/>
+<rect class="card md" x="168" y="40" width="232" height="224" rx="8"/>
+<rect class="hov" x="169" y="105" width="230" height="31"/>
+<rect class="muted" x="184" y="53" width="96" height="6" rx="3"/>
+<rect class="xs" x="316" y="48" width="44" height="16" rx="4" style="fill:var(--category-research-bg)"/>
+<rect x="326" y="53" width="24" height="6" rx="3" style="fill:var(--category-research-fg)"/>
+<circle cx="380" cy="56" r="3.5" style="fill:var(--status-success-fg)"/>
+<line class="hair" x1="168" x2="400" y1="72" y2="72"/>
+<rect class="muted" x="184" y="85" width="72" height="6" rx="3"/>
+<rect class="xs" x="316" y="80" width="44" height="16" rx="4" style="fill:var(--category-course-bg)"/>
+<rect x="326" y="85" width="24" height="6" rx="3" style="fill:var(--category-course-fg)"/>
+<circle cx="380" cy="88" r="3.5" style="fill:var(--status-warning-fg)"/>
+<line class="hair" x1="168" x2="400" y1="104" y2="104"/>
+<rect class="muted" x="184" y="117" width="112" height="6" rx="3"/>
+<rect class="xs" x="316" y="112" width="44" height="16" rx="4" style="fill:var(--category-recommend-bg)"/>
+<rect x="326" y="117" width="24" height="6" rx="3" style="fill:var(--category-recommend-fg)"/>
+<circle cx="380" cy="120" r="3.5" style="fill:var(--status-danger-fg)"/>
+<line class="hair" x1="168" x2="400" y1="136" y2="136"/>
+<rect class="muted" x="184" y="149" width="84" height="6" rx="3"/>
+<rect class="xs" x="316" y="144" width="44" height="16" rx="4" style="fill:var(--category-competition-bg)"/>
+<rect x="326" y="149" width="24" height="6" rx="3" style="fill:var(--category-competition-fg)"/>
+<circle cx="380" cy="152" r="3.5" style="fill:var(--status-neutral-fg)"/>
+<line class="hair" x1="168" x2="400" y1="168" y2="168"/>
+<rect class="muted" x="184" y="181" width="60" height="6" rx="3"/>
+<rect class="xs" x="316" y="176" width="44" height="16" rx="4" style="fill:var(--category-kaggle-bg)"/>
+<rect x="326" y="181" width="24" height="6" rx="3" style="fill:var(--category-kaggle-fg)"/>
+<circle cx="380" cy="184" r="3.5" style="fill:var(--status-success-fg)"/>
+<line class="hair" x1="168" x2="400" y1="200" y2="200"/>
+<rect class="muted" x="184" y="213" width="104" height="6" rx="3"/>
+<rect class="xs" x="316" y="208" width="44" height="16" rx="4" style="fill:var(--category-tools-bg)"/>
+<rect x="326" y="213" width="24" height="6" rx="3" style="fill:var(--category-tools-fg)"/>
+<circle cx="380" cy="216" r="3.5" style="fill:var(--status-warning-fg)"/>
+<line class="hair" x1="168" x2="400" y1="232" y2="232"/>
+<rect class="muted" x="184" y="245" width="78" height="6" rx="3"/>
+<rect class="xs" x="316" y="240" width="44" height="16" rx="4" style="fill:var(--category-life-bg)"/>
+<rect x="326" y="245" width="24" height="6" rx="3" style="fill:var(--category-life-fg)"/>
+<circle cx="380" cy="248" r="3.5" style="fill:var(--status-neutral-fg)"/>
+<rect class="primary md" x="416" y="-16" width="240" height="280" rx="8"/>
+<rect class="onprimary" x="432" y="238" width="32" height="6" rx="3"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Notion-Style</h1>
+<p class="tag">布局即引导</p>
+</div>
+</div>
+</body>
+</html>

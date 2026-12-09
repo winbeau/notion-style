@@ -1,0 +1,32 @@
+{
+  "assetGroups": {
+    "Logos": {
+      "files": {},
+      "name": "Logos",
+      "order": [],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-09T11:13:17Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [
+    "Logos"
+  ],
+  "lastChange": {
+    "at": "2026-12-09T11:13:17Z",
+    "by": "winbeau",
+    "note": "从仓库 8f2e767 首次同步：tokens、35 张预览、Guidelines 与待修清单。",
+    "via": "Claude Code · winbeau/notion-style@8f2e767"
+  },
+  "layout": "files",
+  "libraries": [],
+  "sections": {},
+  "title": "Notion-Style",
+  "v": 3
+}

@@ -39,7 +39,8 @@ export function CategoryBadge({
 }) {
   const meta = getCategoryMeta(categoryId)
   const Icon = ICON_MAP[categoryId]
-  const fgStyle: CSSProperties = { color: `var(${meta.colorVar})` }
+  // Labels on the tint use the text colour (≥ 4.5:1); dots and icons keep the accent.
+  const fgStyle: CSSProperties = { color: `var(${meta.textVar})` }
   const bgStyle: CSSProperties = { backgroundColor: `var(${meta.tagBgVar})` }
 
   if (variant === 'dot') {
@@ -92,7 +93,7 @@ export function CategoryBadge({
   return (
     <div data-cat={meta.id} className={cn('flex flex-col gap-1', className)}>
       <span className="inline-flex items-center gap-1.5 text-sm font-medium" style={fgStyle}>
-        <Icon size={15} strokeWidth={1.75} aria-hidden />
+        <Icon size={15} strokeWidth={1.75} aria-hidden style={{ color: `var(${meta.colorVar})` }} />
         {meta.label}
       </span>
       <span className="text-xs text-text-muted">{meta.desc}</span>
@@ -101,7 +102,7 @@ export function CategoryBadge({
 }
 
 /**
- * Universal 4-state semantic badge (unifies OJ AC/WA, CS336 Pass/Fail, AI Diff, System Status).
+ * Universal semantic status badge (unifies OJ AC/WA, CS336 Pass/Fail, AI Diff, System Status).
  */
 export function StatusBadge({
   status,

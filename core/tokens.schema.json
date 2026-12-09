@@ -11,6 +11,8 @@
     "categories",
     "statuses",
     "typography",
+    "spacing",
+    "opacity",
     "radii",
     "motion",
     "layout"
@@ -63,7 +65,8 @@
         "uiFontSize",
         "proseFontSize",
         "lineHeightUi",
-        "lineHeightProse"
+        "lineHeightProse",
+        "scale"
       ],
       "properties": {
         "sans": { "type": "string", "minLength": 1 },
@@ -72,7 +75,47 @@
         "uiFontSize": { "type": "string", "minLength": 1 },
         "proseFontSize": { "type": "string", "minLength": 1 },
         "lineHeightUi": { "type": "string", "minLength": 1 },
-        "lineHeightProse": { "type": "string", "minLength": 1 }
+        "lineHeightProse": { "type": "string", "minLength": 1 },
+        "scale": {
+          "type": "object",
+          "description": "Named font-size roles. `web` is CSS px (React / Vue / FastAPI pages), `desktop` is pt for native density (SwiftUI / WPF).",
+          "additionalProperties": false,
+          "required": ["display", "title", "headline", "body", "control", "callout", "caption", "mono"],
+          "properties": {
+            "display": { "$ref": "#/definitions/fontSizeRole" },
+            "title": { "$ref": "#/definitions/fontSizeRole" },
+            "headline": { "$ref": "#/definitions/fontSizeRole" },
+            "body": { "$ref": "#/definitions/fontSizeRole" },
+            "control": { "$ref": "#/definitions/fontSizeRole" },
+            "callout": { "$ref": "#/definitions/fontSizeRole" },
+            "caption": { "$ref": "#/definitions/fontSizeRole" },
+            "mono": { "$ref": "#/definitions/fontSizeRole" }
+          }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "description": "Spacing scale in px / pt, shared by every framework.",
+      "additionalProperties": false,
+      "required": ["xxs", "xs", "sm", "md", "lg", "xl", "xxl", "xxxl"],
+      "properties": {
+        "xxs": { "type": "number", "minimum": 0 },
+        "xs": { "type": "number", "minimum": 0 },
+        "sm": { "type": "number", "minimum": 0 },
+        "md": { "type": "number", "minimum": 0 },
+        "lg": { "type": "number", "minimum": 0 },
+        "xl": { "type": "number", "minimum": 0 },
+        "xxl": { "type": "number", "minimum": 0 },
+        "xxxl": { "type": "number", "minimum": 0 }
+      }
+    },
+    "opacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disabled"],
+      "properties": {
+        "disabled": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     },
     "radii": {
@@ -96,11 +139,11 @@
     "motion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fast", "spring", "durationMs"],
+      "description": "CSS transition shorthands `<N>ms <easing>`. build-tokens.mjs derives the numeric duration for every target, so the duration is stated once.",
+      "required": ["fast", "spring"],
       "properties": {
-        "fast": { "type": "string", "minLength": 1 },
-        "spring": { "type": "string", "minLength": 1 },
-        "durationMs": { "type": "integer", "minimum": 0 }
+        "fast": { "type": "string", "pattern": "^\\d+ms .+$" },
+        "spring": { "type": "string", "pattern": "^\\d+ms .+$" }
       }
     },
     "layout": {
@@ -111,8 +154,10 @@
         "contentWidth",
         "wideWidth",
         "headerHeight",
+        "controlHeightXs",
         "controlHeightSm",
         "controlHeightMd",
+        "controlHeightLg",
         "touchTarget"
       ],
       "properties": {
@@ -120,8 +165,10 @@
         "contentWidth": { "type": "integer", "minimum": 0 },
         "wideWidth": { "type": "integer", "minimum": 0 },
         "headerHeight": { "type": "integer", "minimum": 0 },
+        "controlHeightXs": { "type": "integer", "minimum": 0 },
         "controlHeightSm": { "type": "integer", "minimum": 0 },
         "controlHeightMd": { "type": "integer", "minimum": 0 },
+        "controlHeightLg": { "type": "integer", "minimum": 0 },
         "touchTarget": { "type": "integer", "minimum": 0 }
       }
     }
@@ -182,10 +229,12 @@
         "border": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["subtle", "strong"],
+          "description": "`subtle` / `strong` are decorative hairlines. `control` is the boundary of a control that is only identifiable by its outline (unchecked checkbox, switch track) and must reach 3:1 against bg and bgSubtle.",
+          "required": ["subtle", "strong", "control"],
           "properties": {
             "subtle": { "$ref": "#/definitions/colorValue" },
-            "strong": { "$ref": "#/definitions/colorValue" }
+            "strong": { "$ref": "#/definitions/colorValue" },
+            "control": { "$ref": "#/definitions/colorValue" }
           }
         },
         "brand": {
@@ -232,11 +281,17 @@
         "chart": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["primary", "secondary", "grid"],
+          "description": "`categorical` is the fixed series order (never cycled, never re-sorted); its first two entries equal `primary` / `secondary`.",
+          "required": ["primary", "secondary", "grid", "categorical"],
           "properties": {
             "primary": { "$ref": "#/definitions/colorValue" },
             "secondary": { "$ref": "#/definitions/colorValue" },
-            "grid": { "$ref": "#/definitions/colorValue" }
+            "grid": { "$ref": "#/definitions/colorValue" },
+            "categorical": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+            }
           }
         },
         "shadow": {
@@ -251,12 +306,24 @@
         }
       }
     },
+    "fontSizeRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["web", "desktop"],
+      "properties": {
+        "web": { "type": "number", "exclusiveMinimum": 0 },
+        "desktop": { "type": "number", "exclusiveMinimum": 0 },
+        "desc": { "type": "string" }
+      }
+    },
     "categoryColorPair": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fg", "bg"],
+      "description": "`fg` is the accent (dots, icons, rails). `text` is the label colour on the tinted `bg` and must reach 4.5:1 there. `bg` is the tint.",
+      "required": ["fg", "text", "bg"],
       "properties": {
         "fg": { "$ref": "#/definitions/colorValue" },
+        "text": { "$ref": "#/definitions/colorValue" },
         "bg": { "$ref": "#/definitions/colorValue" }
       }
     },

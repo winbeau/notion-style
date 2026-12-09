@@ -3,6 +3,7 @@
 @import '../../core/generated/tokens.css';
 @import '../../core/css/prose-notion.css';
 @import '../../core/css/scrollbar-notion.css';
+@import '../../core/css/components-notion.css';
 
 @tailwind base;
 @tailwind components;

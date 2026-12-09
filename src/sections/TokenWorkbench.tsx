@@ -121,12 +121,12 @@ export function TokenWorkbench({ resolvedTheme }: { resolvedTheme: ThemeMode }) 
   const coreSwatches = [
     { name: '--color-bg', role: 'Canvas', val: activePalette.surface.bg },
     { name: '--color-bg-subtle', role: 'Subtle', val: activePalette.surface.bgSubtle },
-    { name: '--bg-hover', role: 'Hover', val: activePalette.surface.bgHover },
+    { name: '--color-bg-hover', role: 'Hover', val: activePalette.surface.bgHover },
     { name: '--color-text', role: 'Ink', val: activePalette.text.primary },
     { name: '--color-text-muted', role: 'Muted', val: activePalette.text.muted },
     { name: '--color-text-faint', role: 'Faint', val: activePalette.text.faint },
     { name: '--color-border', role: 'Border', val: activePalette.border.subtle },
-    { name: '--line-strong', role: 'Strong', val: activePalette.border.strong },
+    { name: '--color-border-strong', role: 'Strong', val: activePalette.border.strong },
     { name: '--color-primary', role: 'Primary', val: brandHex },
     { name: '--color-link', role: 'Link', val: activePalette.brand.link },
   ]

@@ -21,8 +21,8 @@ Add [`frameworks/swift`](../../frameworks/swift/Package.swift) as a local Swift 
 
 | File | What it gives you |
 |---|---|
-| [`GeneratedTokens.swift`](../../frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift) | Compiled from `core/tokens.json`. `NSColor(name:dynamicProvider:)` / `UIColor(dynamicProvider:)`, so every `NotionTokens.Colors.*` (alias `NotionColors`) follows Aqua ↔ DarkAqua live. Includes `interactionHover/Selected/Pressed` and `focusRing`. |
-| [`Interaction.swift`](../../frameworks/swift/Sources/NotionStyleKit/Interaction.swift) | `NotionMotion` (`fast` 150ms, `spring` 220ms, `hover` 120ms, Reduce-Motion aware), `NotionInteractionState`, `.notionHover(isSelected:cornerRadius:cursor:)`, `.notionRevealOnHover()`, `.notionCursor(_:)`, `NotionRowButtonStyle`, `NotionCardButtonStyle`. |
+| [`GeneratedTokens.swift`](../../frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift) | Compiled from `core/tokens.json`. `NSColor(name:dynamicProvider:)` / `UIColor(dynamicProvider:)`, so every `NotionTokens.Colors.*` (alias `NotionColors`) follows Aqua ↔ DarkAqua live. Includes `interactionHover/Selected/Pressed`, `focusRing`, `borderControl`, `chartCategorical`, plus `NotionTokens.FontSize` / `Spacing` / `Shadow` (`.notionShadow(_:)`) / `Opacity.disabled` / `Motion`. |
+| [`Interaction.swift`](../../frameworks/swift/Sources/NotionStyleKit/Interaction.swift) | `NotionMotion` (`fast` 150ms, `spring` 220ms, both read from `NotionTokens.Motion`; `hover` is an alias of `fast`; Reduce-Motion aware), `NotionInteractionState`, `.notionHover(isSelected:cornerRadius:cursor:)`, `.notionRevealOnHover()`, `.notionCursor(_:)`, `NotionRowButtonStyle`, `NotionCardButtonStyle`. |
 | [`Components.swift`](../../frameworks/swift/Sources/NotionStyleKit/Components.swift) | `NotionControlSize` (26 / 32 / 36pt), `NotionPrimaryButtonStyle`, `NotionQuietButtonStyle`, `NotionGhostButtonStyle`, `NotionIconButtonStyle`, `NotionLinkButtonStyle`, `NotionCompactLabelStyle`, `NotionCard`, pills, eyebrow, the Three-State Triad (`NotionLoadingSkeleton`, `NotionEmptyState`, `NotionErrorState`). |
 | [`Controls.swift`](../../frameworks/swift/Sources/NotionStyleKit/Controls.swift) | `NotionTextField`, `NotionTextEditor`, `NotionMenuButton`, `NotionMenuPicker`, `NotionSwitchToggleStyle`, `NotionCheckboxToggleStyle`, `NotionCheckboxGlyph`, `NotionTabBar`, `NotionChipButtonStyle`. |
 | [`Layout.swift`](../../frameworks/swift/Sources/NotionStyleKit/Layout.swift) | `NotionFont` type scale (display 30 serif → caption 11), `NotionDivider`, `NotionSectionHeader`, `NotionProgressBar`, `NotionBadge`, `NotionStat` / `NotionStatStrip`, `NotionToast`, `NotionFormField`, `NotionFormSection`, `NotionSheetScaffold`, `NotionFlowLayout`. |
@@ -30,6 +30,7 @@ Add [`frameworks/swift`](../../frameworks/swift/Package.swift) as a local Swift 
 | [`WindowChrome.swift`](../../frameworks/swift/Sources/NotionStyleKit/WindowChrome.swift) | `.notionWindowChrome(title:)` (macOS) and `.notionSurface(_:)` (cross-platform edge-to-edge background). |
 | [`Charts.swift`](../../frameworks/swift/Sources/NotionStyleKit/Charts.swift) | `NotionChartPalette.categorical` / `.muted`, `NotionAxis.marks(showsGrid:showsLabels:)`. |
 | [`WorkspaceComponents.swift`](../../frameworks/swift/Sources/NotionStyleKit/WorkspaceComponents.swift) | `NotionCallout`, `NotionPropertyRow`, `NotionCheckboxRow(isChecked:title:subtitle:trailing:detail:)`, `NotionSidebarRow`. |
+| [`Editorial.swift`](../../frameworks/swift/Sources/NotionStyleKit/Editorial.swift) | `NotionCodeBlock` (language tag, title, copy), `NotionArticleCard` + `NotionArticleCardData`, and the long-form set `NotionProse`, `NotionProseHeading`, `NotionProseParagraph`, `NotionInlineCode`, `NotionBlockquote`. |
 | [`APIClient.swift`](../../frameworks/swift/Sources/NotionStyleKit/APIClient.swift) | `NotionAPIClient` actor: `.iso8601`, Bearer auth, `NotionCursorPage<T>`, FastAPI `{"detail": …}` → `LocalizedError`. |
 
 ## 2. Interaction Model (hover is not optional)
@@ -44,7 +45,7 @@ Add [`frameworks/swift`](../../frameworks/swift/Package.swift) as a local Swift 
   - rows hosting their own inline buttons → `.notionHover()` on the row, not a wrapping `Button`
 - **Secondary row actions appear on hover** (`.notionRevealOnHover()`): copy, delete, open-site. Keep the row's primary information and status always visible.
 - **Cursor**: arrow for rows and cards (as Notion does); pointing hand only for links, via `.notionCursor(.pointingHand)`.
-- **Motion**: hover 120ms ease-out, state changes `NotionMotion.spring`; always route through `NotionMotion.resolved(_:reduceMotion:)`.
+- **Motion**: hover and focus `NotionMotion.fast` (150ms), state changes `NotionMotion.spring`; always route through `NotionMotion.resolved(_:reduceMotion:)`.
 
 ## 3. macOS SwiftUI Pitfalls → Kit Fix
 

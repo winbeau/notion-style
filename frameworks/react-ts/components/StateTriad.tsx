@@ -77,20 +77,14 @@ export function EmptyState({
     <div
       role="status"
       aria-live="polite"
-      className={cn(
-        'flex flex-col items-center justify-center gap-3 rounded-md border border-dashed border-border-strong bg-bg-subtle/50 px-6 py-10 text-center',
-        className,
-      )}
+      // Shared with the Vue kit: core/css/components-notion.css
+      className={cn('ns-empty ns-empty--boxed', className)}
     >
-      <Icon aria-hidden className="text-text-faint" size={34} strokeWidth={1.5} />
-      <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-text">{title}</h3>
-        {description ? (
-          <p className="max-w-sm text-xs leading-relaxed text-text-muted">{description}</p>
-        ) : null}
-      </div>
+      <Icon aria-hidden className="ns-ico" />
+      <p className="ns-state-title">{title}</p>
+      {description ? <p className="ns-state-msg">{description}</p> : null}
       {action ? (
-        <NotionButton variant="primary" size="sm" onClick={action.onClick}>
+        <NotionButton variant="primary" size="sm" className="ns-state-action" onClick={action.onClick}>
           {action.label}
         </NotionButton>
       ) : null}
@@ -115,23 +109,13 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className={cn(
-        'flex flex-col items-center justify-center gap-3 rounded-md border border-status-danger-border bg-status-danger-bg/40 px-6 py-10 text-center',
-        className,
-      )}
+      className={cn('ns-error', className)}
     >
-      <AlertCircle
-        aria-hidden
-        className="text-status-danger-fg"
-        size={34}
-        strokeWidth={1.75}
-      />
-      <div className="space-y-1">
-        <h3 className="text-sm font-semibold text-text">{title}</h3>
-        <p className="max-w-md text-xs leading-relaxed text-text-muted">{message}</p>
-      </div>
+      <AlertCircle aria-hidden className="ns-ico" />
+      <p className="ns-state-title">{title}</p>
+      <p className="ns-state-msg">{message}</p>
       {onRetry ? (
-        <NotionButton variant="outline" size="sm" onClick={onRetry}>
+        <NotionButton variant="quiet" size="sm" className="ns-state-action" onClick={onRetry}>
           {retryLabel}
         </NotionButton>
       ) : null}

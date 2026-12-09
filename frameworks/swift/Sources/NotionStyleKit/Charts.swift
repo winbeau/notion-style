@@ -5,16 +5,10 @@ import SwiftUI
 /// lines use the system separator and series cycle through system blue/green/
 /// orange. These helpers bind charts to the token set in both appearances.
 public enum NotionChartPalette {
-    /// Ordered series colours: chart primary/secondary first, then domain hues.
-    public static let categorical: [Color] = [
-        NotionTokens.Colors.chartPrimary,
-        NotionTokens.Colors.chartSecondary,
-        NotionCategory.recommend.foreground,
-        NotionCategory.course.foreground,
-        NotionCategory.competition.foreground,
-        NotionCategory.life.foreground,
-        NotionCategory.research.foreground,
-    ]
+    /// Ordered series colours from `chart.categorical`: fixed order, never cycled.
+    /// The order and steps are validated for lightness band, chroma, colour-vision
+    /// separation and 3:1 contrast against `bg` in both appearances.
+    public static let categorical: [Color] = NotionTokens.Colors.chartCategorical
 
     /// Muted fill for de-emphasised bars (archived, expired, "other").
     public static let muted: Color = NotionTokens.Colors.textFaint.opacity(0.45)

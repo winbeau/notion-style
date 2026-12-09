@@ -5,13 +5,20 @@ import AppKit
 
 // MARK: - Motion (core/tokens.json → motion)
 
-/// SwiftUI mirrors of `motion.fast` (150ms ease) and `motion.spring`
-/// (220ms cubic-bezier(0.2, 0.8, 0.2, 1)). Hover uses a slightly shorter curve so
-/// pointer feedback never lags behind the cursor.
+/// SwiftUI mirrors of `motion.fast` and `motion.spring`, built from
+/// `NotionTokens.Motion` so durations and the spring curve are stated once in
+/// `core/tokens.json`. Hover and focus share `fast` (PARADIGM §3.3).
 public enum NotionMotion {
-    public static let fast: Animation = .easeOut(duration: 0.15)
-    public static let spring: Animation = .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.22)
-    public static let hover: Animation = .easeOut(duration: 0.12)
+    public static let fast: Animation = .easeOut(duration: NotionTokens.Motion.fastDuration)
+    public static let spring: Animation = .timingCurve(
+        NotionTokens.Motion.springCurve.0,
+        NotionTokens.Motion.springCurve.1,
+        NotionTokens.Motion.springCurve.2,
+        NotionTokens.Motion.springCurve.3,
+        duration: NotionTokens.Motion.springDuration
+    )
+    /// Same curve as `fast`; kept as a separate name for call-site intent.
+    public static let hover: Animation = fast
 
     /// Returns `nil` when Reduce Motion is on, so callers can write
     /// `.animation(NotionMotion.resolved(.hover, reduceMotion), value: …)`.
@@ -248,7 +255,7 @@ private struct NotionRowButtonBody: View {
                     .fill(state.overlay)
                     .allowsHitTesting(false)
             )
-            .opacity(isEnabled ? 1 : 0.45)
+            .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
             .onHover { isHovered = $0 }
             .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: state)
             .accessibilityAddTraits(isSelected ? .isSelected : [])

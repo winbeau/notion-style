@@ -37,7 +37,8 @@ const badgeStyle = computed(() => {
     return {}
   }
   return {
-    color: `var(--cat-${cat})`,
+    // Labels on the tint use the text colour (≥ 4.5:1); the dot keeps the accent.
+    color: `var(--cat-${cat}-text)`,
     backgroundColor: `var(--tag-${cat}-bg)`,
   }
 })

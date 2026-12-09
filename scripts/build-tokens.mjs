@@ -117,6 +117,50 @@ function toLatexHex(input, bgHex = '#ffffff') {
   return `${hex2(mix(fg.r, bg.r))}${hex2(mix(fg.g, bg.g))}${hex2(mix(fg.b, bg.b))}`
 }
 
+/** Parse a `motion.*` shorthand (`150ms ease`) into `{ ms, seconds, easing, bezier }`. */
+function parseMotion(input) {
+  const m = input.trim().match(/^(\d+)ms\s+(.+)$/)
+  if (!m) throw new Error(`Unsupported motion shorthand: ${input}`)
+  const easing = m[2].trim()
+  const cb = easing.match(/^cubic-bezier\(([^)]+)\)$/)
+  return {
+    ms: Number(m[1]),
+    seconds: Number(m[1]) / 1000,
+    easing,
+    bezier: cb ? cb[1].split(',').map((v) => Number(v.trim())) : null,
+  }
+}
+
+/**
+ * Parse a CSS `box-shadow` list into layers `{ x, y, blur, spread, color }`.
+ * Native targets (SwiftUI / WPF) can only draw the first blurred layer; spread-only
+ * rings (the dark card hairline) are returned too so callers can decide.
+ */
+function parseShadow(input) {
+  const layers = input.split(/,(?![^(]*\))/).map((part) => {
+    const colorMatch = part.match(/(rgba?\([^)]+\)|#[0-9a-fA-F]{3,8})/)
+    if (!colorMatch) throw new Error(`Shadow layer without colour: ${part}`)
+    const nums = part
+      .replace(colorMatch[1], '')
+      .trim()
+      .split(/\s+/)
+      .map((v) => Number.parseFloat(v))
+    const [x = 0, y = 0, blur = 0, spread = 0] = nums
+    return { x, y, blur, spread, color: colorMatch[1] }
+  })
+  return layers
+}
+
+/** First layer that actually blurs (falls back to the first layer). */
+function primaryShadowLayer(input) {
+  const layers = parseShadow(input)
+  return layers.find((l) => l.blur > 0) ?? layers[0]
+}
+
+function kebabCase(str) {
+  return str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+}
+
 function pascalCase(str) {
   return str
     .split(/[-_\s]+/)
@@ -138,7 +182,7 @@ function generateCss(t) {
       `  /* Surfaces */`,
       `  --color-bg: ${theme.surface.bg};`,
       `  --color-bg-subtle: ${theme.surface.bgSubtle};`,
-      `  --bg-hover: ${theme.surface.bgHover};`,
+      `  --color-bg-hover: ${theme.surface.bgHover};`,
       `  --color-bg-elevated: ${theme.surface.bgElevated};`,
       `  --brand-panel-grid: ${theme.surface.gridLine};`,
       `  --brand-panel-glow-warm: ${theme.surface.glowWarm};`,
@@ -151,7 +195,8 @@ function generateCss(t) {
       ``,
       `  /* Borders */`,
       `  --color-border: ${theme.border.subtle};`,
-      `  --line-strong: ${theme.border.strong};`,
+      `  --color-border-strong: ${theme.border.strong};`,
+      `  --color-border-control: ${theme.border.control};`,
       ``,
       `  /* Brand & Focus */`,
       `  --color-primary: ${theme.brand.primary};`,
@@ -172,9 +217,10 @@ function generateCss(t) {
       `  --focus-ring: ${theme.interaction.focusRing};`,
       ``,
       `  /* Charts */`,
-      `  --chart-blue: ${theme.chart.primary};`,
-      `  --chart-teal: ${theme.chart.secondary};`,
+      `  --chart-primary: ${theme.chart.primary};`,
+      `  --chart-secondary: ${theme.chart.secondary};`,
       `  --chart-grid: ${theme.chart.grid};`,
+      ...theme.chart.categorical.map((hex, i) => `  --chart-${i + 1}: ${hex};`),
       ``,
       `  /* Shadows */`,
       `  --shadow-card: ${theme.shadow.card};`,
@@ -183,10 +229,11 @@ function generateCss(t) {
       ``,
       `  /* 7 Semantic Categories */`,
       ...catIds.map((id) => `  --cat-${id}: ${t.categories[id][mode].fg};`),
+      ...catIds.map((id) => `  --cat-${id}-text: ${t.categories[id][mode].text};`),
       ...catIds.map((id) => `  --tag-${id}-bg: ${t.categories[id][mode].bg};`),
       `  --tag-tool-bg: var(--tag-tools-bg);`,
       ``,
-      `  /* 4 Universal Status Triads (unifies AI diff / OJ status / notice) */`,
+      `  /* Universal Status Triads (unifies AI diff / OJ status / notice) */`,
       ...statusIds.flatMap((id) => [
         `  --status-${id}-fg: ${t.statuses[id][mode].fg};`,
         `  --status-${id}-bg: ${t.statuses[id][mode].bg};`,
@@ -198,6 +245,12 @@ function generateCss(t) {
       `  --ai-del-fg: var(--status-danger-fg);`,
       `  --ai-del-bg: var(--status-danger-bg);`,
       `  --ai-del-border: var(--status-danger-border);`,
+      ``,
+      `  /* Legacy names (kept so existing stylesheets keep resolving per theme) */`,
+      `  --bg-hover: var(--color-bg-hover);`,
+      `  --line-strong: var(--color-border-strong);`,
+      `  --chart-blue: var(--chart-primary);`,
+      `  --chart-teal: var(--chart-secondary);`,
       ``,
       `  /* shadcn/ui HSL Bridge (auto-derived from hex tokens) */`,
       `  --background: ${hexToShadcnHsl(theme.surface.bg)};`,
@@ -218,7 +271,7 @@ function generateCss(t) {
       `  --destructive-foreground: 0 0% 100%;`,
       `  --border: ${hexToShadcnHsl(theme.border.subtle)};`,
       `  --input: ${hexToShadcnHsl(theme.border.subtle)};`,
-      `  --ring: ${hexToShadcnHsl(mode === 'dark' ? theme.brand.focus : theme.text.muted)};`,
+      `  --ring: ${hexToShadcnHsl(theme.brand.focus)};`,
     ]
     return lines.join('\n')
   }
@@ -240,6 +293,10 @@ function generateCss(t) {
     `  --prose-font-size: ${t.typography.proseFontSize};`,
     `  --line-height-ui: ${t.typography.lineHeightUi};`,
     `  --line-height-prose: ${t.typography.lineHeightProse};`,
+    ...Object.entries(t.typography.scale).map(([role, v]) => `  --font-size-${role}: ${v.web}px;`),
+    ``,
+    `  /* Spacing */`,
+    ...Object.entries(t.spacing).map(([k, v]) => `  --space-${k}: ${v}px;`),
     ``,
     `  /* Radii */`,
     `  --radius-xs: ${t.radii.xs}px;`,
@@ -253,10 +310,19 @@ function generateCss(t) {
     `  /* Motion & Layout */`,
     `  --transition: ${t.motion.fast};`,
     `  --transition-spring: ${t.motion.spring};`,
+    `  --duration-fast: ${parseMotion(t.motion.fast).ms}ms;`,
+    `  --duration-spring: ${parseMotion(t.motion.spring).ms}ms;`,
+    `  --ease-fast: ${parseMotion(t.motion.fast).easing};`,
+    `  --ease-spring: ${parseMotion(t.motion.spring).easing};`,
+    `  --opacity-disabled: ${t.opacity.disabled};`,
     `  --layout-reading-width: ${t.layout.readingWidth}px;`,
     `  --layout-content-width: ${t.layout.contentWidth}px;`,
     `  --layout-wide-width: ${t.layout.wideWidth}px;`,
     `  --layout-header-height: ${t.layout.headerHeight}px;`,
+    `  --control-height-xs: ${t.layout.controlHeightXs}px;`,
+    `  --control-height-sm: ${t.layout.controlHeightSm}px;`,
+    `  --control-height-md: ${t.layout.controlHeightMd}px;`,
+    `  --control-height-lg: ${t.layout.controlHeightLg}px;`,
     `  --size-target: ${t.layout.touchTarget}px;`,
     ``,
     `  /* Legacy Short Aliases (xju-feiyue / xju-OJ compatibility) */`,
@@ -276,6 +342,11 @@ function generateCss(t) {
     ``,
     `.dark {`,
     renderThemeVars('dark', D),
+    `}`,
+    ``,
+    `/* Desktop density: the font-size roles SwiftUI / WPF use (typography.scale.*.desktop) */`,
+    `[data-density='desktop'] {`,
+    ...Object.entries(t.typography.scale).map(([role, v]) => `  --font-size-${role}: ${v.desktop}px;`),
     `}`,
     ``,
   ].join('\n')
@@ -300,6 +371,12 @@ export type CategoryId = (typeof CATEGORY_IDS)[number]
 export const STATUS_IDS = ${JSON.stringify(statusIds)} as const
 export type StatusId = (typeof STATUS_IDS)[number]
 
+/** Durations derived from \`motion.*\` so timers and CSS transitions never drift apart. */
+export const MOTION_MS = { fast: ${parseMotion(t.motion.fast).ms}, spring: ${parseMotion(t.motion.spring).ms} } as const
+
+/** Ordered chart series colours as CSS custom properties (\`--chart-1\` …). */
+export const CHART_SERIES_VARS = ${JSON.stringify(t.themes.light.chart.categorical.map((_, i) => `--chart-${i + 1}`))} as const
+
 export type CategoryMeta = {
   id: CategoryId
   label: string
@@ -307,6 +384,7 @@ export type CategoryMeta = {
   desc: string
   icon: string
   colorVar: \`--cat-\${CategoryId}\`
+  textVar: \`--cat-\${CategoryId}-text\`
   tagBgVar: \`--tag-\${CategoryId}-bg\`
 }
 
@@ -321,6 +399,7 @@ ${catIds
     desc: ${JSON.stringify(c.desc)},
     icon: ${JSON.stringify(c.icon)},
     colorVar: '--cat-${id}',
+    textVar: '--cat-${id}-text',
     tagBgVar: '--tag-${id}-bg',
   },`
   })
@@ -365,7 +444,7 @@ function generateVueElementPlusCss(t) {
   --el-color-success: var(--status-success-fg);
   --el-color-warning: var(--status-warning-fg);
   --el-color-danger: var(--status-danger-fg);
-  --el-color-info: var(--cat-kaggle);
+  --el-color-info: var(--status-info-fg);
 
   --el-text-color-primary: var(--color-text);
   --el-text-color-regular: var(--color-text-muted);
@@ -402,15 +481,24 @@ function generateVueElementPlusCss(t) {
     background-color var(--transition),
     border-color var(--transition),
     color var(--transition),
-    transform 150ms ease;
+    transform var(--transition);
 }
 .el-button:hover {
   color: var(--color-text);
-  border-color: var(--line-strong);
-  background: var(--bg-hover);
+  background-image: linear-gradient(var(--interaction-hover), var(--interaction-hover));
 }
 .el-button:active {
+  background-image: linear-gradient(var(--interaction-pressed), var(--interaction-pressed));
   transform: scale(0.985);
+}
+.el-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.el-button.is-disabled,
+.el-button.is-disabled:hover {
+  opacity: var(--opacity-disabled);
+  background-image: none;
 }
 .el-button--primary {
   color: var(--color-primary-fg);
@@ -421,6 +509,7 @@ function generateVueElementPlusCss(t) {
 .el-button--primary:focus {
   color: var(--color-primary-fg);
   background: var(--color-primary-hover);
+  background-image: none;
   border-color: var(--color-primary-hover);
 }
 .el-button--success {
@@ -447,13 +536,13 @@ function generateVueElementPlusCss(t) {
   transition: box-shadow var(--transition), background-color var(--transition);
 }
 .el-input__wrapper:hover {
-  box-shadow: 0 0 0 1px var(--line-strong) inset;
+  box-shadow: 0 0 0 1px var(--color-border-strong) inset;
 }
 .el-input__wrapper.is-focus,
 .el-textarea__inner:focus {
   box-shadow:
     0 0 0 1px var(--color-focus) inset,
-    0 0 0 3px color-mix(in srgb, var(--color-focus) 14%, transparent);
+    0 0 0 3px var(--focus-ring);
 }
 
 .el-card {
@@ -470,7 +559,7 @@ function generateVueElementPlusCss(t) {
 .el-table {
   --el-table-border-color: var(--color-border);
   --el-table-header-bg-color: var(--color-bg-subtle);
-  --el-table-row-hover-bg-color: var(--color-bg-subtle);
+  --el-table-row-hover-bg-color: var(--color-bg-hover);
   color: var(--color-text);
 }
 .el-table th.el-table__cell {
@@ -509,6 +598,26 @@ function generateSwift(t) {
 
   const dynProp = (name, lightVal, darkVal) =>
     `    public static let ${name} = NotionDynamicColor.make(light: ${toSwiftRgba(lightVal)}, dark: ${toSwiftRgba(darkVal)})`
+  const dynColor = (lightVal, darkVal) =>
+    `NotionDynamicColor.make(light: ${toSwiftRgba(lightVal)}, dark: ${toSwiftRgba(darkVal)})`
+
+  // CSS blur radius ≈ 2 × SwiftUI shadow radius.
+  const swiftShadowLayer = (css) => {
+    const l = primaryShadowLayer(css)
+    return `NotionShadowLayer(radius: ${l.blur / 2}, x: ${l.x}, y: ${l.y})`
+  }
+  const swiftShadow = (name) => {
+    const l = primaryShadowLayer(L.shadow[name])
+    const d = primaryShadowLayer(D.shadow[name])
+    return `        public static let ${name} = NotionShadowStyle(
+            color: ${dynColor(l.color, d.color)},
+            light: ${swiftShadowLayer(L.shadow[name])},
+            dark: ${swiftShadowLayer(D.shadow[name])}
+        )`
+  }
+  const fast = parseMotion(t.motion.fast)
+  const spring = parseMotion(t.motion.spring)
+  const firstFamily = (stack) => stack.split(',')[0].trim().replace(/^['"]|['"]$/g, '')
 
   return `// AUTO-GENERATED FROM core/tokens.json — DO NOT EDIT DIRECTLY
 import SwiftUI
@@ -553,7 +662,11 @@ ${dynProp('textMuted', L.text.muted, D.text.muted)}
 ${dynProp('textFaint', L.text.faint, D.text.faint)}
 ${dynProp('border', L.border.subtle, D.border.subtle)}
 ${dynProp('borderStrong', L.border.strong, D.border.strong)}
+${dynProp('borderControl', L.border.control, D.border.control)}
     public static let lineStrong = borderStrong
+${dynProp('glowWarm', L.surface.glowWarm, D.surface.glowWarm)}
+${dynProp('glowCool', L.surface.glowCool, D.surface.glowCool)}
+${dynProp('gridLine', L.surface.gridLine, D.surface.gridLine)}
 ${dynProp('primary', L.brand.primary, D.brand.primary)}
 ${dynProp('primaryHover', L.brand.primaryHover, D.brand.primaryHover)}
 ${dynProp('primaryFg', L.brand.primaryFg, D.brand.primaryFg)}
@@ -569,6 +682,45 @@ ${dynProp('focusRing', L.interaction.focusRing, D.interaction.focusRing)}
 ${dynProp('chartPrimary', L.chart.primary, D.chart.primary)}
 ${dynProp('chartSecondary', L.chart.secondary, D.chart.secondary)}
 ${dynProp('chartGrid', L.chart.grid, D.chart.grid)}
+        /// Fixed series order — never cycled, never re-sorted by rank.
+        public static let chartCategorical: [Color] = [
+${L.chart.categorical.map((hex, i) => `            ${dynColor(hex, D.chart.categorical[i])},`).join('\n')}
+        ]
+    }
+
+    public enum Shadow {
+${['card', 'panel', 'dialog'].map(swiftShadow).join('\n')}
+    }
+
+    public enum Typography {
+        public static let sansFamily = ${JSON.stringify(firstFamily(t.typography.sans))}
+        public static let serifFamily = ${JSON.stringify(firstFamily(t.typography.serif))}
+        public static let monoFamily = ${JSON.stringify(firstFamily(t.typography.mono))}
+        public static let lineHeightUi: CGFloat = ${t.typography.lineHeightUi}
+        public static let lineHeightProse: CGFloat = ${t.typography.lineHeightProse}
+    }
+
+    /// Desktop-density font sizes (pt) from \`typography.scale.*.desktop\`.
+    public enum FontSize {
+${Object.entries(t.typography.scale)
+  .map(([role, v]) => `        public static let ${role}: CGFloat = ${v.desktop}`)
+  .join('\n')}
+    }
+
+    public enum Spacing {
+${Object.entries(t.spacing)
+  .map(([k, v]) => `        public static let ${k}: CGFloat = ${v}`)
+  .join('\n')}
+    }
+
+    public enum Opacity {
+        public static let disabled: Double = ${t.opacity.disabled}
+    }
+
+    public enum Motion {
+        public static let fastDuration: Double = ${fast.seconds}
+        public static let springDuration: Double = ${spring.seconds}
+        public static let springCurve: (Double, Double, Double, Double) = (${(spring.bezier ?? [0.2, 0.8, 0.2, 1]).join(', ')})
     }
 
     public enum Radius {
@@ -583,9 +735,66 @@ ${dynProp('chartGrid', L.chart.grid, D.chart.grid)}
     public enum Layout {
         public static let readingWidth: CGFloat = ${t.layout.readingWidth}
         public static let contentWidth: CGFloat = ${t.layout.contentWidth}
+        public static let wideWidth: CGFloat = ${t.layout.wideWidth}
         public static let headerHeight: CGFloat = ${t.layout.headerHeight}
+        public static let controlHeightXs: CGFloat = ${t.layout.controlHeightXs}
         public static let controlHeightSm: CGFloat = ${t.layout.controlHeightSm}
         public static let controlHeightMd: CGFloat = ${t.layout.controlHeightMd}
+        public static let controlHeightLg: CGFloat = ${t.layout.controlHeightLg}
+        public static let touchTarget: CGFloat = ${t.layout.touchTarget}
+    }
+}
+
+/// Geometry of one shadow layer. \`radius\` is already converted to SwiftUI units.
+public struct NotionShadowLayer: Sendable, Equatable {
+    public let radius: CGFloat
+    public let x: CGFloat
+    public let y: CGFloat
+
+    public init(radius: CGFloat, x: CGFloat, y: CGFloat) {
+        self.radius = radius
+        self.x = x
+        self.y = y
+    }
+}
+
+/// A \`shadow.*\` token: adaptive colour plus per-appearance geometry.
+public struct NotionShadowStyle: Sendable {
+    public let color: Color
+    public let light: NotionShadowLayer
+    public let dark: NotionShadowLayer
+
+    public init(color: Color, light: NotionShadowLayer, dark: NotionShadowLayer) {
+        self.color = color
+        self.light = light
+        self.dark = dark
+    }
+
+    public func layer(for colorScheme: ColorScheme) -> NotionShadowLayer {
+        colorScheme == .dark ? dark : light
+    }
+}
+
+private struct NotionShadowModifier: ViewModifier {
+    @Environment(\\.colorScheme) private var colorScheme
+    let style: NotionShadowStyle
+    let isEnabled: Bool
+
+    func body(content: Content) -> some View {
+        let layer = style.layer(for: colorScheme)
+        content.shadow(
+            color: isEnabled ? style.color : .clear,
+            radius: isEnabled ? layer.radius : 0,
+            x: isEnabled ? layer.x : 0,
+            y: isEnabled ? layer.y : 0
+        )
+    }
+}
+
+public extension View {
+    /// Applies a \`shadow.*\` token (\`NotionTokens.Shadow.card\` / \`.panel\` / \`.dialog\`).
+    func notionShadow(_ style: NotionShadowStyle, isEnabled: Bool = true) -> some View {
+        modifier(NotionShadowModifier(style: style, isEnabled: isEnabled))
     }
 }
 
@@ -606,6 +815,18 @@ ${catIds
   .map(
     (id) =>
       `        case .${id}: return NotionDynamicColor.make(light: ${toSwiftRgba(t.categories[id].light.fg)}, dark: ${toSwiftRgba(t.categories[id].dark.fg)})`,
+  )
+  .join('\n')}
+        }
+    }
+
+    /// Label colour on \`tintBackground\` (≥ 4.5:1). Use \`foreground\` for dots, icons and rails.
+    public var tintForeground: Color {
+        switch self {
+${catIds
+  .map(
+    (id) =>
+      `        case .${id}: return NotionDynamicColor.make(light: ${toSwiftRgba(t.categories[id].light.text)}, dark: ${toSwiftRgba(t.categories[id].dark.text)})`,
   )
   .join('\n')}
         }
@@ -680,7 +901,8 @@ function generateWpfXaml(t, mode) {
 
   return `<!-- AUTO-GENERATED FROM core/tokens.json (${mode.toUpperCase()} THEME) — DO NOT EDIT DIRECTLY -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Surfaces & Text -->
 ${colorBrushPair('Bg', theme.surface.bg)}
@@ -692,6 +914,10 @@ ${colorBrushPair('TextMuted', theme.text.muted)}
 ${colorBrushPair('TextFaint', theme.text.faint)}
 ${colorBrushPair('Border', theme.border.subtle)}
 ${colorBrushPair('BorderStrong', theme.border.strong)}
+${colorBrushPair('BorderControl', theme.border.control)}
+${colorBrushPair('GlowWarm', theme.surface.glowWarm)}
+${colorBrushPair('GlowCool', theme.surface.glowCool)}
+${colorBrushPair('GridLine', theme.surface.gridLine)}
 
     <!-- Brand & Focus -->
 ${colorBrushPair('Primary', theme.brand.primary)}
@@ -706,10 +932,31 @@ ${colorBrushPair('Interaction.Selected', theme.interaction.selected)}
 ${colorBrushPair('Interaction.Pressed', theme.interaction.pressed)}
 ${colorBrushPair('FocusRing', theme.interaction.focusRing)}
 
+    <!-- Code & Highlight -->
+${colorBrushPair('Code.InlineBg', theme.code.inlineBg)}
+${colorBrushPair('Code.InlineFg', theme.code.inlineFg)}
+${colorBrushPair('Highlight.FlashBg', theme.highlight.flashBg)}
+
+    <!-- Charts (Series.N is the fixed categorical order) -->
+${colorBrushPair('Chart.Primary', theme.chart.primary)}
+${colorBrushPair('Chart.Secondary', theme.chart.secondary)}
+${colorBrushPair('Chart.Grid', theme.chart.grid)}
+${theme.chart.categorical.map((hex, i) => colorBrushPair(`Chart.Series${i + 1}`, hex)).join('\n')}
+
+    <!-- Shadows (first blurred layer of shadow.*) -->
+${['card', 'panel', 'dialog']
+  .map((name) => {
+    const l = primaryShadowLayer(theme.shadow[name])
+    const c = parseColor(l.color)
+    return `    <DropShadowEffect x:Key="Notion.Shadow.${pascalCase(name)}" BlurRadius="${l.blur}" ShadowDepth="${l.y}" Direction="270" Color="${toXamlHex(`rgb(${c.r}, ${c.g}, ${c.b})`)}" Opacity="${c.a}" />`
+  })
+  .join('\n')}
+
     <!-- Categories -->
 ${catIds
   .flatMap((id) => [
     colorBrushPair(`Cat.${pascalCase(id)}.Fg`, t.categories[id][mode].fg),
+    colorBrushPair(`Cat.${pascalCase(id)}.Text`, t.categories[id][mode].text),
     colorBrushPair(`Cat.${pascalCase(id)}.Bg`, t.categories[id][mode].bg),
   ])
   .join('\n')}
@@ -728,9 +975,31 @@ ${statusIds
     <CornerRadius x:Key="Notion.Radius.Sm">${t.radii.sm}</CornerRadius>
     <CornerRadius x:Key="Notion.Radius.Md">${t.radii.md}</CornerRadius>
     <CornerRadius x:Key="Notion.Radius.Lg">${t.radii.lg}</CornerRadius>
+    <CornerRadius x:Key="Notion.Radius.Xl">${t.radii.xl}</CornerRadius>
+    <CornerRadius x:Key="Notion.Radius.Pill">${t.radii.pill}</CornerRadius>
     <FontFamily x:Key="Notion.Font.Sans">Inter Tight, Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI</FontFamily>
     <FontFamily x:Key="Notion.Font.Serif">Source Serif 4, Noto Serif SC, Georgia, Songti SC</FontFamily>
     <FontFamily x:Key="Notion.Font.Mono">JetBrains Mono, Cascadia Mono, Consolas</FontFamily>
+
+    <!-- Font sizes (typography.scale.*.desktop) -->
+${Object.entries(t.typography.scale)
+  .map(([role, v]) => `    <sys:Double x:Key="Notion.FontSize.${pascalCase(role)}">${v.desktop}</sys:Double>`)
+  .join('\n')}
+
+    <!-- Spacing -->
+${Object.entries(t.spacing)
+  .map(([k, v]) => `    <sys:Double x:Key="Notion.Space.${pascalCase(k)}">${v}</sys:Double>`)
+  .join('\n')}
+
+    <!-- Layout -->
+${Object.entries(t.layout)
+  .map(([k, v]) => `    <sys:Double x:Key="Notion.Layout.${pascalCase(k)}">${v}</sys:Double>`)
+  .join('\n')}
+
+    <!-- Motion & State -->
+    <Duration x:Key="Notion.Motion.Fast">0:0:${parseMotion(t.motion.fast).seconds}</Duration>
+    <Duration x:Key="Notion.Motion.Spring">0:0:${parseMotion(t.motion.spring).seconds}</Duration>
+    <sys:Double x:Key="Notion.Opacity.Disabled">${t.opacity.disabled}</sys:Double>
 </ResourceDictionary>
 `
 }
@@ -743,6 +1012,42 @@ function generatePython(t) {
   const D = t.themes.dark
   const catIds = Object.keys(t.categories)
   const statusIds = Object.keys(t.statuses)
+
+  const pyPaletteExtras = (theme) =>
+    [
+      `    focus="${theme.brand.focus}",`,
+      `    border_control="${theme.border.control}",`,
+      `    code_inline_bg="${theme.code.inlineBg}",`,
+      `    code_inline_fg="${theme.code.inlineFg}",`,
+      `    interaction_hover="${theme.interaction.hover}",`,
+      `    interaction_selected="${theme.interaction.selected}",`,
+      `    interaction_pressed="${theme.interaction.pressed}",`,
+      `    focus_ring="${theme.interaction.focusRing}",`,
+      `    chart_primary="${theme.chart.primary}",`,
+      `    chart_secondary="${theme.chart.secondary}",`,
+      `    chart_grid="${theme.chart.grid}",`,
+      `    chart_categorical=(${theme.chart.categorical.map((h) => `"${h}"`).join(', ')},),`,
+      `    shadow_card="${theme.shadow.card}",`,
+      `    shadow_panel="${theme.shadow.panel}",`,
+      `    shadow_dialog="${theme.shadow.dialog}",`,
+    ].join('\n')
+  const pyCategoryColors = (mode) =>
+    catIds
+      .map((id) => {
+        const c = t.categories[id][mode]
+        return `    "${id}": CategoryColors(fg="${c.fg}", text="${c.text}", bg="${c.bg}"),`
+      })
+      .join('\n')
+  const pyStatusColors = (mode) =>
+    statusIds
+      .map((id) => {
+        const c = t.statuses[id][mode]
+        return `    "${id}": StatusColors(fg="${c.fg}", bg="${c.bg}", border="${c.border}"),`
+      })
+      .join('\n')
+  const cssVars = (p) =>
+    `--bg:{${p}.bg};--bg-subtle:{${p}.bg_subtle};--fg:{${p}.text};--muted:{${p}.text_muted};` +
+    `--border:{${p}.border};--link:{${p}.link};--shadow:{${p}.shadow_card};`
 
   return `"""AUTO-GENERATED FROM core/tokens.json — DO NOT EDIT DIRECTLY.
 
@@ -778,6 +1083,35 @@ class ThemePalette:
     primary_hover: str
     primary_fg: str
     link: str
+    focus: str
+    border_control: str
+    code_inline_bg: str
+    code_inline_fg: str
+    interaction_hover: str
+    interaction_selected: str
+    interaction_pressed: str
+    focus_ring: str
+    chart_primary: str
+    chart_secondary: str
+    chart_grid: str
+    chart_categorical: tuple[str, ...]
+    shadow_card: str
+    shadow_panel: str
+    shadow_dialog: str
+
+
+@dataclass(frozen=True, slots=True)
+class CategoryColors:
+    fg: str
+    text: str
+    bg: str
+
+
+@dataclass(frozen=True, slots=True)
+class StatusColors:
+    fg: str
+    bg: str
+    border: str
 
 
 LIGHT_PALETTE: Final[ThemePalette] = ThemePalette(
@@ -794,6 +1128,7 @@ LIGHT_PALETTE: Final[ThemePalette] = ThemePalette(
     primary_hover="${L.brand.primaryHover}",
     primary_fg="${L.brand.primaryFg}",
     link="${L.brand.link}",
+${pyPaletteExtras(L)}
 )
 
 DARK_PALETTE: Final[ThemePalette] = ThemePalette(
@@ -810,24 +1145,50 @@ DARK_PALETTE: Final[ThemePalette] = ThemePalette(
     primary_hover="${D.brand.primaryHover}",
     primary_fg="${D.brand.primaryFg}",
     link="${D.brand.link}",
+${pyPaletteExtras(D)}
 )
 
 CATEGORY_LABELS: Final[dict[CategoryId, str]] = {
 ${catIds.map((id) => `    "${id}": ${JSON.stringify(t.categories[id].label)},`).join('\n')}
 }
 
+STATUS_LABELS: Final[dict[StatusId, str]] = {
+${statusIds.map((id) => `    "${id}": ${JSON.stringify(t.statuses[id].label)},`).join('\n')}
+}
+
+LIGHT_CATEGORY_COLORS: Final[dict[CategoryId, CategoryColors]] = {
+${pyCategoryColors('light')}
+}
+
+DARK_CATEGORY_COLORS: Final[dict[CategoryId, CategoryColors]] = {
+${pyCategoryColors('dark')}
+}
+
+LIGHT_STATUS_COLORS: Final[dict[StatusId, StatusColors]] = {
+${pyStatusColors('light')}
+}
+
+DARK_STATUS_COLORS: Final[dict[StatusId, StatusColors]] = {
+${pyStatusColors('dark')}
+}
+
+RADII: Final[dict[str, int]] = {${['xs', 'sm', 'md', 'lg', 'xl', 'pill'].map((k) => `"${k}": ${t.radii[k]}`).join(', ')}}
+SPACING: Final[dict[str, float]] = {${Object.entries(t.spacing).map(([k, v]) => `"${k}": ${v}`).join(', ')}}
+FONT_SIZES_PX: Final[dict[str, float]] = {${Object.entries(t.typography.scale).map(([k, v]) => `"${k}": ${v.web}`).join(', ')}}
+MOTION_MS: Final[dict[str, int]] = {"fast": ${parseMotion(t.motion.fast).ms}, "spring": ${parseMotion(t.motion.spring).ms}}
+
 
 def notion_status_page_css() -> str:
     """Minimal self-contained CSS snippet for FastAPI HTML status / docs pages."""
     return (
-        f":root{{--bg:{LIGHT_PALETTE.bg};--bg-subtle:{LIGHT_PALETTE.bg_subtle};"
-        f"--fg:{LIGHT_PALETTE.text};--muted:{LIGHT_PALETTE.text_muted};"
-        f"--border:{LIGHT_PALETTE.border};--link:{LIGHT_PALETTE.link};}}"
+        f":root{{color-scheme:light dark;${cssVars('LIGHT_PALETTE')}}}"
+        f"@media (prefers-color-scheme:dark){{:root{{${cssVars('DARK_PALETTE')}}}}}"
         "body{margin:0;padding:48px 24px;background:var(--bg-subtle);color:var(--fg);"
         ${JSON.stringify(`font-family:${t.typography.sans};line-height:1.6;-webkit-font-smoothing:antialiased;}`)}
         ".card{max-width:720px;margin:0 auto;padding:28px 32px;background:var(--bg);"
-        ${JSON.stringify(`border:1px solid var(--border);border-radius:${t.radii.lg}px;box-shadow:${L.shadow.card};}`)}
+        ${JSON.stringify(`border:1px solid var(--border);border-radius:${t.radii.lg}px;box-shadow:var(--shadow);}`)}
         ${JSON.stringify(`h1{font-family:${t.typography.serif};margin:0 0 8px;font-size:1.75rem;}`)}
+        "a{color:var(--link);}.muted{color:var(--muted);}"
     )
 `
 }
@@ -869,6 +1230,7 @@ function generateLatex(t) {
     def('notionBorder', L.border.subtle, L.border.subtle),
     def('notionLineStrong', L.border.strong, L.border.strong),
     `\\colorlet{notionBorderStrong}{notionLineStrong}`,
+    def('notionBorderControl', L.border.control, L.border.control),
     ``,
     `% --- Ink & Text Hierarchy ---`,
     def('notionText', L.text.primary, L.text.primary),
@@ -891,6 +1253,7 @@ function generateLatex(t) {
     def('notionChartPrimary', L.chart.primary, L.chart.primary),
     def('notionChartSecondary', L.chart.secondary, L.chart.secondary),
     def('notionChartGrid', L.chart.grid, L.chart.grid),
+    ...L.chart.categorical.map((hex, i) => def(`notionChart${'ABCDEFGHIJ'[i]}`, hex, `series ${i + 1}: ${hex}`)),
     ``,
     `% --- 7 Notion Categories (fg + exact pre-composited 12% tint bg on #FFFFFF) ---`,
     ...catIds.flatMap((id) => {
@@ -898,11 +1261,12 @@ function generateLatex(t) {
       const c = t.categories[id].light
       return [
         def(`notionCat${P}Fg`, c.fg, `${id} fg: ${c.fg}`),
+        def(`notionCat${P}Text`, c.text, `${id} text on tint: ${c.text}`),
         def(`notionCat${P}Bg`, c.bg, `${id} bg: ${c.bg} on ${bgHex}`),
       ]
     }),
     ``,
-    `% --- 4 Semantic Status Triads (fg + bg + border pre-composited on #FFFFFF) ---`,
+    `% --- Semantic Status Triads (fg + bg + border pre-composited on #FFFFFF) ---`,
     ...statusIds.flatMap((id) => {
       const P = pascalCase(id)
       const s = t.statuses[id].light

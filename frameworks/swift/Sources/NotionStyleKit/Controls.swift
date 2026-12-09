@@ -44,7 +44,7 @@ struct NotionFieldChrome: ViewModifier {
                     .opacity(isFocused ? 1 : 0)
                     .allowsHitTesting(false)
             )
-            .opacity(isEnabled ? 1 : 0.55)
+            .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
             .onHover { isHovered = $0 }
             .animation(NotionMotion.resolved(NotionMotion.fast, reduceMotion: reduceMotion), value: isFocused)
             .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: isHovered)
@@ -133,7 +133,7 @@ public struct NotionTextField: View {
                         .foregroundStyle(NotionTokens.Colors.textFaint)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Clear")
+                .accessibilityLabel("清除")
             }
         }
         .padding(.horizontal, size == .small ? 8 : 10)
@@ -307,7 +307,7 @@ public struct NotionMenuButton<Label: View, Content: View>: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize(horizontal: style != .field, vertical: true)
-        .opacity(isEnabled ? 1 : 0.45)
+        .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
         .onHover { isHovered = $0 }
         .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: hovered)
     }
@@ -416,7 +416,7 @@ private struct NotionSwitchBody: View {
                 Spacer(minLength: 0)
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule(style: .continuous)
-                        .fill(configuration.isOn ? NotionTokens.Colors.link : NotionTokens.Colors.borderStrong)
+                        .fill(configuration.isOn ? NotionTokens.Colors.link : NotionTokens.Colors.borderControl)
                         .frame(width: 26, height: 15)
                         .overlay(
                             Capsule(style: .continuous)
@@ -426,19 +426,19 @@ private struct NotionSwitchBody: View {
                     Circle()
                         .fill(NotionTokens.Colors.primaryFg)
                         .frame(width: 11, height: 11)
-                        .shadow(color: .black.opacity(0.18), radius: 0.5, y: 0.5)
+                        .notionShadow(NotionTokens.Shadow.card)
                         .padding(2)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .opacity(isEnabled ? 1 : 0.45)
+        .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
         .onHover { isHovered = $0 }
         .animation(NotionMotion.resolved(NotionMotion.spring, reduceMotion: reduceMotion), value: configuration.isOn)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isToggle)
-        .accessibilityValue(configuration.isOn ? "On" : "Off")
+        .accessibilityValue(configuration.isOn ? "开" : "关")
     }
 }
 
@@ -461,7 +461,7 @@ public struct NotionCheckboxToggleStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(.isToggle)
-        .accessibilityValue(configuration.isOn ? "On" : "Off")
+        .accessibilityValue(configuration.isOn ? "开" : "关")
     }
 }
 
@@ -485,7 +485,7 @@ public struct NotionCheckboxGlyph: View {
                     .font(.system(size: size * 0.6, weight: .bold))
                     .foregroundStyle(NotionTokens.Colors.primaryFg)
             } else {
-                shape.strokeBorder(NotionTokens.Colors.textFaint, lineWidth: 1.25)
+                shape.strokeBorder(NotionTokens.Colors.borderControl, lineWidth: 1.25)
             }
         }
         .frame(width: size, height: size)
@@ -610,7 +610,7 @@ private struct NotionChipBody: View {
             .overlay(
                 shape.strokeBorder((hovered || isActive) ? NotionTokens.Colors.borderStrong : NotionTokens.Colors.border, lineWidth: 1)
             )
-            .opacity(isEnabled ? 1 : 0.45)
+            .opacity(isEnabled ? 1 : NotionTokens.Opacity.disabled)
             .onHover { isHovered = $0 }
             .animation(NotionMotion.resolved(NotionMotion.hover, reduceMotion: reduceMotion), value: hovered)
             .accessibilityAddTraits(isActive ? .isSelected : [])

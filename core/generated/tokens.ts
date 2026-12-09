@@ -21,23 +21,24 @@ export const NOTION_TOKENS = {
       },
       "text": {
         "primary": "#37352f",
-        "muted": "#787774",
-        "faint": "#9b9a97"
+        "muted": "#72716e",
+        "faint": "#8f8e8b"
       },
       "border": {
         "subtle": "#edece9",
-        "strong": "#dcdad4"
+        "strong": "#dcdad4",
+        "control": "#8f8e8b"
       },
       "brand": {
         "primary": "#37352f",
         "primaryHover": "#25231f",
         "primaryFg": "#ffffff",
-        "link": "#2383e2",
+        "link": "#0172cf",
         "focus": "#2383e2"
       },
       "code": {
         "inlineBg": "rgba(135, 131, 120, 0.15)",
-        "inlineFg": "#eb5757"
+        "inlineFg": "#c12d35"
       },
       "highlight": {
         "flashBg": "rgba(255, 213, 79, 0.45)"
@@ -50,8 +51,17 @@ export const NOTION_TOKENS = {
       },
       "chart": {
         "primary": "#2383e2",
-        "secondary": "#34a896",
-        "grid": "#edece9"
+        "secondary": "#2fa492",
+        "grid": "#edece9",
+        "categorical": [
+          "#2383e2",
+          "#2fa492",
+          "#e03e3e",
+          "#9065b0",
+          "#d9730d",
+          "#b8405e",
+          "#be8947"
+        ]
       },
       "shadow": {
         "card": "0 1px 2px rgba(0, 0, 0, 0.04)",
@@ -76,12 +86,13 @@ export const NOTION_TOKENS = {
       },
       "border": {
         "subtle": "#30363d",
-        "strong": "#444c56"
+        "strong": "#444c56",
+        "control": "#6e7681"
       },
       "brand": {
         "primary": "#388bfd",
         "primaryHover": "#58a6ff",
-        "primaryFg": "#ffffff",
+        "primaryFg": "#0d1117",
         "link": "#58a6ff",
         "focus": "#388bfd"
       },
@@ -99,9 +110,18 @@ export const NOTION_TOKENS = {
         "focusRing": "rgba(56, 139, 253, 0.35)"
       },
       "chart": {
-        "primary": "#58a6ff",
+        "primary": "#52a0f8",
         "secondary": "#3fb950",
-        "grid": "#30363d"
+        "grid": "#30363d",
+        "categorical": [
+          "#52a0f8",
+          "#3fb950",
+          "#d9312f",
+          "#b080f2",
+          "#e57e32",
+          "#e86aac",
+          "#c5924b"
+        ]
       },
       "shadow": {
         "card": "0 1px 3px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.04)",
@@ -118,10 +138,12 @@ export const NOTION_TOKENS = {
       "icon": "Microscope",
       "light": {
         "fg": "#e03e3e",
+        "text": "#c72129",
         "bg": "rgba(224, 62, 62, 0.12)"
       },
       "dark": {
         "fg": "#f85149",
+        "text": "#fd564d",
         "bg": "rgba(248, 81, 73, 0.16)"
       }
     },
@@ -132,11 +154,13 @@ export const NOTION_TOKENS = {
       "icon": "BookOpen",
       "light": {
         "fg": "#d9730d",
+        "text": "#a25404",
         "bg": "rgba(217, 115, 13, 0.12)"
       },
       "dark": {
-        "fg": "#d29922",
-        "bg": "rgba(210, 153, 34, 0.16)"
+        "fg": "#f0883e",
+        "text": "#f0883e",
+        "bg": "rgba(240, 136, 62, 0.16)"
       }
     },
     "recommend": {
@@ -146,10 +170,12 @@ export const NOTION_TOKENS = {
       "icon": "GraduationCap",
       "light": {
         "fg": "#9065b0",
+        "text": "#80569f",
         "bg": "rgba(144, 101, 176, 0.12)"
       },
       "dark": {
         "fg": "#bc8cff",
+        "text": "#bc8cff",
         "bg": "rgba(188, 140, 255, 0.16)"
       }
     },
@@ -160,10 +186,12 @@ export const NOTION_TOKENS = {
       "icon": "Trophy",
       "light": {
         "fg": "#b8405e",
+        "text": "#b23a59",
         "bg": "rgba(184, 64, 94, 0.12)"
       },
       "dark": {
         "fg": "#f778ba",
+        "text": "#f778ba",
         "bg": "rgba(247, 120, 186, 0.16)"
       }
     },
@@ -174,10 +202,12 @@ export const NOTION_TOKENS = {
       "icon": "BarChart3",
       "light": {
         "fg": "#0b6e99",
+        "text": "#096d98",
         "bg": "rgba(11, 110, 153, 0.12)"
       },
       "dark": {
         "fg": "#58a6ff",
+        "text": "#58a6ff",
         "bg": "rgba(88, 166, 255, 0.16)"
       }
     },
@@ -188,10 +218,12 @@ export const NOTION_TOKENS = {
       "icon": "Wrench",
       "light": {
         "fg": "#0f7b6c",
+        "text": "#037365",
         "bg": "rgba(15, 123, 108, 0.12)"
       },
       "dark": {
         "fg": "#3fb950",
+        "text": "#3fb950",
         "bg": "rgba(63, 185, 80, 0.16)"
       }
     },
@@ -202,10 +234,12 @@ export const NOTION_TOKENS = {
       "icon": "Coffee",
       "light": {
         "fg": "#b5926a",
+        "text": "#85643e",
         "bg": "rgba(181, 146, 106, 0.12)"
       },
       "dark": {
         "fg": "#d4a76a",
+        "text": "#d4a76a",
         "bg": "rgba(212, 167, 106, 0.16)"
       }
     }
@@ -227,9 +261,9 @@ export const NOTION_TOKENS = {
     "warning": {
       "label": "提示 / 待处理",
       "light": {
-        "fg": "#d9730d",
-        "bg": "rgba(217, 115, 13, 0.12)",
-        "border": "rgba(217, 115, 13, 0.32)"
+        "fg": "#876706",
+        "bg": "rgba(223, 171, 1, 0.12)",
+        "border": "rgba(223, 171, 1, 0.32)"
       },
       "dark": {
         "fg": "#d29922",
@@ -245,15 +279,28 @@ export const NOTION_TOKENS = {
         "border": "rgba(224, 62, 62, 0.32)"
       },
       "dark": {
-        "fg": "#f85149",
+        "fg": "#fc554c",
         "bg": "rgba(248, 81, 73, 0.15)",
         "border": "rgba(248, 81, 73, 0.35)"
+      }
+    },
+    "info": {
+      "label": "说明 / 信息",
+      "light": {
+        "fg": "#096d98",
+        "bg": "rgba(11, 110, 153, 0.12)",
+        "border": "rgba(11, 110, 153, 0.32)"
+      },
+      "dark": {
+        "fg": "#58a6ff",
+        "bg": "rgba(88, 166, 255, 0.15)",
+        "border": "rgba(88, 166, 255, 0.35)"
       }
     },
     "neutral": {
       "label": "归档 / 锁定",
       "light": {
-        "fg": "#787774",
+        "fg": "#6c6b68",
         "bg": "rgba(155, 154, 151, 0.10)",
         "border": "rgba(155, 154, 151, 0.28)"
       },
@@ -271,7 +318,62 @@ export const NOTION_TOKENS = {
     "uiFontSize": "15px",
     "proseFontSize": "16px",
     "lineHeightUi": "1.5",
-    "lineHeightProse": "1.75"
+    "lineHeightProse": "1.75",
+    "scale": {
+      "display": {
+        "web": 32,
+        "desktop": 30,
+        "desc": "页面主标题（衬线），一页一个"
+      },
+      "title": {
+        "web": 24,
+        "desktop": 19,
+        "desc": "区块标题（衬线）"
+      },
+      "headline": {
+        "web": 18,
+        "desktop": 14,
+        "desc": "卡片标题、主行文字"
+      },
+      "body": {
+        "web": 15,
+        "desktop": 13,
+        "desc": "正文、属性值"
+      },
+      "control": {
+        "web": 14,
+        "desktop": 12.5,
+        "desc": "按钮、菜单、输入框"
+      },
+      "callout": {
+        "web": 13,
+        "desktop": 12,
+        "desc": "次级说明、备注"
+      },
+      "caption": {
+        "web": 12,
+        "desktop": 11,
+        "desc": "三级元信息、徽标"
+      },
+      "mono": {
+        "web": 13,
+        "desktop": 12,
+        "desc": "日期、链接、ID、代码"
+      }
+    }
+  },
+  "spacing": {
+    "xxs": 2,
+    "xs": 4,
+    "sm": 6,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "xxl": 24,
+    "xxxl": 32
+  },
+  "opacity": {
+    "disabled": 0.5
   },
   "radii": {
     "xs": 4,
@@ -303,16 +405,17 @@ export const NOTION_TOKENS = {
   },
   "motion": {
     "fast": "150ms ease",
-    "spring": "220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
-    "durationMs": 150
+    "spring": "220ms cubic-bezier(0.2, 0.8, 0.2, 1)"
   },
   "layout": {
     "readingWidth": 720,
     "contentWidth": 1120,
     "wideWidth": 1400,
     "headerHeight": 56,
+    "controlHeightXs": 26,
     "controlHeightSm": 32,
     "controlHeightMd": 36,
+    "controlHeightLg": 40,
     "touchTarget": 44
   }
 } as const
@@ -323,8 +426,14 @@ export type RadiusPresetId = keyof typeof NOTION_TOKENS.radii.presets
 export const CATEGORY_IDS = ["research","course","recommend","competition","kaggle","tools","life"] as const
 export type CategoryId = (typeof CATEGORY_IDS)[number]
 
-export const STATUS_IDS = ["success","warning","danger","neutral"] as const
+export const STATUS_IDS = ["success","warning","danger","info","neutral"] as const
 export type StatusId = (typeof STATUS_IDS)[number]
+
+/** Durations derived from `motion.*` so timers and CSS transitions never drift apart. */
+export const MOTION_MS = { fast: 150, spring: 220 } as const
+
+/** Ordered chart series colours as CSS custom properties (`--chart-1` …). */
+export const CHART_SERIES_VARS = ["--chart-1","--chart-2","--chart-3","--chart-4","--chart-5","--chart-6","--chart-7"] as const
 
 export type CategoryMeta = {
   id: CategoryId
@@ -333,6 +442,7 @@ export type CategoryMeta = {
   desc: string
   icon: string
   colorVar: `--cat-${CategoryId}`
+  textVar: `--cat-${CategoryId}-text`
   tagBgVar: `--tag-${CategoryId}-bg`
 }
 
@@ -344,6 +454,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "论文阅读 · Idea 探索 · 实验复现",
     icon: "Microscope",
     colorVar: '--cat-research',
+    textVar: '--cat-research-text',
     tagBgVar: '--tag-research-bg',
   },
   {
@@ -353,6 +464,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "选课指南 · 课堂笔记 · 考核要点",
     icon: "BookOpen",
     colorVar: '--cat-course',
+    textVar: '--cat-course-text',
     tagBgVar: '--tag-course-bg',
   },
   {
@@ -362,6 +474,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "夏令营 · 预推免 · 导师沟通",
     icon: "GraduationCap",
     colorVar: '--cat-recommend',
+    textVar: '--cat-recommend-text',
     tagBgVar: '--tag-recommend-bg',
   },
   {
@@ -371,6 +484,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "ACM · 数学建模 · 机器人赛",
     icon: "Trophy",
     colorVar: '--cat-competition',
+    textVar: '--cat-competition-text',
     tagBgVar: '--tag-competition-bg',
   },
   {
@@ -380,6 +494,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "特征工程 · 评测榜单 · 训练流水线",
     icon: "BarChart3",
     colorVar: '--cat-kaggle',
+    textVar: '--cat-kaggle-text',
     tagBgVar: '--tag-kaggle-bg',
   },
   {
@@ -389,6 +504,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "Linux · Git · CLI · 自动化工作流",
     icon: "Wrench",
     colorVar: '--cat-tools',
+    textVar: '--cat-tools-text',
     tagBgVar: '--tag-tools-bg',
   },
   {
@@ -398,6 +514,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     desc: "团队周记 · 经验沉淀 · 随笔记录",
     icon: "Coffee",
     colorVar: '--cat-life',
+    textVar: '--cat-life-text',
     tagBgVar: '--tag-life-bg',
   },
 ] as const

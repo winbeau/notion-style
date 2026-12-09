@@ -149,7 +149,7 @@ public struct NotionDataTable<Rows: RandomAccessCollection, Row: View>: View whe
         columns: [NotionTableColumn],
         rows: Rows,
         rowVerticalPadding: CGFloat = 9,
-        emptyTitle: String = "No rows",
+        emptyTitle: String = "暂无数据",
         onSelect: ((Rows.Element) -> Void)? = nil,
         @ViewBuilder row: @escaping (Rows.Element) -> Row
     ) {
@@ -192,7 +192,7 @@ public struct NotionDataTable<Rows: RandomAccessCollection, Row: View>: View whe
             if rows.isEmpty {
                 Text(emptyTitle)
                     .font(NotionFont.callout)
-                    .foregroundStyle(NotionTokens.Colors.textFaint)
+                    .foregroundStyle(NotionTokens.Colors.textMuted)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 22)
             } else {

@@ -12,7 +12,7 @@ public enum NotionCalloutTone: String, CaseIterable, Sendable {
     public var foreground: Color {
         switch self {
         case .neutral: return NotionStatus.neutral.foreground
-        case .info: return NotionCategory.kaggle.foreground
+        case .info: return NotionStatus.info.foreground
         case .success: return NotionStatus.success.foreground
         case .warning: return NotionStatus.warning.foreground
         case .danger: return NotionStatus.danger.foreground
@@ -22,7 +22,7 @@ public enum NotionCalloutTone: String, CaseIterable, Sendable {
     public var background: Color {
         switch self {
         case .neutral: return NotionStatus.neutral.background
-        case .info: return NotionCategory.kaggle.tintBackground
+        case .info: return NotionStatus.info.background
         case .success: return NotionStatus.success.background
         case .warning: return NotionStatus.warning.background
         case .danger: return NotionStatus.danger.background
@@ -32,7 +32,7 @@ public enum NotionCalloutTone: String, CaseIterable, Sendable {
     public var border: Color {
         switch self {
         case .neutral: return NotionStatus.neutral.border
-        case .info: return NotionCategory.kaggle.foreground.opacity(0.32)
+        case .info: return NotionStatus.info.border
         case .success: return NotionStatus.success.border
         case .warning: return NotionStatus.warning.border
         case .danger: return NotionStatus.danger.border
@@ -226,7 +226,7 @@ public struct NotionCheckboxRow<Trailing: View, Detail: View>: View {
                             if let subtitle, !subtitle.isEmpty {
                                 Text(subtitle)
                                     .font(.system(size: 12))
-                                    .foregroundStyle(NotionTokens.Colors.textFaint)
+                                    .foregroundStyle(NotionTokens.Colors.textMuted)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
@@ -236,7 +236,7 @@ public struct NotionCheckboxRow<Trailing: View, Detail: View>: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isToggle)
-                .accessibilityValue(isChecked ? "Done" : "To do")
+                .accessibilityValue(isChecked ? "已完成" : "未完成")
 
                 trailing
             }
@@ -290,11 +290,11 @@ public struct NotionSidebarBadge: View {
     public var body: some View {
         Text(text)
             .font(.system(size: 11, weight: .medium, design: .monospaced))
-            .foregroundStyle(NotionTokens.Colors.textFaint)
+            .foregroundStyle(NotionTokens.Colors.text)
             .padding(.horizontal, 6)
             .padding(.vertical, 1.5)
             .background(
-                NotionTokens.Colors.bgSubtle,
+                NotionTokens.Colors.interactionSelected,
                 in: RoundedRectangle(cornerRadius: NotionTokens.Radius.xs)
             )
     }

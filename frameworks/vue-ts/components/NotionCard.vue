@@ -21,6 +21,7 @@ withDefaults(
       'notion-card--subtle': subtle,
       'notion-card--compact': compact,
     }"
+    :tabindex="interactive ? 0 : undefined"
   >
     <div v-if="$slots.meta" class="notion-card__meta">
       <slot name="meta" />
@@ -47,11 +48,7 @@ withDefaults(
   background: var(--color-bg);
   color: var(--color-text);
   box-shadow: var(--shadow-card);
-  transition:
-    background-color var(--transition),
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
+  transition: box-shadow var(--transition);
 }
 
 .notion-card--subtle {
@@ -62,15 +59,18 @@ withDefaults(
   padding: 12px 14px;
 }
 
-.notion-card--interactive {
-  cursor: pointer;
+/* PARADIGM §3.4: hover only composites the overlay; border, fill and cursor stay. */
+.notion-card--interactive:hover {
+  background-image: linear-gradient(var(--interaction-hover), var(--interaction-hover));
 }
 
-.notion-card--interactive:hover {
-  border-color: var(--line-strong);
-  background: var(--color-bg-subtle);
-  box-shadow: var(--shadow-panel);
-  transform: translateY(-2px);
+.notion-card--interactive:active {
+  background-image: linear-gradient(var(--interaction-pressed), var(--interaction-pressed));
+}
+
+.notion-card--interactive:focus-visible {
+  outline: 0;
+  box-shadow: var(--shadow-card), 0 0 0 3px var(--focus-ring);
 }
 
 .notion-card__meta {
@@ -85,7 +85,7 @@ withDefaults(
 .notion-card__title {
   margin: 0 0 6px;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: var(--font-size-headline);
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-text);
