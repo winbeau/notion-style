@@ -574,7 +574,7 @@
 
 \newcommand{\notionHeaderSplit}[5]{%
   \noindent
-  \begin{minipage}[b]{0.66\linewidth}
+  \begin{minipage}[b]{0.71\linewidth}
     \ifstrempty{#1}{}{\notionEyebrow{#1}\par\vspace{2.5pt}}%
     {\notionserif\bfseries\fontsize{21}{25}\selectfont\color{notionPrintInk}#2}\par
     \ifstrempty{#3}{}{%
@@ -587,7 +587,7 @@
     }%
   \end{minipage}%
   \hfill%
-  \begin{minipage}[b]{0.32\linewidth}
+  \begin{minipage}[b]{0.27\linewidth}
     \raggedleft
     {\notionsans\fontsize{8.8}{12.6}\selectfont\color{notionPrintMuted}#5}%
   \end{minipage}\par
@@ -597,7 +597,7 @@
 }
 
 \newcommand{\notionSection}[3][]{%
-  \par\ifnotion@compact\addvspace{8.5pt}\else\addvspace{14pt}\fi
+  \par\ifnotion@compact\addvspace{9.5pt}\else\addvspace{14pt}\fi
   \noindent
   \ifnotion@academic
     {\notionserif\bfseries\fontsize{12.2}{15.4}\selectfont\color{notionPrintInk}#2\hspace{5pt}#3}%
@@ -609,9 +609,13 @@
   \ifstrempty{#1}{}{%
     \hfill{\notionsans\fontsize{8.4}{10.8}\selectfont\color{notionPrintFaint}#1}%
   }\par
-  \nopagebreak\vspace{3.0pt}%
-  \nopagebreak\notionRule[0.75pt]%
-  \nopagebreak\ifnotion@compact\vspace{5.5pt}\else\vspace{7.5pt}\fi
+  \ifnotion@academic
+    \nopagebreak\ifnotion@compact\vspace{4.5pt}\else\vspace{6pt}\fi
+  \else
+    \nopagebreak\vspace{3.0pt}%
+    \nopagebreak\notionRule[0.75pt]%
+    \nopagebreak\ifnotion@compact\vspace{5.5pt}\else\vspace{7.5pt}\fi
+  \fi
 }
 
 % Minimal Pillar / Domain Header (clean single-line title + crisp horizontal rule; ZERO boxes!)
@@ -651,10 +655,12 @@
       \ifstrempty{#1}{}{\notionWorkNum{#1}\hspace{5pt}}%
       {\notionserif\bfseries\fontsize{\ifnotion@academic 10.4\else 11.4\fi}{13.4}\selectfont\color{notionPrintInk}#3}\par
     }%
-    \vspace{2.6pt}%
-    {\color{notionPrintRule}\hrule height 0.5pt}%
+    \ifnotion@academic\else
+      \vspace{2.6pt}%
+      {\color{notionPrintRule}\hrule height 0.5pt}%
+    \fi
   \end{minipage}\par
-  \nopagebreak\vspace{4.2pt}%
+  \nopagebreak\vspace{4.5pt}%
 }
 
 % Unmistakable Inter-Work Divider (generous breathing room + crisp thin horizontal line)
@@ -664,19 +670,15 @@
   \par\ifnotion@compact\vspace{9.5pt}\else\vspace{13pt}\fi
 }
 
-% Callout / Abstract Strip: zero gray fill in academic mode (pure white between thin rules)
+% Callout / Abstract Strip: zero gray fill & zero redundant rules in academic mode
 \newcommand{\notionCallout}[2][]{%
   \ifnotion@academic
-    \par\vspace{3pt}%
-    \noindent{\color{notionPrintInk}\hrule height 0.45pt}%
-    \vspace{4.5pt}%
-    \noindent{\rmfamily\fontsize{9.2}{13.4}\selectfont\color{notionPrintInk}%
+    \par\vspace{1pt}%
+    \noindent{\rmfamily\fontsize{9.2}{13.6}\selectfont\color{notionPrintInk}%
       \ifstrempty{#1}{}{\IfStrEq{#1}{neutral}{}{\textbf{#1}\hspace{5pt}}}%
       #2%
     }\par
-    \vspace{4.5pt}%
-    \noindent{\color{notionPrintInk}\hrule height 0.45pt}%
-    \par\vspace{5pt}%
+    \vspace{4pt}%
   \else
     \begin{tcolorbox}[
       enhanced,
