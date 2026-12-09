@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notion-Style LaTeX"
+  short_description: "XeLaTeX Warm Editorial Paper PDF kit (tokens + typography + macros)"
+  default_prompt: "Typeset this XeLaTeX PDF using notion-editorial.sty and notion-tokens.sty without heavy boxes."

@@ -1,0 +1,560 @@
+% ==========================================================================
+% notion-editorial.sty — Notion-Style Warm Editorial Paper Kit for XeLaTeX
+% --------------------------------------------------------------------------
+% Authentic Warm Editorial Paper typography & layout primitives:
+%   - Pure #FFFFFF canvas, #37352F charcoal ink, #787774 muted, #9B9A97 faint
+%   - 0.4pt–0.5pt #EDECE9 hairline rules instead of heavy brochure boxes
+%   - Tri-font hierarchy: Editorial Serif (headings) + UI Sans (body) + Mono (eyebrows/meta)
+%   - 12% pre-composited Notion category pills, understated warm-paper callouts
+%   - Full-width hairline-framed figures & quiet mono running footers (01 / 04)
+%
+% Engine: XeLaTeX (fontspec + xeCJK)
+% Options:
+%   - editorial (default): generous reading margins (1.8cm / 2.0cm)
+%   - compact: tighter margins for high-density portfolios (1.15cm / 1.55cm)
+%   - serifbody: switch body prose to Editorial Serif (.prose-notion style)
+% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{notion-editorial}[2026/12/09 Notion-Style Warm Editorial Paper Kit]
+
+% --- Package Options ---
+\newif\ifnotion@compact
+\newif\ifnotion@serifbody
+\notion@compactfalse
+\notion@serifbodyfalse
+
+\DeclareOption{editorial}{\notion@compactfalse}
+\DeclareOption{compact}{\notion@compacttrue}
+\DeclareOption{serifbody}{\notion@serifbodytrue}
+\ProcessOptions\relax
+
+% --- Geometry ---
+\ifnotion@compact
+  \RequirePackage[a4paper, top=1.12cm, bottom=1.32cm, left=1.50cm, right=1.50cm, footskip=0.62cm]{geometry}
+\else
+  \RequirePackage[a4paper, top=1.75cm, bottom=1.90cm, left=2.00cm, right=2.00cm, footskip=0.85cm]{geometry}
+\fi
+
+% --- Core Packages ---
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{unicode-math}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage[skins]{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{refcount}
+\RequirePackage{xstring}
+\RequirePackage{microtype}
+\RequirePackage{hyperref}
+
+% --- Load Generated Color Tokens (works via TEXINPUTS or vendored style/ dir) ---
+\IfFileExists{notion-tokens.sty}{%
+  \RequirePackage{notion-tokens}%
+}{%
+  \IfFileExists{style/notion-tokens.sty}{%
+    \RequirePackage{style/notion-tokens}%
+  }{%
+    \RequirePackage{notion-tokens}%
+  }%
+}
+
+% ==========================================================================
+% 1. Tri-Font System (Editorial Serif + UI Sans + Mono, graceful fallbacks)
+% ==========================================================================
+
+% --- Editorial Serif (Latin): Source Serif 4 -> Georgia -> TeX Gyre Pagella ---
+\IfFontExistsTF{SourceSerif4-Regular.otf}{%
+  \setmainfont{SourceSerif4}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Semibold,
+    ItalicFont     = *-RegularIt,
+    BoldItalicFont = *-SemiboldIt,
+    Ligatures      = TeX,
+  ]%
+}{%
+  \IfFontExistsTF{Source Serif 4}{%
+    \setmainfont{Source Serif 4}[Ligatures=TeX]%
+  }{%
+    \IfFontExistsTF{Georgia}{%
+      \setmainfont{Georgia}[Ligatures=TeX]%
+    }{%
+      \setmainfont{texgyrepagella}[
+        Extension      = .otf,
+        UprightFont    = *-regular,
+        BoldFont       = *-bold,
+        ItalicFont     = *-italic,
+        BoldItalicFont = *-bolditalic,
+        Ligatures      = TeX,
+      ]%
+    }%
+  }%
+}
+
+% --- Editorial Serif (CJK): Noto Serif CJK SC -> Songti SC -> STSong -> FandolSong ---
+\IfFontExistsTF{Noto Serif CJK SC}{%
+  \setCJKmainfont{Noto Serif CJK SC}[AutoFakeSlant=0.15]%
+}{%
+  \IfFontExistsTF{Songti SC}{%
+    \setCJKmainfont{Songti SC}[
+      UprightFont = * Regular,
+      BoldFont    = * Bold,
+    ]%
+  }{%
+    \IfFontExistsTF{STSong}{%
+      \setCJKmainfont{STSong}[AutoFakeBold=2.0]%
+    }{%
+      \setCJKmainfont{FandolSong}[
+        Extension   = .otf,
+        UprightFont = *-Regular,
+        BoldFont    = *-Bold,
+      ]%
+    }%
+  }%
+}
+
+% --- UI Sans (Latin): Inter -> Helvetica Neue -> TeX Gyre Heros ---
+\IfFontExistsTF{Inter-Regular.otf}{%
+  \setsansfont{Inter}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-SemiBold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-SemiBoldItalic,
+    Ligatures      = TeX,
+    Scale          = 0.96,
+  ]%
+}{%
+  \IfFontExistsTF{Inter}{%
+    \setsansfont{Inter}[Scale=0.96, Ligatures=TeX]%
+  }{%
+    \IfFontExistsTF{Helvetica Neue}{%
+      \setsansfont{Helvetica Neue}[
+        UprightFont = *,
+        BoldFont    = * Medium,
+        Scale       = 0.96,
+      ]%
+    }{%
+      \setsansfont{texgyreheros}[
+        Extension      = .otf,
+        UprightFont    = *-regular,
+        BoldFont       = *-bold,
+        ItalicFont     = *-italic,
+        BoldItalicFont = *-bolditalic,
+        Scale          = 0.95,
+      ]%
+    }%
+  }%
+}
+
+% --- UI Sans (CJK): PingFang SC -> Hiragino Sans GB -> Noto Sans CJK SC -> FandolHei ---
+% Also bound to \setCJKmonofont so CJK inside mono eyebrows/headers renders cleanly.
+\IfFontExistsTF{PingFang SC}{%
+  \setCJKsansfont{PingFang SC}[
+    UprightFont = * Regular,
+    BoldFont    = * Semibold,
+    Scale       = 0.95,
+  ]%
+  \setCJKmonofont{PingFang SC}[
+    UprightFont = * Regular,
+    BoldFont    = * Semibold,
+    Scale       = 0.92,
+  ]%
+}{%
+  \IfFontExistsTF{Hiragino Sans GB}{%
+    \setCJKsansfont{Hiragino Sans GB}[
+      UprightFont = * W3,
+      BoldFont    = * W6,
+      Scale       = 0.95,
+    ]%
+    \setCJKmonofont{Hiragino Sans GB}[
+      UprightFont = * W3,
+      BoldFont    = * W6,
+      Scale       = 0.92,
+    ]%
+  }{%
+    \IfFontExistsTF{Noto Sans CJK SC}{%
+      \setCJKsansfont{Noto Sans CJK SC}[Scale=0.95]%
+      \setCJKmonofont{Noto Sans CJK SC}[Scale=0.92]%
+    }{%
+      \setCJKsansfont{FandolHei}[
+        Extension   = .otf,
+        UprightFont = *-Regular,
+        BoldFont    = *-Bold,
+        Scale       = 0.95,
+      ]%
+      \setCJKmonofont{FandolHei}[
+        Extension   = .otf,
+        UprightFont = *-Regular,
+        BoldFont    = *-Bold,
+        Scale       = 0.92,
+      ]%
+    }%
+  }%
+}
+
+% --- Mono: JetBrains Mono -> SF Mono -> Source Code Pro -> Menlo -> TeX Gyre Cursor ---
+\IfFontExistsTF{JetBrains Mono}{%
+  \setmonofont{JetBrains Mono}[Scale=0.88]%
+}{%
+  \IfFontExistsTF{SF Mono}{%
+    \setmonofont{SF Mono}[Scale=0.88]%
+  }{%
+    \IfFontExistsTF{SourceCodePro-Regular.otf}{%
+      \setmonofont{SourceCodePro}[
+        Extension   = .otf,
+        UprightFont = *-Regular,
+        BoldFont    = *-Semibold,
+        Scale       = 0.88,
+      ]%
+    }{%
+      \IfFontExistsTF{Menlo}{%
+        \setmonofont{Menlo}[Scale=0.86]%
+      }{%
+        \setmonofont{texgyrecursor}[
+          Extension   = .otf,
+          UprightFont = *-regular,
+          BoldFont    = *-bold,
+          Scale       = 0.88,
+        ]%
+      }%
+    }%
+  }%
+}
+
+% --- Math Font (crisp harmonized inline math) ---
+\IfFontExistsTF{texgyrepagella-math.otf}{%
+  \setmathfont{texgyrepagella-math.otf}%
+}{}
+
+\xeCJKsetup{PunctStyle=kaiming, CJKecglue=\hskip 0.14em plus 0.06em minus 0.04em}
+
+% Semantic font family switches
+\newcommand{\notionserif}{\rmfamily}
+\newcommand{\notionsans}{\sffamily}
+\newcommand{\notionmono}{\ttfamily}
+
+% Default body font: UI Sans (or Editorial Serif if [serifbody] is passed)
+\ifnotion@serifbody
+  \renewcommand{\familydefault}{\rmdefault}
+\else
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+% ==========================================================================
+% 2. Base Page & Link Defaults
+% ==========================================================================
+\pagecolor{notionBg}
+\color{notionText}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\ifnotion@compact
+  \linespread{1.18}
+\else
+  \linespread{1.28}
+\fi
+
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = notionLink,
+  urlcolor   = notionLink,
+  citecolor  = notionLink,
+  pdfcreator = {XeLaTeX + notion-editorial.sty}
+}
+\urlstyle{same}
+
+% ==========================================================================
+% 3. Quiet Running Footer (01 / 04 mono counter + hairline divider)
+% ==========================================================================
+\newcommand{\notion@footerleft}{}
+\newcommand{\notionFooterLeft}[1]{\renewcommand{\notion@footerleft}{#1}}
+
+\newcommand{\notion@pagecounter}{%
+  \ifnum\value{page}<10 0\fi\thepage\,/\,%
+  \ifnum\getpagerefnumber{LastPage}>0
+    \ifnum\getpagerefnumber{LastPage}<10 0\fi\getpagerefnumber{LastPage}%
+  \else
+    00%
+  \fi
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{notionBorder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{%
+  {\notionsans\fontsize{7.4}{9.2}\selectfont\color{notionTextFaint}\notion@footerleft}%
+}
+\fancyfoot[R]{%
+  {\notionmono\fontsize{7.4}{9.2}\selectfont\color{notionTextFaint}\notion@pagecounter}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{notionBorder}\leaders\hrule height \footrulewidth\hfill}}%
+  \fancyfoot[L]{{\notionsans\fontsize{7.4}{9.2}\selectfont\color{notionTextFaint}\notion@footerleft}}%
+  \fancyfoot[R]{{\notionmono\fontsize{7.4}{9.2}\selectfont\color{notionTextFaint}\notion@pagecounter}}%
+}
+
+% ==========================================================================
+% 4. Typographic Micro-Primitives
+% ==========================================================================
+
+% Subtle interpunct separator
+\newcommand{\notionDot}{\hspace{3.2pt}{\color{notionTextFaint}\textperiodcentered}\hspace{3.2pt}}
+
+% Crisp 0.5pt Notion hairline rule
+\newcommand{\notionRule}[1][0.5pt]{%
+  \par\noindent{\color{notionBorder}\hrule height #1}\par%
+}
+
+% 7.5pt tracked uppercase mono eyebrow in #9B9A97
+\newcommand{\notionEyebrow}[1]{%
+  {\notionmono\addfontfeature{LetterSpace=6.0}\fontsize{7.3}{9.2}\selectfont\color{notionTextFaint}\MakeUppercase{#1}}%
+}
+
+% Inline code pill (#EB5757 on 15% warm-grey tint)
+\newcommand{\notionCode}[1]{%
+  \tikz[baseline=(X.base)] \node[
+    fill=notionCodeBg,
+    rounded corners=2pt,
+    inner xsep=3.0pt,
+    inner ysep=1.0pt,
+    outer sep=0pt,
+    font=\notionmono\fontsize{7.6}{9.0}\selectfont,
+    text=notionCodeFg
+  ] (X) {#1};%
+}
+
+% Internal tone resolver: maps semantic keyword -> notion@fg / notion@bg / notion@line
+\newcommand{\notion@resolve@tone}[1]{%
+  \IfStrEqCase{#1}{%
+    {research}{\colorlet{notion@fg}{notionCatResearchFg}\colorlet{notion@bg}{notionCatResearchBg}\colorlet{notion@line}{notionCatResearchFg}}%
+    {course}{\colorlet{notion@fg}{notionCatCourseFg}\colorlet{notion@bg}{notionCatCourseBg}\colorlet{notion@line}{notionCatCourseFg}}%
+    {recommend}{\colorlet{notion@fg}{notionCatRecommendFg}\colorlet{notion@bg}{notionCatRecommendBg}\colorlet{notion@line}{notionCatRecommendFg}}%
+    {competition}{\colorlet{notion@fg}{notionCatCompetitionFg}\colorlet{notion@bg}{notionCatCompetitionBg}\colorlet{notion@line}{notionCatCompetitionFg}}%
+    {kaggle}{\colorlet{notion@fg}{notionCatKaggleFg}\colorlet{notion@bg}{notionCatKaggleBg}\colorlet{notion@line}{notionCatKaggleFg}}%
+    {tools}{\colorlet{notion@fg}{notionCatToolsFg}\colorlet{notion@bg}{notionCatToolsBg}\colorlet{notion@line}{notionCatToolsFg}}%
+    {life}{\colorlet{notion@fg}{notionCatLifeFg}\colorlet{notion@bg}{notionCatLifeBg}\colorlet{notion@line}{notionCatLifeFg}}%
+    {success}{\colorlet{notion@fg}{notionStatusSuccessFg}\colorlet{notion@bg}{notionStatusSuccessBg}\colorlet{notion@line}{notionStatusSuccessFg}}%
+    {warning}{\colorlet{notion@fg}{notionStatusWarningFg}\colorlet{notion@bg}{notionStatusWarningBg}\colorlet{notion@line}{notionStatusWarningFg}}%
+    {danger}{\colorlet{notion@fg}{notionStatusDangerFg}\colorlet{notion@bg}{notionStatusDangerBg}\colorlet{notion@line}{notionStatusDangerFg}}%
+    {neutral}{\colorlet{notion@fg}{notionTextMuted}\colorlet{notion@bg}{notionBgSubtle}\colorlet{notion@line}{notionLineStrong}}%
+  }[\colorlet{notion@fg}{notionTextMuted}\colorlet{notion@bg}{notionBgSubtle}\colorlet{notion@line}{notionLineStrong}]%
+}
+
+% Soft 12%-tinted Notion tag pill (2.5pt radius, zero heavy border)
+% Usage: \notionPill[research]{ICML Pre-submission}  (default: neutral)
+\newcommand{\notionPill}[2][neutral]{%
+  \notion@resolve@tone{#1}%
+  \tikz[baseline=(X.base)] \node[
+    fill=notion@bg,
+    rounded corners=2.5pt,
+    inner xsep=4.6pt,
+    inner ysep=1.6pt,
+    outer sep=0pt,
+    font=\notionsans\bfseries\fontsize{7.1}{8.3}\selectfont,
+    text=notion@fg
+  ] (X) {#2};%
+}
+
+% Restrained metric emphasis (default: crisp ink; optional category accent)
+\newcommand{\notionMetric}[2][ink]{%
+  \IfStrEq{#1}{ink}{%
+    {\notionsans\bfseries\color{notionText}#2}%
+  }{%
+    \notion@resolve@tone{#1}%
+    {\notionsans\bfseries\color{notion@fg}#2}%
+  }%
+}
+
+% ==========================================================================
+% 5. Structural Editorial Components (ZERO Heavy Boxes!)
+% ==========================================================================
+
+% Editorial Page Header (pure #FFFFFF canvas + 0.5pt #EDECE9 bottom hairline)
+% Usage: \notionHeader{eyebrow}{title}{subtitle}{metaLine}
+\newcommand{\notionHeader}[4]{%
+  \noindent
+  \ifstrempty{#1}{}{\notionEyebrow{#1}\par\vspace{3pt}}%
+  {\notionserif\bfseries\fontsize{19.5}{24}\selectfont\color{notionText}#2}\par
+  \ifstrempty{#3}{}{%
+    \vspace{3pt}%
+    {\notionsans\fontsize{9.2}{12.5}\selectfont\color{notionTextMuted}#3}\par
+  }%
+  \ifstrempty{#4}{}{%
+    \vspace{4.5pt}%
+    {\notionsans\fontsize{8.1}{11}\selectfont\color{notionTextMuted}#4}\par
+  }%
+  \vspace{6.5pt}%
+  \notionRule[0.5pt]%
+  \vspace{7pt}%
+}
+
+% Split Editorial Page Header (left title/subtitle + right aligned metadata stack)
+% Usage: \notionHeaderSplit{eyebrow}{title}{subtitle}{metaLine}{rightStack}
+\newcommand{\notionHeaderSplit}[5]{%
+  \noindent
+  \begin{minipage}[b]{0.67\linewidth}
+    \ifstrempty{#1}{}{\notionEyebrow{#1}\par\vspace{2.5pt}}%
+    {\notionserif\bfseries\fontsize{19.5}{23.5}\selectfont\color{notionText}#2}\par
+    \ifstrempty{#3}{}{%
+      \vspace{2.5pt}%
+      {\notionsans\fontsize{9.0}{12.0}\selectfont\color{notionTextMuted}#3}\par
+    }%
+    \ifstrempty{#4}{}{%
+      \vspace{3.0pt}%
+      {\notionsans\fontsize{8.0}{10.8}\selectfont\color{notionTextMuted}#4}\par
+    }%
+  \end{minipage}%
+  \hfill%
+  \begin{minipage}[b]{0.31\linewidth}
+    \raggedleft
+    {\notionsans\fontsize{7.9}{11.8}\selectfont\color{notionTextMuted}#5}%
+  \end{minipage}\par
+  \vspace{6.5pt}%
+  \notionRule[0.5pt]%
+  \vspace{7.5pt}%
+}
+
+% Editorial Section Header (matches .prose-notion h2: Serif H2 + quiet mono index + 0.5pt bottom rule)
+% Usage: \notionSection[optional right meta]{01}{Section Title}
+\newcommand{\notionSection}[3][]{%
+  \par\ifnotion@compact\addvspace{8pt}\else\addvspace{14pt}\fi
+  \noindent
+  {\notionmono\fontsize{8.2}{10.5}\selectfont\color{notionTextFaint}#2}%
+  \hspace{6.5pt}%
+  {\notionserif\bfseries\fontsize{11.6}{14.5}\selectfont\color{notionText}#3}%
+  \ifstrempty{#1}{}{%
+    \hfill{\notionsans\fontsize{7.7}{10}\selectfont\color{notionTextFaint}#1}%
+  }\par
+  \nopagebreak\vspace{3.5pt}%
+  \nopagebreak\notionRule[0.5pt]%
+  \nopagebreak\ifnotion@compact\vspace{5pt}\else\vspace{7.5pt}\fi
+}
+
+% Clean Unboxed Typographic Work Header (ZERO colored boxes or title bars!)
+% Usage: \notionWorkHeader{eyebrow}{title}{right-aligned badges}
+\newcommand{\notionWorkHeader}[3]{%
+  \noindent
+  \begin{minipage}[b]{\linewidth}
+    \notionEyebrow{#1}\hfill#3\par
+    \vspace{2.2pt}%
+    {\notionserif\bfseries\fontsize{11.2}{14.0}\selectfont\color{notionText}#2}\par
+    \vspace{3.0pt}%
+    {\color{notionBorder}\hrule height 0.45pt}%
+  \end{minipage}\par
+  \nopagebreak\vspace{4.5pt}%
+}
+
+% Sparingly Used Warm Paper Callout Strip (#F7F6F3 + 0.5pt #EDECE9 border + optional subtle left bar)
+% Usage: \notionCallout[tone]{body}  (default tone = neutral: border only, no colored bar)
+\newcommand{\notionCallout}[2][neutral]{%
+  \IfStrEq{#1}{neutral}{%
+    \begin{tcolorbox}[
+      enhanced,
+      colback=notionBgSubtle,
+      colframe=notionBorder,
+      boxrule=0.5pt,
+      arc=3pt,
+      left=9pt, right=9pt, top=6pt, bottom=6pt,
+      before skip=4pt, after skip=6pt
+    ]
+      {\notionsans\fontsize{8.3}{11.6}\selectfont\color{notionText}#2}
+    \end{tcolorbox}%
+  }{%
+    \notion@resolve@tone{#1}%
+    \begin{tcolorbox}[
+      enhanced,
+      colback=notionBgSubtle,
+      colframe=notionBorder,
+      boxrule=0.5pt,
+      arc=3pt,
+      borderline west={1.8pt}{0pt}{notion@line},
+      left=10pt, right=9pt, top=6pt, bottom=6pt,
+      before skip=4pt, after skip=6pt
+    ]
+      {\notionsans\fontsize{8.3}{11.6}\selectfont\color{notionText}#2}
+    \end{tcolorbox}%
+  }%
+}
+
+% Full-Width Hairline-Framed Figure on Pure White + Muted Caption Underneath
+% Usage: \notionFigure[caption]{filepath}
+\newcommand{\notionFigure}[2][]{%
+  \noindent
+  \begin{tcolorbox}[
+    enhanced,
+    colback=notionBg,
+    colframe=notionBorder,
+    boxrule=0.4pt,
+    arc=2pt,
+    left=2.5pt, right=2.5pt, top=2.5pt, bottom=2.5pt,
+    before skip=1pt, after skip=0pt
+  ]
+    \centering
+    \includegraphics[width=\linewidth]{#2}%
+  \end{tcolorbox}%
+  \ifstrempty{#1}{%
+    \vspace{4pt}%
+  }{%
+    \par\nopagebreak\vspace{2.5pt}%
+    \noindent{\notionsans\fontsize{7.45}{9.8}\selectfont\color{notionTextMuted}#1}\par
+    \vspace{4.5pt}%
+  }%
+}
+
+% ==========================================================================
+% 6. Clean Notion Table Styling (#F7F6F3 header, 7.5pt uppercase mono th, 0.4pt #EDECE9 dividers)
+% ==========================================================================
+\newcommand{\notionTh}[1]{%
+  \mbox{\notionmono\addfontfeature{LetterSpace=4.0}\fontsize{7.1}{9.0}\selectfont\color{notionTextMuted}\MakeUppercase{#1}}%
+}
+
+\newcommand{\notionTableHeadRow}{\rowcolor{notionBgSubtle}}
+\newcommand{\notionRowRule}{\arrayrulecolor{notionBorder}\specialrule{0.4pt}{0pt}{0pt}}
+\newcommand{\notionTopRule}{\arrayrulecolor{notionBorder}\specialrule{0.5pt}{0pt}{0pt}}
+\newcommand{\notionBottomRule}{\arrayrulecolor{notionBorder}\specialrule{0.5pt}{0pt}{0pt}}
+
+% Environment: \begin{notiontable}{column-spec} ... \end{notiontable}
+\newenvironment{notiontable}[1]{%
+  \par\begingroup
+  \arrayrulecolor{notionBorder}%
+  \setlength{\arrayrulewidth}{0.4pt}%
+  \setlength{\tabcolsep}{5.5pt}%
+  \renewcommand{\arraystretch}{1.38}%
+  \notionsans\fontsize{8.0}{10.5}\selectfont
+  \noindent\tabularx{\linewidth}{#1}%
+  \notionTopRule
+}{%
+  \notionBottomRule
+  \endtabularx
+  \endgroup
+  \par\ifnotion@compact\vspace{3pt}\else\vspace{6pt}\fi
+}
+
+% ==========================================================================
+% 7. Clean Editorial List
+% ==========================================================================
+\newlist{notionlist}{itemize}{1}
+\setlist[notionlist]{
+  leftmargin=1.15em,
+  itemsep=2.2pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label={\color{notionTextFaint}\raisebox{0.18ex}{\tiny$\bullet$}}
+}
+
+\endinput

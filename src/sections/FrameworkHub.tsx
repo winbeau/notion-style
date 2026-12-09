@@ -43,7 +43,12 @@ import pySecurity from '../../frameworks/fastapi/notion_style_api/security.py?ra
 import pySse from '../../frameworks/fastapi/notion_style_api/sse.py?raw'
 import pyTokens from '../../frameworks/fastapi/notion_style_api/tokens.py?raw'
 
-type StackKey = 'core' | 'react-ts' | 'vue-ts' | 'swift' | 'csharp' | 'fastapi'
+import latexTokens from '../../frameworks/latex/notion-tokens.sty?raw'
+import latexEditorial from '../../frameworks/latex/notion-editorial.sty?raw'
+import latexExample from '../../frameworks/latex/example.tex?raw'
+import latexReadme from '../../frameworks/latex/README.md?raw'
+
+type StackKey = 'core' | 'react-ts' | 'vue-ts' | 'swift' | 'csharp' | 'fastapi' | 'latex'
 
 interface FileEntry {
   path: string
@@ -163,6 +168,22 @@ const STACKS: Array<{
       { path: 'frameworks/fastapi/notion_style_api/security.py', lang: 'python', tag: 'Security', code: pySecurity },
       { path: 'frameworks/fastapi/notion_style_api/sse.py', lang: 'python', tag: 'SSE', code: pySse },
       { path: 'frameworks/fastapi/notion_style_api/tokens.py', lang: 'python', tag: 'Compiled', code: pyTokens },
+    ],
+  },
+  {
+    key: 'latex',
+    label: 'LaTeX / PDF',
+    specs: [
+      ['Engine', 'XeLaTeX + xeCJK'],
+      ['Paper', '#FFFFFF + 0.5pt'],
+      ['Fonts', 'Serif + Sans + Mono'],
+      ['Pills', '12% Pre-composited'],
+    ],
+    files: [
+      { path: 'frameworks/latex/notion-tokens.sty', lang: 'latex', tag: 'Compiled', code: latexTokens },
+      { path: 'frameworks/latex/notion-editorial.sty', lang: 'latex', tag: 'Package', code: latexEditorial },
+      { path: 'frameworks/latex/example.tex', lang: 'latex', tag: 'Example', code: latexExample },
+      { path: 'frameworks/latex/README.md', lang: 'markdown', tag: 'Guide', code: latexReadme },
     ],
   },
 ]
