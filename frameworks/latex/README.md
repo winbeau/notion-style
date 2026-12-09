@@ -32,8 +32,9 @@ TEXINPUTS=frameworks/latex//: xelatex -output-directory=/tmp frameworks/latex/ex
 ## Package Options
 
 - `\usepackage{notion-editorial}` — Default `editorial` margins (`1.75cm / 2.0cm`), UI Sans body + Editorial Serif headings.
-- `\usepackage[compact]{notion-editorial}` — High-density portfolio margins (`1.12cm / 1.50cm`).
+- `\usepackage[compact]{notion-editorial}` — High-density portfolio margins (`1.05cm / 1.60cm`).
 - `\usepackage[serifbody]{notion-editorial}` — Long-form `.prose-notion` Editorial Serif body.
+- `\usepackage[academic]{notion-editorial}` (or `[academic,compact]`) — **Zero-gray Academic Monograph mode**: pure `#000000` ink on `#FFFFFF` paper (zero gray shading/pills/text), Chinese FangSong (`方正仿宋简体` / `FZFangSong-Z02S`) body + XiaoBiaoSong (`方正小标宋简体` / `FZXiaoBiaoSong-B05S`) headings + authentic **Computer Modern / Latin Modern Roman & Latin Modern Math** (`latinmodern-math.otf`) formula typography + pure black `booktabs` tables.
 
 ## Core Macros
 
