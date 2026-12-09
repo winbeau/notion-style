@@ -24,25 +24,23 @@ Copy (or sync via a `Makefile` `sync-theme` target) both files from [`frameworks
 | [`notion-editorial.sty`](../../frameworks/latex/notion-editorial.sty) | XeLaTeX package: tri-font setup (`Source Serif 4` / `Georgia` / `TeX Gyre Pagella` + `Songti SC`, `Inter` / `Helvetica Neue` / `TeX Gyre Heros` + `PingFang SC` / `Hiragino Sans GB`, `JetBrains Mono` / `SF Mono` / `Source Code Pro` / `Menlo`), quiet running footer (`01 / 04`), and editorial macros. |
 | [`example.tex`](../../frameworks/latex/example.tex) | Minimal reference document proving zero-warning compilation. |
 
-## 2. Core Editorial Rules (Hard Anti-AI-Slop Guardrails)
+## 2. Core Editorial Rules (Print Contrast & Anti-AI-Slop Guardrails)
 
 1. **ZERO thick colored accent stripes / bars anywhere (Hard Rule)**: Never draw thick colored top bars (`borderline north` / `toprule`), colored left accent stripes (`borderline west` / `leftrule`), or saturated colored borders on boxes, cards, headers, or callouts. Thick colored stripes on rounded cards look generic and AI-generated—delete them completely.
-2. **Zero heavy brochure boxes & zero box-inside-box nesting**: Never wrap papers, work entries, or page headers in `tcolorbox` title banners or nested borders. Use `\notionHeader` / `\notionHeaderSplit`, `\notionSection`, and `\notionWorkHeader`—pure `#FFFFFF` canvas separated by whisper-thin `0.4pt–0.5pt #EDECE9` horizontal hairlines and generous whitespace.
-3. **Use `#F7F6F3` warm paper sparingly with uniform neutral hairlines**: Reserve `notionBgSubtle` (`#F7F6F3`) for table header rows (`\notionTableHeadRow`) and at most 1–2 understated `\notionCallout` strips per page—always bounded ONLY by a uniform `0.5pt #EDECE9` (`notionBorder`) hairline on all four sides (never any accent bar on any edge).
-4. **Tri-font discipline**:
-   - **Editorial Serif** (`\notionserif`): Document title, H2 section headings, and work entry titles.
-   - **UI Sans** (`\notionsans`): Body prose, bullet lists, table cells, figure captions.
-   - **Mono** (`\notionmono`): Tracked uppercase eyebrows (`\notionEyebrow`), section indices (`01`, `02`), table column headers (`\notionTh`), inline code (`\notionCode`), arXiv IDs, and page counters (`01 / 04`).
-5. **Full-width figures**: Always render figures at `width=\linewidth` via `\notionFigure[caption]{filepath}` with a whisper-thin `0.4pt #EDECE9` frame on pure white and muted `#787774` caption *outside* and beneath the frame.
-6. **12%-tinted Notion pills**: Use `\notionPill[category]{label}` (`research`, `course`, `recommend`, `competition`, `kaggle`, `tools`, `life`, `neutral`)—no heavy strokes, no saturated solid badges.
+2. **Print-Calibrated Ink Contrast (Never Washed-Out Web Grays in PDF!)**: Web-calibrated tokens (`#37352F` / `#787774` / `#9B9A97` / `#EDECE9`) look faint and low-contrast on macOS Preview and PDF printouts. `notion-editorial.sty` derives print-calibrated inks (`#181817` primary, `#454440` muted/captions, `#62615C` eyebrows/footers, `#CFCBC4` `0.65pt–0.85pt` structural rules, `#D6D4CE` `0.55pt–0.6pt` frames) and uses solid print-weight CJK fonts (`FandolHei Regular/Bold` or `PingFang SC Regular/Semibold` for body, `Songti SC Black` for Serif headings — never spindly `Hiragino Sans GB W3` or `Songti SC Regular` for headings!).
+3. **Explicit Inter-Work Connection & Clear Separation**: When placing 2 works on one page, always open with `\notionPillarBanner{PILLAR XX}{Title}{1-line logical connection}` so the reader immediately grasps the shared research thread, anchor each work with a high-contrast numbered `\notionWorkHeader[01]{...}` badge, and separate consecutive works with `\notionWorkDivider` (`0.85pt #CFCBC4` rule + generous vertical breathing room).
+4. **Zero heavy brochure boxes & zero box-inside-box nesting**: Never wrap papers, work entries, or page headers in `tcolorbox` title banners or nested borders. Reserve `#F4F3EE` (`notionPrintSubtle`) with a uniform `0.55pt #D6D4CE` hairline strictly for table headers, Pillar connection banners, and at most 1 quiet `\notionCallout` strip per page.
+5. **Full-width figures**: Always render figures at `width=\linewidth` via `\notionFigure[caption]{filepath}` with a crisp `0.6pt #D6D4CE` frame on pure white and `#454440` caption *outside* and beneath the frame.
+6. **Print-legible Notion pills**: Use `\notionPill[category]{label}` (`research`, `course`, `recommend`, `competition`, `kaggle`, `tools`, `life`, `neutral`)—darker print-calibrated foreground ink on crisp soft tints, zero heavy strokes.
 
 ## 3. Macro Quick Reference
 
 - `\notionHeader{eyebrow}{title}{subtitle}{metaLine}` and `\notionHeaderSplit{eyebrow}{title}{subtitle}{metaLine}{rightStack}`
 - `\notionSection[rightMeta]{01}{Title}`
-- `\notionWorkHeader{eyebrow}{title}{badges}`
-- `\notionPill[category]{label}`, `\notionCode{text}`, `\notionMetric[tone]{value}`, `\notionEyebrow{text}`
-- `\notionCallout{body}` (uniform `0.5pt #EDECE9` hairline on `#F7F6F3`, strictly no colored accent bar)
+- `\notionPillarBanner{PILLAR 01}{Title}{1-line logical connection}`
+- `\notionWorkHeader[01]{eyebrow}{title}{badges}` and `\notionWorkDivider`
+- `\notionPill[category]{label}`, `\notionWorkNum{01}`, `\notionCode{text}`, `\notionMetric[tone]{value}`, `\notionEyebrow{text}`
+- `\notionCallout{body}` (uniform `0.55pt #D6D4CE` hairline on `#F4F3EE`, strictly no colored accent bar)
 - `\notionFigure[caption]{filepath}`
 - `\begin{notiontable}{colspec} \notionTableHeadRow \notionTh{...} \\ \notionRowRule ... \end{notiontable}`
 - `\notionFooterLeft{running label}` (paired automatically with zero-padded `01 / 04` right counter)

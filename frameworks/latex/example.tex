@@ -15,8 +15,8 @@
 \notionHeader
   {NOTION-STYLE \textperiodcentered\ EDITORIAL PDF KIT}
   {Warm Editorial Paper for XeLaTeX}
-  {Restrained typography, hairline rules, and 12\%-tinted Notion category pills compiled directly from \texttt{core/tokens.json}.}
-  {Single Source of Truth \notionDot Tri-Font Hierarchy (Source Serif 4 + Inter + Mono) \notionDot Zero Brochure Boxes}
+  {Print-calibrated typography, crisp hairlines, and Notion category pills compiled from \texttt{core/tokens.json}.}
+  {Single Source of Truth \notionDot Tri-Font Hierarchy (Source Serif 4 + Inter + Mono) \notionDot Zero Accent Bars}
 
 \notionSection[Synced from core/tokens.json]{01}{Color \& Tag Primitives}
 
@@ -54,17 +54,32 @@ Authentic Notion documents rely on pure white canvas (\notionCode{\#FFFFFF}), wa
   Figure Frame & \notionCode{\textbackslash notionFigure} & Full-width \texttt{width=\textbackslash linewidth}, 0.4pt hairline, muted caption & \texttt{\#FFFFFF} \\
 \end{notiontable}
 
-\notionSection[Unboxed typography]{03}{Research Entry Composition}
+\notionSection[Unboxed typography \& clear separation]{03}{Research Entry Composition}
 
-\notionWorkHeader
+\notionPillarBanner
+  {PILLAR 01}
+  {Efficient World Action Models}
+  {Linking action-side sparse attention (Work 01) with geometry-conditioned visual reuse (Work 02) for low-latency embodied control.}
+
+\notionWorkHeader[01]
   {WORK 01 \textperiodcentered\ WORLD ACTION MODELS}
   {Rethinking Sparse Attention for Embodied World Action Models}
   {\notionPill[tools]{Systems}\hspace{3pt}\notionPill[kaggle]{ICML Preprint}}
 
 \begin{notionlist}
-  \item \textbf{Problem:} Naive token sparsity reduces action attention mass over future visual tokens, shrinking step stride to \notionMetric[tools]{0.86} and inflating closed-loop rollout horizon.
-  \item \textbf{Method:} View-aware selection (\texttt{Select}) coupled with future-horizon logit reweighting (\texttt{Reweight}) restores dense-equivalent action trajectories without retraining.
-  \item \textbf{Result:} Recovers step stride \notionMetric{0.86 $\rightarrow$ 0.98} at \notionMetric[tools]{12\%} compute while maintaining \notionMetric{120/120} rollout success.
+  \item \textbf{Problem:} Naive token sparsity cuts action attention over future visual tokens, shrinking step stride to \notionMetric[tools]{0.86}.
+  \item \textbf{Result:} \texttt{Select $\rightarrow$ Reweight} restores stride \notionMetric{0.86 $\rightarrow$ 0.98} at \notionMetric[tools]{12\%} compute with \notionMetric{120/120} rollout success.
+\end{notionlist}
+
+\notionWorkDivider
+
+\notionWorkHeader[02]
+  {WORK 02 \textperiodcentered\ GEOMETRY-CONDITIONED VIDEO WORLD MODELS}
+  {Reprojection for Geometry-Conditioned Video World Models}
+  {\notionPill[kaggle]{CVPR Submission}\hspace{3pt}\notionPill[neutral]{Under Review}}
+
+\begin{notionlist}
+  \item \textbf{Result:} Reuses \notionMetric[kaggle]{94.3--97.3\%} valid pixels across \notionMetric{4--12} frames for \notionMetric[kaggle]{1.85--3.62$\times$} end-to-end speedup.
 \end{notionlist}
 
 \end{document}
