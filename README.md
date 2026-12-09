@@ -21,21 +21,23 @@ notion-style/
 │   └── specs/
 │       ├── PARADIGM.md          # 跨框架统一设计范式总纲（含 30 秒微调指南）
 │       └── REPO_LINEAGE.md      # GitHub 全仓库设计谱系与可复用资产盘点
-├── frameworks/                  # 五大技术栈开箱即用可复用组件与通信底座
+├── frameworks/                  # 六大技术栈开箱即用可复用组件与排版底座
 │   ├── react-ts/                # Tailwind Preset + 6 态按钮/卡片/徽章 + 异步三态组件 + Zod/SSE 请求器
 │   ├── vue-ts/                  # Element Plus 双主题桥接 CSS + Vue 3 <script setup> 组件与 Composables
 │   ├── swift/                   # NotionStyleKit Swift Package (macOS 14+/iOS 17+ 动态外观组件 + Actor API)
 │   ├── csharp/                  # NotionStyle.Wpf (.NET 8 XAML 双主题字典 + DynamicResource 模板 + MVVM)
-│   └── fastapi/                 # notion_style_api (CamelModel + UtcDateTime + 统一 {detail} 异常 + SSE)
-├── skills/                      # 6 个渐进式披露 Agent Skills（含 Codex openai.yaml 元信息）
+│   ├── fastapi/                 # notion_style_api (CamelModel + UtcDateTime + 统一 {detail} 异常 + SSE)
+│   └── latex/                   # XeLaTeX Warm Editorial Paper PDF 套件 (notion-tokens.sty + notion-editorial.sty)
+├── skills/                      # 7 个渐进式披露 Agent Skills（含 Codex openai.yaml 元信息）
 │   ├── notion-style-core/
 │   ├── notion-style-react-ts/
 │   ├── notion-style-vue-ts/
 │   ├── notion-style-swift/
 │   ├── notion-style-csharp/
-│   └── notion-style-fastapi/
+│   ├── notion-style-fastapi/
+│   └── notion-style-latex/
 ├── scripts/
-│   ├── build-tokens.mjs         # tokens.json -> CSS / TS / Vue / Swift / XAML / Python 多端编译器
+│   ├── build-tokens.mjs         # tokens.json -> CSS / TS / Vue / Swift / XAML / Python / LaTeX 多端编译器
 │   ├── register-skills.sh       # macOS / Linux 一键跨 Agent 平台注册 CLI
 │   └── register-skills.ps1      # Windows PowerShell 一键跨 Agent 平台注册脚本
 ├── plugin.json                  # Google Antigravity 原生插件清单

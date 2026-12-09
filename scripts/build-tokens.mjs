@@ -3,13 +3,14 @@
  * Multi-Target Design Token Compiler — Notion-Style
  * ---------------------------------------------------------------------------
  * Reads `core/tokens.json` (Single Source of Truth) and compiles deterministic
- * token artifacts across all 5 target ecosystems:
+ * token artifacts across all 6 target ecosystems:
  *   1. core/generated/tokens.css                                (Web CSS + shadcn HSL bridge)
  *   2. core/generated/tokens.ts                                 (React-TS / Vue-TS typed tokens)
  *   3. frameworks/vue-ts/styles/element-plus-bridge.css         (Vue 3 Element Plus Light/Dark bridge)
  *   4. frameworks/swift/Sources/NotionStyleKit/GeneratedTokens.swift (macOS/iOS SwiftUI adaptive tokens)
  *   5. frameworks/csharp/NotionStyle.Wpf/Themes/NotionTokens.Light.xaml & NotionTokens.Dark.xaml (WPF XAML)
  *   6. frameworks/fastapi/notion_style_api/tokens.py            (Python FastAPI server-side tokens)
+ *   7. frameworks/latex/notion-tokens.sty                       (XeLaTeX Editorial PDF Warm Paper tokens)
  *
  * Usage:
  *   node scripts/build-tokens.mjs           # Write all generated artifacts
@@ -101,6 +102,19 @@ function toSwiftRgba(input) {
   const { r, g, b, a } = parseColor(input)
   const f = (v) => (v / 255).toFixed(4)
   return `(${f(r)}, ${f(g)}, ${f(b)}, ${a.toFixed(2)})`
+}
+
+/**
+ * Alpha-composite `input` onto `bgHex` (default `#ffffff`) and return bare
+ * 6-digit uppercase hex `RRGGBB` suitable for LaTeX `\definecolor{...}{HTML}{RRGGBB}`.
+ */
+function toLatexHex(input, bgHex = '#ffffff') {
+  const fg = parseColor(input)
+  const bg = parseColor(bgHex)
+  const a = fg.a
+  const mix = (f, b) => Math.round(f * a + b * (1 - a))
+  const hex2 = (v) => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0').toUpperCase()
+  return `${hex2(mix(fg.r, bg.r))}${hex2(mix(fg.g, bg.g))}${hex2(mix(fg.b, bg.b))}`
 }
 
 function pascalCase(str) {
@@ -818,6 +832,92 @@ def notion_status_page_css() -> str:
 `
 }
 
+/* -------------------------------------------------------------------------- */
+/* 7. XeLaTeX Editorial PDF Generator (frameworks/latex/notion-tokens.sty)    */
+/* -------------------------------------------------------------------------- */
+function generateLatex(t) {
+  const L = t.themes.light
+  const bgHex = L.surface.bg
+  const catIds = Object.keys(t.categories)
+  const statusIds = Object.keys(t.statuses)
+
+  const def = (name, value, comment = '') => {
+    const hex = toLatexHex(value, bgHex)
+    const pad = ' '.repeat(Math.max(1, 28 - name.length))
+    const note = comment ? ` % ${comment}` : ''
+    return `\\definecolor{${name}}{HTML}{${hex}}${pad}${note}`.trimEnd()
+  }
+
+  return [
+    `% ==========================================================================`,
+    `% AUTO-GENERATED FROM core/tokens.json — DO NOT EDIT DIRECTLY`,
+    `% Run \`node scripts/build-tokens.mjs\` (or \`pnpm tokens:build\`) to update.`,
+    `% Theme: Warm Editorial Paper (Light, alpha tints pre-composited onto ${bgHex.toUpperCase()})`,
+    `% ==========================================================================`,
+    `\\NeedsTeXFormat{LaTeX2e}`,
+    `\\ProvidesPackage{notion-tokens}[2026/01/01 Notion-Style Warm Editorial Paper Color Tokens]`,
+    ``,
+    `\\RequirePackage{xcolor}`,
+    ``,
+    `% --- Surfaces ---`,
+    def('notionBg', L.surface.bg, L.surface.bg),
+    def('notionBgSubtle', L.surface.bgSubtle, L.surface.bgSubtle),
+    def('notionBgHover', L.surface.bgHover, L.surface.bgHover),
+    def('notionBgElevated', L.surface.bgElevated, L.surface.bgElevated),
+    ``,
+    `% --- Borders & Hairlines ---`,
+    def('notionBorder', L.border.subtle, L.border.subtle),
+    def('notionLineStrong', L.border.strong, L.border.strong),
+    `\\colorlet{notionBorderStrong}{notionLineStrong}`,
+    ``,
+    `% --- Ink & Text Hierarchy ---`,
+    def('notionText', L.text.primary, L.text.primary),
+    def('notionTextMuted', L.text.muted, L.text.muted),
+    def('notionTextFaint', L.text.faint, L.text.faint),
+    ``,
+    `% --- Brand & Links ---`,
+    def('notionPrimary', L.brand.primary, L.brand.primary),
+    def('notionPrimaryHover', L.brand.primaryHover, L.brand.primaryHover),
+    def('notionPrimaryFg', L.brand.primaryFg, L.brand.primaryFg),
+    def('notionLink', L.brand.link, L.brand.link),
+    def('notionFocus', L.brand.focus, L.brand.focus),
+    ``,
+    `% --- Inline Code & Highlight ---`,
+    def('notionCodeFg', L.code.inlineFg, L.code.inlineFg),
+    def('notionCodeBg', L.code.inlineBg, `${L.code.inlineBg} on ${bgHex}`),
+    def('notionHighlightBg', L.highlight.flashBg, `${L.highlight.flashBg} on ${bgHex}`),
+    ``,
+    `% --- Charts ---`,
+    def('notionChartPrimary', L.chart.primary, L.chart.primary),
+    def('notionChartSecondary', L.chart.secondary, L.chart.secondary),
+    def('notionChartGrid', L.chart.grid, L.chart.grid),
+    ``,
+    `% --- 7 Notion Categories (fg + exact pre-composited 12% tint bg on #FFFFFF) ---`,
+    ...catIds.flatMap((id) => {
+      const P = pascalCase(id)
+      const c = t.categories[id].light
+      return [
+        def(`notionCat${P}Fg`, c.fg, `${id} fg: ${c.fg}`),
+        def(`notionCat${P}Bg`, c.bg, `${id} bg: ${c.bg} on ${bgHex}`),
+      ]
+    }),
+    ``,
+    `% --- 4 Semantic Status Triads (fg + bg + border pre-composited on #FFFFFF) ---`,
+    ...statusIds.flatMap((id) => {
+      const P = pascalCase(id)
+      const s = t.statuses[id].light
+      return [
+        def(`notionStatus${P}Fg`, s.fg, `${id} fg: ${s.fg}`),
+        def(`notionStatus${P}Bg`, s.bg, `${id} bg: ${s.bg} on ${bgHex}`),
+        def(`notionStatus${P}Border`, s.border, `${id} border: ${s.border} on ${bgHex}`),
+      ]
+    }),
+    ``,
+    `\\endinput`,
+    ``,
+  ].join('\n')
+}
+
 async function main() {
   const raw = await readFile(SOURCE_PATH, 'utf8')
   const tokens = JSON.parse(raw)
@@ -830,6 +930,7 @@ async function main() {
     ['frameworks/csharp/NotionStyle.Wpf/Themes/NotionTokens.Light.xaml', generateWpfXaml(tokens, 'light')],
     ['frameworks/csharp/NotionStyle.Wpf/Themes/NotionTokens.Dark.xaml', generateWpfXaml(tokens, 'dark')],
     ['frameworks/fastapi/notion_style_api/tokens.py', generatePython(tokens)],
+    ['frameworks/latex/notion-tokens.sty', generateLatex(tokens)],
   ]
 
   let staleCount = 0

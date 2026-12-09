@@ -45,7 +45,7 @@ Selection:
   --agent <list>          Comma-separated agents or 'all' (default: all)
                           Values: claude, codex, antigravity, cursor, gemini
   --skill <list>          Comma-separated skills or 'all' (default: all)
-                          Short names: core, react-ts, vue-ts, swift, csharp, fastapi
+                          Short names: core, react-ts, vue-ts, swift, csharp, fastapi, latex
                           (Selecting any framework skill automatically includes 'core'
                            unless --no-auto-core is passed.)
   --no-auto-core          Do not auto-include notion-style-core with framework skills
@@ -120,7 +120,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-ALL_SKILLS="notion-style-core notion-style-react-ts notion-style-vue-ts notion-style-swift notion-style-csharp notion-style-fastapi"
+ALL_SKILLS="notion-style-core notion-style-react-ts notion-style-vue-ts notion-style-swift notion-style-csharp notion-style-fastapi notion-style-latex"
 ALL_AGENTS="claude codex antigravity cursor gemini"
 
 normalize_skill() {
@@ -131,8 +131,9 @@ normalize_skill() {
     swift|swiftui|notion-style-swift) echo "notion-style-swift" ;;
     csharp|cs|wpf|dotnet|notion-style-csharp) echo "notion-style-csharp" ;;
     fastapi|python|py|notion-style-fastapi) echo "notion-style-fastapi" ;;
+    latex|tex|xelatex|pdf|notion-style-latex) echo "notion-style-latex" ;;
     *)
-      echo "Unknown skill '$1'. Valid: core, react-ts, vue-ts, swift, csharp, fastapi" >&2
+      echo "Unknown skill '$1'. Valid: core, react-ts, vue-ts, swift, csharp, fastapi, latex" >&2
       exit 1
       ;;
   esac
@@ -236,6 +237,7 @@ cursor_globs_for_skill() {
     notion-style-swift) echo "**/*.swift" ;;
     notion-style-csharp) echo "**/*.cs, **/*.xaml, **/*.csproj" ;;
     notion-style-fastapi) echo "**/*.py" ;;
+    notion-style-latex) echo "**/*.tex, **/*.sty" ;;
   esac
 }
 

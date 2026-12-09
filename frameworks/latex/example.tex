@@ -1,0 +1,70 @@
+% !TEX program = xelatex
+% ==========================================================================
+% example.tex — Notion-Style Warm Editorial Paper Kit Showcase
+% Compile:
+%   TEXINPUTS=.: xelatex example.tex && TEXINPUTS=.: xelatex example.tex
+% ==========================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{notion-editorial}
+
+\notionFooterLeft{Notion-Style Editorial LaTeX Kit \notionDot Warm Editorial Paper}
+
+\begin{document}
+
+\notionHeader
+  {NOTION-STYLE \textperiodcentered\ EDITORIAL PDF KIT}
+  {Warm Editorial Paper for XeLaTeX}
+  {Restrained typography, hairline rules, and 12\%-tinted Notion category pills compiled directly from \texttt{core/tokens.json}.}
+  {Single Source of Truth \notionDot Tri-Font Hierarchy (Source Serif 4 + Inter + Mono) \notionDot Zero Brochure Boxes}
+
+\notionSection[Synced from core/tokens.json]{01}{Color \& Tag Primitives}
+
+\noindent
+Authentic Notion documents rely on pure white canvas (\notionCode{\#FFFFFF}), warm charcoal ink (\notionCode{\#37352F}), muted metadata (\notionCode{\#787774}), and crisp \notionCode{0.5pt \#EDECE9} hairline dividers rather than heavy colored boxes. Semantic accents live inside compact 12\%-tinted pills:
+
+\vspace{6pt}
+\noindent
+\notionPill[research]{Research}
+\hspace{3pt}\notionPill[course]{Course}
+\hspace{3pt}\notionPill[recommend]{Admission}
+\hspace{3pt}\notionPill[competition]{Contest}
+\hspace{3pt}\notionPill[kaggle]{Data \& AI}
+\hspace{3pt}\notionPill[tools]{Tooling}
+\hspace{3pt}\notionPill[life]{Notes}
+\hspace{3pt}\notionPill[neutral]{Neutral}
+
+\vspace{4pt}
+\notionCallout[tools]{%
+  \textbf{Editorial restraint:} Use \notionCode{\textbackslash notionCallout} sparingly—at most one or two quiet \texttt{\#F7F6F3} strips per page—to highlight key conclusions without turning the page into nested cards.
+}
+
+\notionSection[Zero vertical rules]{02}{Structured Data Table}
+
+\begin{notiontable}{@{} >{\bfseries\color{notionText}}l l X l @{}}
+  \notionTableHeadRow
+  \notionTh{Component} & \notionTh{Macro} & \notionTh{Design Contract} & \notionTh{Surface} \\
+  \notionRowRule
+  Page Header & \notionCode{\textbackslash notionHeader} & Serif title + mono eyebrow + 0.5pt bottom hairline & \texttt{\#FFFFFF} \\
+  \notionRowRule
+  Section H2 & \notionCode{\textbackslash notionSection} & Quiet mono index \texttt{01} + Serif H2 + 0.5pt bottom rule & \texttt{\#FFFFFF} \\
+  \notionRowRule
+  Work Entry & \notionCode{\textbackslash notionWorkHeader} & Unboxed eyebrow + Serif title + right-aligned soft pills & \texttt{\#FFFFFF} \\
+  \notionRowRule
+  Figure Frame & \notionCode{\textbackslash notionFigure} & Full-width \texttt{width=\textbackslash linewidth}, 0.4pt hairline, muted caption & \texttt{\#FFFFFF} \\
+\end{notiontable}
+
+\notionSection[Unboxed typography]{03}{Research Entry Composition}
+
+\notionWorkHeader
+  {WORK 01 \textperiodcentered\ WORLD ACTION MODELS}
+  {Rethinking Sparse Attention for Embodied World Action Models}
+  {\notionPill[tools]{Systems}\hspace{3pt}\notionPill[kaggle]{ICML Preprint}}
+
+\begin{notionlist}
+  \item \textbf{Problem:} Naive token sparsity reduces action attention mass over future visual tokens, shrinking step stride to \notionMetric[tools]{0.86} and inflating closed-loop rollout horizon.
+  \item \textbf{Method:} View-aware selection (\texttt{Select}) coupled with future-horizon logit reweighting (\texttt{Reweight}) restores dense-equivalent action trajectories without retraining.
+  \item \textbf{Result:} Recovers step stride \notionMetric{0.86 $\rightarrow$ 0.98} at \notionMetric[tools]{12\%} compute while maintaining \notionMetric{120/120} rollout success.
+\end{notionlist}
+
+\end{document}

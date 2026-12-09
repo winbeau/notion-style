@@ -22,10 +22,11 @@ $SkillMap = @{
     "swift"    = "notion-style-swift"
     "csharp"   = "notion-style-csharp"
     "fastapi"  = "notion-style-fastapi"
+    "latex"    = "notion-style-latex"
 }
 
 $SelectedSkills = if ($Skill -eq "all") {
-    @("notion-style-core", "notion-style-react-ts", "notion-style-vue-ts", "notion-style-swift", "notion-style-csharp", "notion-style-fastapi")
+    @("notion-style-core", "notion-style-react-ts", "notion-style-vue-ts", "notion-style-swift", "notion-style-csharp", "notion-style-fastapi", "notion-style-latex")
 } else {
     $list = @("notion-style-core")
     foreach ($item in ($Skill -split ",")) {

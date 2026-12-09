@@ -9,6 +9,7 @@ import skillVue from '../../skills/notion-style-vue-ts/SKILL.md?raw'
 import skillSwift from '../../skills/notion-style-swift/SKILL.md?raw'
 import skillCsharp from '../../skills/notion-style-csharp/SKILL.md?raw'
 import skillFastapi from '../../skills/notion-style-fastapi/SKILL.md?raw'
+import skillLatex from '../../skills/notion-style-latex/SKILL.md?raw'
 
 const AGENT_PLATFORMS = [
   { id: 'claude', label: 'Claude Code', globalPath: '~/.claude/skills/', projectPath: '.claude/skills/' },
@@ -25,6 +26,7 @@ const SKILL_ITEMS = [
   { id: 'swift', slug: 'notion-style-swift', label: 'Swift', md: skillSwift },
   { id: 'csharp', slug: 'notion-style-csharp', label: 'C# WPF', md: skillCsharp },
   { id: 'fastapi', slug: 'notion-style-fastapi', label: 'FastAPI', md: skillFastapi },
+  { id: 'latex', slug: 'notion-style-latex', label: 'LaTeX / PDF', md: skillLatex },
 ] as const
 
 type CmdTab = 'bash' | 'clone' | 'pwsh'
@@ -44,6 +46,7 @@ export function SkillRegistryHub() {
     'swift',
     'csharp',
     'fastapi',
+    'latex',
   ])
   const [scope, setScope] = useState<'global' | 'project'>('global')
   const [copyMode, setCopyMode] = useState(false)
