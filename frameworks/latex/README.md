@@ -44,7 +44,7 @@ TEXINPUTS=frameworks/latex//: xelatex -output-directory=/tmp frameworks/latex/ex
 | `\notionEyebrow{text}` | `7.5pt` tracked uppercase mono eyebrow in `#9B9A97`. |
 | `\notionSection[right]{01}{Title}` | Editorial Serif H2 with quiet mono index + `0.5pt #EDECE9` bottom hairline. |
 | `\notionWorkHeader[01]{eyebrow}{title}{badges}` | Unboxed typographic entry header with optional high-contrast `#181817` numbered badge (`01`..`06`), mono eyebrow, Serif title, right-aligned pills, and `0.65pt #CFCBC4` hairline rule. |
-| `\notionPillarBanner{PILLAR 01}{Title}{Connection}` | Top-of-page warm-paper (`#F4F3EE`, uniform `0.55pt #D6D4CE` hairline) banner stating the shared research pillar and logical thread connecting works on the page. |
+| `\notionPillarHeader{PILLAR 01}{Title}{Thread}` | Minimal single-line Pillar header + `0.75pt #CFCBC4` thin rule stating the shared research thread (no box, no micro-paragraph). |
 | `\notionWorkDivider` | Crisp neutral `0.85pt #CFCBC4` divider with vertical breathing room cleanly separating consecutive works on the same page. |
 | `\notionPill[category]{label}` | Soft 12%-tinted Notion tag (`research`, `course`, `recommend`, `competition`, `kaggle`, `tools`, `life`, `neutral`, `success`, `warning`, `danger`). |
 | `\notionCallout{body}` | Sparingly used `#F7F6F3` warm paper strip with a uniform `0.5pt #EDECE9` neutral hairline (strictly zero colored accent bars on any edge). |

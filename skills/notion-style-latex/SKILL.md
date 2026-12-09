@@ -28,8 +28,8 @@ Copy (or sync via a `Makefile` `sync-theme` target) both files from [`frameworks
 
 1. **ZERO thick colored accent stripes / bars anywhere (Hard Rule)**: Never draw thick colored top bars (`borderline north` / `toprule`), colored left accent stripes (`borderline west` / `leftrule`), or saturated colored borders on boxes, cards, headers, or callouts. Thick colored stripes on rounded cards look generic and AI-generated—delete them completely.
 2. **Print-Calibrated Ink Contrast (Never Washed-Out Web Grays in PDF!)**: Web-calibrated tokens (`#37352F` / `#787774` / `#9B9A97` / `#EDECE9`) look faint and low-contrast on macOS Preview and PDF printouts. `notion-editorial.sty` derives print-calibrated inks (`#181817` primary, `#454440` muted/captions, `#62615C` eyebrows/footers, `#CFCBC4` `0.65pt–0.85pt` structural rules, `#D6D4CE` `0.55pt–0.6pt` frames) and uses solid print-weight CJK fonts (`FandolHei Regular/Bold` or `PingFang SC Regular/Semibold` for body, `Songti SC Black` for Serif headings — never spindly `Hiragino Sans GB W3` or `Songti SC Regular` for headings!).
-3. **Explicit Inter-Work Connection & Clear Separation**: When placing 2 works on one page, always open with `\notionPillarBanner{PILLAR XX}{Title}{1-line logical connection}` so the reader immediately grasps the shared research thread, anchor each work with a high-contrast numbered `\notionWorkHeader[01]{...}` badge, and separate consecutive works with `\notionWorkDivider` (`0.85pt #CFCBC4` rule + generous vertical breathing room).
-4. **Zero heavy brochure boxes & zero box-inside-box nesting**: Never wrap papers, work entries, or page headers in `tcolorbox` title banners or nested borders. Reserve `#F4F3EE` (`notionPrintSubtle`) with a uniform `0.55pt #D6D4CE` hairline strictly for table headers, Pillar connection banners, and at most 1 quiet `\notionCallout` strip per page.
+3. **Strict 3-Tier Typographic Scale & Thin-Line Minimalism (No Font-Size Soup!)**: Never stack varying tiny micro-annotations (`6.5pt` / `7.5pt` / `8pt` eyebrows, redundant sub-captions under figures, multi-line tiny subtitles, or cluttered footers). Keep strictly 3 clear sizes—**Title** (`11.5–20pt`), **Unified Body** (`9.0–9.5pt`), and **Single Quiet Label** (`8.0pt` for pills/numbers/page counter)—and use clean thin neutral lines (`0.6pt–0.85pt #CFCBC4`) + whitespace to separate sections and works.
+4. **Explicit Inter-Work Connection & Clear Separation**: Open multi-work pages with a clean single-line `\notionPillarHeader{PILLAR XX}{Title}{Thread}` + thin rule (no boxed micro-paragraphs), anchor each work with a high-contrast numbered `\notionWorkHeader[01]{}{Title}{Pills}` badge, omit redundant figure micro-captions when bullets explain the figure, and separate consecutive works with `\notionWorkDivider` (`0.85pt #CFCBC4` thin line + generous breathing room).
 5. **Full-width figures**: Always render figures at `width=\linewidth` via `\notionFigure[caption]{filepath}` with a crisp `0.6pt #D6D4CE` frame on pure white and `#454440` caption *outside* and beneath the frame.
 6. **Print-legible Notion pills**: Use `\notionPill[category]{label}` (`research`, `course`, `recommend`, `competition`, `kaggle`, `tools`, `life`, `neutral`)—darker print-calibrated foreground ink on crisp soft tints, zero heavy strokes.
 
@@ -37,8 +37,8 @@ Copy (or sync via a `Makefile` `sync-theme` target) both files from [`frameworks
 
 - `\notionHeader{eyebrow}{title}{subtitle}{metaLine}` and `\notionHeaderSplit{eyebrow}{title}{subtitle}{metaLine}{rightStack}`
 - `\notionSection[rightMeta]{01}{Title}`
-- `\notionPillarBanner{PILLAR 01}{Title}{1-line logical connection}`
-- `\notionWorkHeader[01]{eyebrow}{title}{badges}` and `\notionWorkDivider`
+- `\notionPillarHeader{PILLAR 01}{Title}{Concise connection}` (clean thin-line header, no box or micro-paragraph)
+- `\notionWorkHeader[01]{}{Title}{badges}` and `\notionWorkDivider`
 - `\notionPill[category]{label}`, `\notionWorkNum{01}`, `\notionCode{text}`, `\notionMetric[tone]{value}`, `\notionEyebrow{text}`
 - `\notionCallout{body}` (uniform `0.55pt #D6D4CE` hairline on `#F4F3EE`, strictly no colored accent bar)
 - `\notionFigure[caption]{filepath}`

@@ -499,52 +499,51 @@
   \nopagebreak\ifnotion@compact\vspace{5pt}\else\vspace{7.5pt}\fi
 }
 
-% Top-of-Page Pillar Connection Strip (links related works on the same page; ZERO colored bars!)
-% Usage: \notionPillarBanner{PILLAR 01}{Title}{1-line logical connection across works}
-\newcommand{\notionPillarBanner}[3]{%
-  \begin{tcolorbox}[
-    enhanced,
-    colback=notionPrintSubtle,
-    colframe=notionPrintBorder,
-    boxrule=0.55pt,
-    arc=2.8pt,
-    left=8pt, right=8pt, top=3.8pt, bottom=3.8pt,
-    before skip=0pt, after skip=5.5pt
-  ]
-    \noindent
-    {\notionmono\bfseries\addfontfeature{LetterSpace=4.0}\fontsize{7.4}{9.2}\selectfont\color{notionPrintInk}\MakeUppercase{#1}}%
-    \notionDot%
-    {\notionserif\bfseries\fontsize{9.5}{11.8}\selectfont\color{notionPrintInk}#2}\par
-    \vspace{1.4pt}%
-    {\notionsans\fontsize{8.0}{10.6}\selectfont\color{notionPrintMuted}#3}%
-  \end{tcolorbox}%
+% Minimal Pillar Header (clean single-line Pillar title + thin 0.75pt #CFCBC4 rule; NO box, NO micro-subtext)
+% Usage: \notionPillarHeader{PILLAR 01}{Title}{Optional short right-aligned thread}
+\newcommand{\notionPillarHeader}[3]{%
+  \noindent
+  {\notionmono\bfseries\fontsize{8.0}{10.5}\selectfont\color{notionPrintFaint}\MakeUppercase{#1}}%
+  \hspace{6pt}%
+  {\notionserif\bfseries\fontsize{10.6}{13.5}\selectfont\color{notionPrintInk}#2}%
+  \ifstrempty{#3}{}{%
+    \hfill{\notionsans\fontsize{8.2}{10.8}\selectfont\color{notionPrintMuted}#3}%
+  }\par
+  \nopagebreak\vspace{3.0pt}%
+  \nopagebreak{\color{notionPrintRule}\hrule height 0.75pt}%
+  \nopagebreak\vspace{7.5pt}%
 }
 
-% Clean Unboxed Typographic Work Header (optional high-contrast numbered badge [01] + crisp rule)
-% Usage: \notionWorkHeader[01]{eyebrow}{title}{right-aligned badges}
+% Backwards-compatible alias keeping minimal thin-line styling
+\newcommand{\notionPillarBanner}[3]{\notionPillarHeader{#1}{#2}{#3}}
+
+% Clean Unboxed Typographic Work Header (strict 3-tier scale: optional [01] badge + Serif title + pills + thin line)
+% Usage: \notionWorkHeader[01]{optional eyebrow}{title}{right-aligned badges}
 \newcommand{\notionWorkHeader}[4][]{%
   \noindent
   \begin{minipage}[b]{\linewidth}
-    \ifstrempty{#2}{}{%
+    \ifstrempty{#2}{%
+      % Clean single-line or compact 2-line layout without micro-eyebrow clutter
+      \ifstrempty{#1}{}{\notionWorkNum{#1}\hspace{6pt}}%
+      {\notionserif\bfseries\fontsize{11.4}{14.4}\selectfont\color{notionPrintInk}#3}%
+      \ifstrempty{#4}{}{\hfill#4}\par
+    }{%
       \notionEyebrow{#2}\hfill#4\par
       \vspace{1.8pt}%
+      \ifstrempty{#1}{}{\notionWorkNum{#1}\hspace{5.5pt}}%
+      {\notionserif\bfseries\fontsize{11.4}{14.4}\selectfont\color{notionPrintInk}#3}\par
     }%
-    \ifstrempty{#1}{}{%
-      \notionWorkNum{#1}\hspace{5.5pt}%
-    }%
-    {\notionserif\bfseries\fontsize{11.3}{14.0}\selectfont\color{notionPrintInk}#3}%
-    \ifstrempty{#2}{\hfill#4}{}\par
-    \vspace{2.6pt}%
-    {\color{notionPrintRule}\hrule height 0.65pt}%
+    \vspace{3.0pt}%
+    {\color{notionPrintRule}\hrule height 0.6pt}%
   \end{minipage}\par
-  \nopagebreak\vspace{3.5pt}%
+  \nopagebreak\vspace{4.5pt}%
 }
 
-% Unmistakable Neutral Inter-Work Divider (crisp breathing space + 0.85pt #CFCBC4 rule)
+% Unmistakable Neutral Inter-Work Divider (generous whitespace + crisp 0.85pt #CFCBC4 thin line)
 \newcommand{\notionWorkDivider}{%
-  \par\ifnotion@compact\vspace{5.5pt}\else\vspace{8.5pt}\fi
+  \par\ifnotion@compact\vspace{10pt}\else\vspace{13pt}\fi
   \noindent{\color{notionPrintRule}\hrule height 0.85pt}%
-  \par\ifnotion@compact\vspace{6.0pt}\else\vspace{9.5pt}\fi
+  \par\ifnotion@compact\vspace{10pt}\else\vspace{13pt}\fi
 }
 
 % Sparingly Used Warm Paper Callout Strip (#F4F3EE + uniform 0.55pt #D6D4CE hairline)
@@ -566,8 +565,8 @@
   \end{tcolorbox}%
 }
 
-% Full-Width Hairline-Framed Figure on Pure White + Crisp Muted Caption Underneath
-% Usage: \notionFigure[caption]{filepath}
+% Full-Width Hairline-Framed Figure on Pure White (caption optional; omit for clean zero-micro-text layout)
+% Usage: \notionFigure{filepath}  or  \notionFigure[caption]{filepath}
 \newcommand{\notionFigure}[2][]{%
   \noindent
   \begin{tcolorbox}[
@@ -576,18 +575,18 @@
     colframe=notionPrintBorder,
     boxrule=0.6pt,
     arc=2pt,
-    left=2pt, right=2pt, top=2pt, bottom=2pt,
-    before skip=0.5pt, after skip=0pt
+    left=2.5pt, right=2.5pt, top=2.5pt, bottom=2.5pt,
+    before skip=1pt, after skip=0pt
   ]
     \centering
     \includegraphics[width=\linewidth]{#2}%
   \end{tcolorbox}%
   \ifstrempty{#1}{%
-    \vspace{3pt}%
+    \par\vspace{5.5pt}%
   }{%
-    \par\nopagebreak\vspace{2.2pt}%
-    \noindent{\notionsans\fontsize{7.75}{10.0}\selectfont\color{notionPrintMuted}#1}\par
-    \vspace{3.2pt}%
+    \par\nopagebreak\vspace{2.5pt}%
+    \noindent{\notionsans\fontsize{8.0}{10.8}\selectfont\color{notionPrintMuted}#1}\par
+    \vspace{4.5pt}%
   }%
 }
 
@@ -626,8 +625,8 @@
 \newlist{notionlist}{itemize}{1}
 \setlist[notionlist]{
   leftmargin=1.15em,
-  itemsep=1.7pt,
-  topsep=1.0pt,
+  itemsep=2.6pt,
+  topsep=1.5pt,
   parsep=0pt,
   partopsep=0pt,
   label={\color{notionPrintFaint}\raisebox{0.18ex}{\tiny$\bullet$}}
