@@ -2,7 +2,7 @@
 
 An authentic **Warm Editorial Paper** PDF kit compiled directly from [`core/tokens.json`](../../core/tokens.json). Built for academic portfolios, research summaries, technical reports, CVs, and reading notes in Chinese + English.
 
-> **Design rule:** Never use loud colored `tcolorbox` title banners or box-inside-box borders. Authentic Notion Editorial PDFs win through typography contrast (Editorial Serif + UI Sans + Mono), generous whitespace, `0.4pt–0.5pt #EDECE9` hairline rules, and 12%-tinted Notion pills.
+> **Design rule:** Never use loud colored `tcolorbox` title banners, **thick colored top/left accent stripes** (`borderline north`/`west`, `toprule`/`leftrule`), or box-inside-box borders. Authentic Notion Editorial PDFs win through typography contrast (Editorial Serif + UI Sans + Mono), generous whitespace, uniform `0.4pt–0.5pt #EDECE9` hairline rules, and 12%-tinted Notion pills.
 
 ## Files
 
@@ -45,7 +45,7 @@ TEXINPUTS=frameworks/latex//: xelatex -output-directory=/tmp frameworks/latex/ex
 | `\notionSection[right]{01}{Title}` | Editorial Serif H2 with quiet mono index + `0.5pt #EDECE9` bottom hairline. |
 | `\notionWorkHeader{eyebrow}{title}{badges}` | Unboxed typographic entry header: mono eyebrow + Serif title + right-aligned pills + hairline rule. |
 | `\notionPill[category]{label}` | Soft 12%-tinted Notion tag (`research`, `course`, `recommend`, `competition`, `kaggle`, `tools`, `life`, `neutral`, `success`, `warning`, `danger`). |
-| `\notionCallout[tone]{body}` | Sparingly used `#F7F6F3` warm paper strip with `0.5pt #EDECE9` border and optional subtle left accent bar. |
+| `\notionCallout{body}` | Sparingly used `#F7F6F3` warm paper strip with a uniform `0.5pt #EDECE9` neutral hairline (strictly zero colored accent bars on any edge). |
 | `\notionFigure[caption]{filepath}` | Full-width (`width=\linewidth`) figure inside a `0.4pt #EDECE9` hairline frame on pure white, with muted `#787774` caption underneath. |
 | `\begin{notiontable}{colspec} ... \end{notiontable}` | Borderless-sides table with `#F7F6F3` header row (`\notionTableHeadRow`), uppercase mono `\notionTh{...}`, and `0.4pt #EDECE9` row dividers (`\notionRowRule`). |
 | `\notionFooterLeft{text}` | Configures the quiet `#9B9A97` running footer paired with automatic `01 / 04` mono page numbers. |
